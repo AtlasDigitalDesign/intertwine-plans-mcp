@@ -452,7 +452,8 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url); const origin = url.origin;
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
-    if (url.pathname === "/.well-known/mcp/server-card.json") return json(CARD(origin));
+    // Server card at the well-known path, plus <endpoint>/server-card as in the MCP Server Card proposal (SEP-2127).
+    if (url.pathname === "/.well-known/mcp/server-card.json" || url.pathname === "/mcp/server-card") return json(CARD(origin));
     // OpenAPI description of /plans.json, the server card and /mcp, for API directories (APIs.guru).
     if (url.pathname === "/openapi.json") return json(OPENAPI);
     // Glama ownership claim for this endpoint; keep published to stay verified.
