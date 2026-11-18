@@ -140,9 +140,17 @@ export function writeUp(html) {
 // ---------- live store data ----------
 let LIVE = null; // { at, byHandle, faq }
 
-export function buildLive(products = [], faq = []) {
+// studyMap: the theme's /collections/all?view=study-map (theme 1.67, Nov 16 2026), the store's own
+// plan-to-study-set link: { price, plans: [{ h: plan handle, t: "own" | "made_to_order", v: variant id }] }.
+// Same rule as the plan page: a plan's own set; the $75 made-to-order set for other house plans;
+// none for garage and ADU plans. Without it, fall back to guessing "<plan handle>-study-set".
+export function buildLive(products = [], faq = [], studyMap = null) {
   const byHandle = {};
   const all = new Map(products.map((p) => [p.handle, p]));
+  const byVariant = new Map();
+  for (const p of products) for (const v of p.variants || []) if (v.id != null) byVariant.set(String(v.id), p);
+  const mapByHandle = studyMap ? new Map(studyMap.plans.map((e) => [e.h, e])) : null;
+  const setPrice = (sp) => { const xs = (sp.variants || []).map((v) => Number(v.price)).filter((x) => x > 0); return xs.length ? money(Math.min(...xs)) : undefined; };
   for (const p of products) {
     const variants = (p.variants || []).filter((v) => v.available !== false);
     const vs = variants.length ? variants : (p.variants || []);
@@ -156,8 +164,20 @@ export function buildLive(products = [], faq = []) {
       const price = Number(v.price), reg = Number(v.compare_at_price || v.price);
       if (!packages[pkg] || price < packages[pkg].price) packages[pkg] = { name: pkg, price: money(price), regularPrice: reg > price ? money(reg) : undefined };
     }
-    const ss = all.get(`${p.handle}-study-set`);
-    const ssPrice = ss ? Math.min(...(ss.variants || []).map((v) => Number(v.price)).filter((x) => x > 0)) : undefined;
+    let studySet, noStudySet = false;
+    const entry = mapByHandle ? mapByHandle.get(p.handle) : undefined;
+    if (entry && entry.t === "own" && byVariant.get(String(entry.v))) {
+      const sp = byVariant.get(String(entry.v));
+      studySet = { url: link(`${SITE}/products/${sp.handle}`), price: setPrice(sp), creditedTowardPlan: true };
+    } else if (entry && entry.t === "made_to_order") {
+      studySet = { url: link(`${SITE}/products/${p.handle}`), price: Number(studyMap.price) || 75, creditedTowardPlan: true, madeToOrder: true,
+        howToOrder: "Requested from the study set button on the plan page; made for this plan and emailed within 2 to 4 business days." };
+    } else if (mapByHandle && !entry) {
+      noStudySet = true; // garage and ADU plans: no study set is offered
+    } else {
+      const ss = all.get(`${p.handle}-study-set`);
+      if (ss) studySet = { url: link(`${SITE}/products/${ss.handle}`), price: setPrice(ss), creditedTowardPlan: true };
+    }
     byHandle[p.handle] = {
       images: (p.images || []).slice(0, MAX_IMAGES).map((i) => ({ url: i.src, alt: i.alt || undefined })),
       priceFrom: prices.length ? money(Math.min(...prices)) : undefined,
@@ -166,10 +186,11 @@ export function buildLive(products = [], faq = []) {
       packages: Object.values(packages),
       foundationOptions: [...foundations],
       description: writeUp(p.body_html),
-      studySet: ss ? { url: link(`${SITE}/products/${ss.handle}`), price: money(ssPrice), creditedTowardPlan: true } : undefined,
+      studySet,
+      noStudySet,
     };
   }
-  return { at: Date.now(), byHandle, faq };
+  return { at: Date.now(), byHandle, faq, studyMap };
 }
 
 export function parseFaq(html = "") {
@@ -192,11 +213,15 @@ async function loadLive(fetcher = fetch) {
   if (LIVE && Date.now() - LIVE.at < LIVE_TTL_MS) return LIVE;
   try {
     const opts = { cf: { cacheTtl: 1800, cacheEverything: true }, headers: { "User-Agent": "IntertwinePlanFinder/1.2 (+https://agents.intertwinehouseplans.com)" } };
-    const [pr, fr] = await Promise.all([fetcher(`${SITE}/products.json?limit=250`, opts), fetcher(`${SITE}/pages/faq`, opts).catch(() => null)]);
+    const [pr, fr, mr] = await Promise.all([fetcher(`${SITE}/products.json?limit=250`, opts), fetcher(`${SITE}/pages/faq`, opts).catch(() => null),
+      fetcher(`${SITE}/collections/all?view=study-map`, opts).catch(() => null)]);
     if (!pr.ok) throw new Error(`products ${pr.status}`);
     const { products } = await pr.json();
     const faq = fr && fr.ok ? parseFaq(await fr.text()) : (LIVE ? LIVE.faq : []);
-    LIVE = buildLive(products, faq);
+    let studyMap = null;
+    if (mr && mr.ok) { try { const m = JSON.parse(await mr.text()); if (m && Array.isArray(m.plans) && m.plans.length) studyMap = m; } catch { /* not the map */ } }
+    if (!studyMap && LIVE && LIVE.studyMap) studyMap = LIVE.studyMap;
+    LIVE = buildLive(products, faq, studyMap);
   } catch (e) {
     if (!LIVE) LIVE = { at: Date.now() - LIVE_TTL_MS + 60000, byHandle: {}, faq: [], error: String(e.message || e) };
   }
@@ -222,7 +247,7 @@ const full = (p, live) => {
     fitsLotsFromFt: p.fitsLotsFromFt, foundationOptions: l.foundationOptions?.length ? l.foundationOptions : undefined,
     packages: l.packages?.length ? l.packages : undefined,
     images: l.images?.length ? l.images : undefined,
-    studySet: l.studySet || (p.studySetAvailable ? { url: link(`${SITE}/collections/study-sets`), price: 75, creditedTowardPlan: true } : undefined),
+    studySet: l.studySet || (l.noStudySet ? undefined : (p.studySetAvailable ? { url: link(`${SITE}/collections/study-sets`), price: 75, creditedTowardPlan: true } : undefined)),
     requestChanges: link(DESIGNER.modificationRequest), builtExample,
     alsoKnownAs: p.alsoKnownAs, summary: p.summary, description: l.description || undefined,
     designer: DESIGNER.designer, pricesAsOf: live?.at && !live.error ? new Date(live.at).toISOString() : undefined };

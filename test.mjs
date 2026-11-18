@@ -24,6 +24,23 @@ assert.equal(h.packages[0].price, 1752.95); assert.equal(h.packages[0].regularPr
 assert.deepEqual(h.foundationOptions, ["Pier", "Slab (+$250)"]);
 assert.equal(h.studySet.price, 75); assert.ok(h.studySet.url.includes("the-heron-study-set"));
 
+// study set map (theme view /collections/all?view=study-map): own set by variant, made to order, none
+const mapProducts = [...products,
+  { handle: "the-heron-study-set", body_html: "", images: [], variants: [{ id: 111, title: "Default", price: "75.00" }] },
+  { handle: "2532-sq-ft-the-macy", body_html: "", images: [], variants: [{ id: 5, title: "PDF", price: "1500.00" }] },
+  { handle: "the-macy-i-study-set", body_html: "", images: [], variants: [{ id: 222, title: "Default", price: "75.00" }] },
+  { handle: "2805-sq-ft-islabella", body_html: "", images: [], variants: [{ id: 6, title: "PDF", price: "1700.00" }] },
+  { handle: "cliffwood-garage-adu-plan", body_html: "", images: [], variants: [{ id: 7, title: "PDF", price: "920.00" }] }];
+const studyMap = { price: 75, plans: [{ h: "the-heron", t: "own", v: "111" }, { h: "2532-sq-ft-the-macy", t: "own", v: "222" }, { h: "2805-sq-ft-islabella", t: "made_to_order" }] };
+const mapped = buildLive(mapProducts, faq, studyMap);
+assert.ok(mapped.byHandle["the-heron"].studySet.url.includes("/products/the-heron-study-set"));
+assert.ok(mapped.byHandle["2532-sq-ft-the-macy"].studySet.url.includes("/products/the-macy-i-study-set"));
+assert.equal(mapped.byHandle["2532-sq-ft-the-macy"].studySet.price, 75);
+const mto = mapped.byHandle["2805-sq-ft-islabella"].studySet;
+assert.equal(mto.madeToOrder, true); assert.ok(mto.url.includes("/products/2805-sq-ft-islabella")); assert.equal(mto.price, 75);
+assert.equal(mapped.byHandle["cliffwood-garage-adu-plan"].studySet, undefined); assert.equal(mapped.byHandle["cliffwood-garage-adu-plan"].noStudySet, true);
+console.log("study map ok");
+
 // tools with live data
 const fakeFetch = async (url) => url.includes("products.json")
   ? new Response(JSON.stringify({ products }), { status: 200 })
