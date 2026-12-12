@@ -145,7 +145,7 @@
  },
  {
   "handle": "cloudy-bay-garage-adu",
-  "name": "Cloudy Bay",
+  "name": "Cloudy Bay Garage",
   "subtitle": "Coastal Garage Apartment ADU | 2-Car Garage",
   "url": "https://intertwinehouseplans.com/products/cloudy-bay-garage-adu",
   "planType": "Garage + ADU Plan",
@@ -713,10 +713,10 @@
   "fitsLotsFromFt": 30
  },
  {
-  "handle": "1430-sq-ft-magnolia-beach-hut-chp",
-  "name": "Magnolia Beach Hut CHP",
+  "handle": "1547-sq-ft-magnolia-beach-hut-ii",
+  "name": "Magnolia Beach Hut II",
   "subtitle": "Elevated Coastal Cottage | Pier/Piling Foundation",
-  "url": "https://intertwinehouseplans.com/products/1430-sq-ft-magnolia-beach-hut-chp",
+  "url": "https://intertwinehouseplans.com/products/1547-sq-ft-magnolia-beach-hut-ii",
   "planType": "House Plan",
   "priceFrom": 1467.95,
   "bedrooms": 3.0,
@@ -2129,7 +2129,7 @@
    "cottage",
    "beach"
   ],
-  "summary": "1,599 sq ft single-story coastal cottage house plan with 2\u20133 beds & 2.5 baths. Spacious deck, circular window, prep island, sliding doors.",
+  "summary": "1,599 sq ft single-story coastal cottage house plan with 2–3 beds & 2.5 baths. Spacious deck, circular window, prep island, sliding doors.",
   "ceilings": "9' First",
   "roofPitch": "9:12",
   "framing": "2x6 exterior walls",
@@ -2521,5 +2521,41 @@
   "roofPitch": "6:12 Primary / 10:12 Secondary",
   "framing": "2x6 exterior walls",
   "fitsLotsFromFt": 30
+ },
+ {
+  "handle": "cloudy-moon",
+  "name": "Cloudy Moon",
+  "subtitle": "Elevated Coastal | Pier/Piling Foundation & Drive-Under Garage",
+  "url": "https://intertwinehouseplans.com/products/cloudy-moon",
+  "planType": "House Plan",
+  "priceFrom": 1420.95,
+  "bedrooms": 3.0,
+  "optionalBedrooms": 0,
+  "bathrooms": 2.5,
+  "heatedSqFt": 2151,
+  "stories": 2,
+  "widthFt": 32.0,
+  "depthFt": 62.0,
+  "foundation": "Pier / Piling",
+  "elevated": true,
+  "elevator": false,
+  "inLawSuite": false,
+  "driveUnder": true,
+  "garageADU": false,
+  "maxRidgeHeight": "34' 10\"",
+  "studySetAvailable": false,
+  "features": [
+   "elevated coastal",
+   "pilings and stilts",
+   "beach",
+   "drive-under garage"
+  ],
+  "summary": "2,151 sq ft elevated coastal house plan with 3 beds & 2.5 baths. Drive-under garage, front and rear porches, vaulted primary suite with a balcony.",
+  "garage": "2-car drive-under",
+  "ceilings": "8' 8\" Ground / 9' First / 9' Second",
+  "roofPitch": "8.4:12",
+  "framing": "2x6 exterior walls",
+  "groundLevel": "Parking and storage",
+  "fitsLotsFromFt": 32
  }
 ]
