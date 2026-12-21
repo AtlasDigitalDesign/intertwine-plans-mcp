@@ -73,7 +73,7 @@ _setLive(live);
 const post = (body) => worker.fetch(new Request("https://x/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 const tl = await (await post({ jsonrpc: "2.0", id: 1, method: "tools/list" })).json();
 assert.equal(tl.result.tools.length, 6);
-const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.4.1"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
+const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.4.2"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
 const card2 = await (await worker.fetch(new Request("https://x/mcp/server-card"))).json(); assert.deepEqual(card2, card);
 console.log("ALL TESTS PASSED");
 const gj = await (await worker.fetch(new Request("https://x/mcp/.well-known/glama.json"))).json();
@@ -143,9 +143,11 @@ const TABLE = [
       body.plans.forEach((c, i) => { if (recs[i].bedrooms < 4) assert.match(c.why, /4th bedroom optional/); });
       assert.ok(body.plans.every((c) => c.why.includes("Elevated foundation")));
     } },
-  { q: "I want one with an elivator thats 2000sqft", model: { elevator: true, minSqFt: 1800, maxSqFt: 2200, feature: "beach" }, // live Haiku added a style on Dec 21
+  { q: "I want one with an elivator thats 2000sqft", model: { elevator: true, minSqFt: 1800, maxSqFt: 2200, feature: "beach", stories: 2, maxWidthFt: 40 }, // live Haiku added a style, stories and a width on Dec 21
     check(body, recs) {
       assert.equal(body.filters.styles, undefined, "no style the buyer didn't name");
+      assert.equal(body.filters.stories, undefined, "no story count the buyer didn't give");
+      assert.equal(body.filters.maxWidthFt, undefined, "no width the buyer didn't give");
       assert.equal(recs[0].name, "Little Oak Enclosed Dining", "closest size first");
       assert.equal(body.filters.elevator, true);
       assert.equal(body.filters.minSqFt, 1700); assert.equal(body.filters.maxSqFt, 2300);

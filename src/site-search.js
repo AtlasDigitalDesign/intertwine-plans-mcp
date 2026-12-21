@@ -313,7 +313,11 @@ export async function siteSearch(request, env, catalog, fetcher = fetch) {
 
   // Both paths end in the same reading: the deterministic parse, plus the model's fields where the parse is silent.
   const parsed = parseQuery(query, catalog.plans);
-  const merged = mergeReadings(fallback ? {} : modelFilters, parsed);
+  // The model may only fill in a number the buyer actually typed. On Dec 21 live Haiku invented stories=2 and
+  // maxWidthFt=40 for "one with an elevator thats 2000sqft"; a made-up limit would hide good plans.
+  const typed = new Set((query.match(/\d[\d,]*(?:\.\d+)?/g) || []).map((n) => Number(n.replace(/,/g, ""))));
+  const grounded = Object.fromEntries(Object.entries(fallback ? {} : modelFilters).filter(([, value]) => typeof value === "number" && typed.has(value)));
+  const merged = mergeReadings(grounded, parsed);
   const filters = validate({ relevant: true, filters: merged.filters }, allProperties).filters;
   const bedroomTarget = parsed.bedroomTarget ?? (Number.isFinite(filters.minBedrooms) ? filters.minBedrooms : null);
   delete filters.minBedrooms;
