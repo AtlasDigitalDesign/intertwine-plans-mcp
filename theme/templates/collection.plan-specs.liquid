@@ -1,0 +1,52 @@
+{%- layout none -%}
+{%- comment -%}
+  [ATLAS 12/21/2026, theme 2.12] Plan specs for the Plan Finder.
+  Live at /collections/all?view=plan-specs. Read every 30 minutes by
+  agents.intertwinehouseplans.com (~/Code/intertwine-plans-mcp, src/worker.js, 1.5.0+),
+  so spec changes made in Shopify (plan_specs metafields, feature collections, new
+  plans) reach the AI plan search and the Plan Finder without a code deploy. Same
+  pattern as collection.study-map.liquid. Not linked anywhere on the site. Keep this
+  file when a theme is copied; without it the Worker falls back to its baked plans.json.
+  Field codes: h handle, t title, ty product type, sq heated sq ft, tsq total sq ft,
+  bd bedrooms, obd optional bedrooms, ba bathrooms, st stories, w width ft, d depth ft,
+  fd foundation type, ev elevation, ef elevated foundation, gl ground level,
+  rh max ridge height, ga garage, ce ceiling height, rp roof pitch, fr framing,
+  aka other published names, c collection handles (the Worker maps them to
+  elevator, in-law suite, drive-under, garage ADU and style features).
+  paginate is required: a bare for loop stops at 50 products.
+{%- endcomment -%}
+{%- paginate collections.all.products by 250 -%}
+{"v":1,"next":{% if paginate.next %}true{% else %}false{% endif %},"plans":[
+{%- assign atl_first = true -%}
+{%- for p in collections.all.products -%}
+{%- if p.type == 'Plan Set' -%}
+{%- assign s = p.metafields.plan_specs -%}
+{%- assign s2 = p.metafields.plans_specs -%}
+{%- assign atl_sq = s.square_footage.value | default: s2.square_footage.value -%}
+{%- if atl_sq != blank -%}
+{%- unless atl_first -%},{%- endunless -%}{%- assign atl_first = false -%}
+{"h":{{ p.handle | json }},"t":{{ p.title | json }},"ty":{{ s.plan_type.value | default: s2.plan_type.value | json }},
+"sq":{{ atl_sq | json }},
+"tsq":{{ s.total_sqft.value | default: s2.total_sqft.value | json }},
+"bd":{{ s.bedrooms_filter.value | default: s2.bedrooms_filter.value | json }},
+"obd":{{ s.optional_bedrooms.value | default: s2.optional_bedrooms.value | json }},
+"ba":{{ s.bathrooms_filter.value | default: s2.bathrooms_filter.value | json }},
+"st":{{ s.stories.value | default: s2.stories.value | json }},
+"w":{{ s.width_ft.value | default: s2.width_ft.value | json }},
+"d":{{ s.depth_ft.value | default: s2.depth_ft.value | json }},
+"fd":{{ s.foundation_type.value | default: s2.foundation_type.value | json }},
+"ev":{{ s.elevation.value | default: s2.elevation.value | json }},
+"ef":{{ s.elevated_foundation.value | default: s2.elevated_foundation.value | json }},
+"gl":{{ s.ground_level.value | default: s2.ground_level.value | json }},
+"rh":{{ s.max_ridge_height.value | default: s2.max_ridge_height.value | json }},
+"ga":{{ s.garage.value | default: s2.garage.value | json }},
+"ce":{{ s.ceiling_height.value | default: s2.ceiling_height.value | json }},
+"rp":{{ s.roof_pitch.value | default: s2.roof_pitch.value | json }},
+"fr":{{ s.framing.value | default: s2.framing.value | json }},
+"aka":{{ s.also_known_as.value | default: s2.also_known_as.value | json }},
+"c":{{ p.collections | map: 'handle' | json }}}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+]}
+{%- endpaginate -%}
