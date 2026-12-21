@@ -75,7 +75,17 @@ Use minBedrooms for any requested bedroom count. Use maxPrice only for the price
   });
   if (!response.ok) {
     // Record only the provider HTTP status, never the request, key, response text or query.
-    console.warn("site_search_model_http_error", response.status);
+    // A category word is read from the provider's error, never logged as text.
+    let kind = "other";
+    try {
+      const error = (await response.json())?.error || {};
+      const text = String(error.message || "");
+      kind = /credit balance|billing|spend limit|usage limit/i.test(text) ? "billing"
+        : /schema|json_schema|output_config|format/i.test(text) ? "schema"
+        : /thinking|effort/i.test(text) ? "thinking"
+        : /model/i.test(text) ? "model" : String(error.type || "other").replace(/[^a-z_]/g, "").slice(0, 40);
+    } catch { /* body unreadable */ }
+    console.warn("site_search_model_http_error", response.status, kind);
     throw new Error("Extraction unavailable");
   }
   const data = await response.json();
