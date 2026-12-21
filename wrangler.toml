@@ -12,3 +12,15 @@ routes = [{ pattern = "agents.intertwinehouseplans.com", custom_domain = true }]
 [[analytics_engine_datasets]]
 binding = "USAGE"
 dataset = "plan_finder_usage"
+
+# Storefront search: exact preview origin only; set to the preview host after upload if different.
+[vars]
+SHOPIFY_PREVIEW_ORIGIN = "https://intertwine-house-plans.myshopify.com"
+
+[[durable_objects.bindings]]
+name = "SEARCH_BUDGET"
+class_name = "SearchBudget"
+
+[[migrations]]
+tag = "site-search-v1"
+new_sqlite_classes = ["SearchBudget"]

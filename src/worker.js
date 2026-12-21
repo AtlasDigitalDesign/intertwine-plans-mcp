@@ -1,15 +1,17 @@
 // Intertwine House Plans: Plan Finder, a read-only MCP server (Streamable HTTP, stateless).
 // Lets AI assistants search Angela Kamer's house plans by the specs buyers ask about,
 // and always answers with the plan's own page on intertwinehouseplans.com.
-// No accounts, no keys, nothing written.
+// MCP tools need no account or key. Storefront search has its own restricted route.
 // Specs are baked in (plans.json). Photos, package prices, sale prices, the full write-up,
 // study sets and the FAQ are read live from the store's public pages, cached for 30 minutes.
 // If the store can't be reached, every tool still answers from the baked specs.
 import PLANS from "./plans.json" with { type: "json" };
 import OPENAPI from "../openapi.json" with { type: "json" };
+import { siteSearch, SearchBudget } from "./site-search.js";
+export { SearchBudget };
 
 const SITE = "https://intertwinehouseplans.com";
-const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.2.3",
+const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.4.0",
   icons: [{ src: "https://agents.intertwinehouseplans.com/icon.png", mimeType: "image/png", sizes: ["512x512"] }] };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
@@ -254,7 +256,7 @@ const full = (p, live) => {
 };
 
 // ---------- search ----------
-export function search(a = {}) {
+export function search(a = {}, live = LIVE) {
   let r = PLANS;
   const f = (cond) => { r = r.filter(cond); };
   if (n(a.minBedrooms) !== undefined) f((p) => p.bedrooms + (p.optionalBedrooms || 0) >= n(a.minBedrooms));
@@ -265,7 +267,7 @@ export function search(a = {}) {
   if (n(a.stories) !== undefined) f((p) => p.stories === n(a.stories));
   if (n(a.maxWidthFt) !== undefined) f((p) => p.widthFt <= n(a.maxWidthFt));
   if (n(a.maxDepthFt) !== undefined) f((p) => p.depthFt <= n(a.maxDepthFt));
-  if (n(a.maxPrice) !== undefined) f((p) => (LIVE?.byHandle?.[p.handle]?.priceFrom ?? p.priceFrom) <= n(a.maxPrice));
+  if (n(a.maxPrice) !== undefined) f((p) => (live?.byHandle?.[p.handle]?.priceFrom ?? p.priceFrom) <= n(a.maxPrice));
   for (const k of ["elevated", "elevator", "driveUnder", "inLawSuite", "garageADU"]) if (typeof a[k] === "boolean") f((p) => p[k] === a[k]);
   if (a.feature) f((p) => p.features.map((x) => x.toLowerCase()).includes(String(a.feature).toLowerCase()));
   if (a.text) { const t = String(a.text).toLowerCase(); f((p) => `${p.name} ${(p.alsoKnownAs || []).join(" ")} ${p.subtitle || ""} ${p.summary || ""}`.toLowerCase().includes(t)); }
@@ -281,14 +283,27 @@ export function findPlan(q) {
     || PLANS.find((p) => (p.alsoKnownAs || []).some((x) => x.toLowerCase().includes(s)));
 }
 
+function lotBounds(a) {
+  return {
+    maxWidthFt: a.lotWidthFt == null ? Infinity : a.lotWidthFt - 2 * (n(a.sideSetbackFt) ?? 5),
+    maxDepthFt: a.lotDepthFt == null ? Infinity : a.lotDepthFt - (n(a.frontSetbackFt) ?? 20) - (n(a.rearSetbackFt) ?? 15),
+  };
+}
+function matchSitePlans(filters, live) {
+  const bounds = lotBounds(filters);
+  const args = { ...filters };
+  for (const key of ["maxWidthFt", "maxDepthFt"]) {
+    if (Number.isFinite(bounds[key])) args[key] = Math.min(args[key] ?? Infinity, bounds[key]);
+  }
+  const matches = search(args, live);
+  return filters.maxPrice == null ? matches : matches.filter((p) => live?.byHandle?.[p.handle]?.priceFrom != null);
+}
+
 export function forLot(a, live) {
   const W = n(a.lotWidthFt), D = n(a.lotDepthFt);
   if (!(W > 0 && D > 0)) return { error: "lotWidthFt and lotDepthFt must be positive numbers." };
-  const side = n(a.sideSetbackFt) ?? 5, front = n(a.frontSetbackFt) ?? 20, rear = n(a.rearSetbackFt) ?? 15;
-  const bw = W - 2 * side, bd = D - front - rear;
-  let r = PLANS.filter((p) => p.widthFt <= bw && p.depthFt <= bd);
-  if (a.elevated === true) r = r.filter((p) => p.elevated);
-  if (n(a.minBedrooms) !== undefined) r = r.filter((p) => p.bedrooms + (p.optionalBedrooms || 0) >= n(a.minBedrooms));
+  const { maxWidthFt: bw, maxDepthFt: bd } = lotBounds(a);
+  const r = search({ maxWidthFt: bw, maxDepthFt: bd, elevated: a.elevated === true ? true : undefined, minBedrooms: a.minBedrooms });
   return { buildableArea: `${bw} ft wide x ${bd} ft deep`, matches: r.length, plans: r.sort((x, y) => y.heatedSqFt - x.heatedSqFt).slice(0, lim(a.limit)).map((p) => brief(p, live)),
     note: "Footprint check only. Porches and stairs can extend past the footprint; confirm setbacks, flood zone and local rules before buying." };
 }
@@ -387,18 +402,18 @@ const DOCS = (origin) => page("Plan Finder documentation | Intertwine House Plan
 
 const PRIVACY = (origin) => page("Plan Finder privacy policy | Intertwine House Plans", `
 <h1>Plan Finder privacy policy</h1>
-<p class="muted">Effective November 7, 2026. Applies to the Plan Finder MCP server at ${origin}.</p>
+<p class="muted">Effective December 21, 2026. Applies to the Plan Finder server and storefront search at ${origin}.</p>
 <p>Plan Finder is a read-only search service for the house plans sold at <a href="${SITE}">intertwinehouseplans.com</a>. It is built and maintained by Atlas Digital Design LLC for Intertwine House Plans. This policy covers the server only. When you visit or buy from the store, the store's own <a href="${SITE}/policies/privacy-policy">privacy policy</a> applies.</p>
 <h2>What we collect</h2>
-<p>Plan Finder has no accounts, sign-in, cookies or keys. It does not ask for your name, email, address or payment details. The only thing it receives is the request your AI assistant sends, such as a search for "3 bedrooms on pilings". That request is used to build the answer. The server keeps anonymous usage counts, described below, and nothing that identifies you.</p>
+<p>The service does not ask for your name, email, address or payment details. The server receives a request from your AI assistant or a house description from the storefront search box. Please leave contact information and addresses out of the search box. The storefront uses Cloudflare Turnstile to verify each search.</p>
 <h2>How it is used and stored</h2>
-<p>Each request is answered in memory. For each tool call the server records an anonymous count: which tool was used, the structured filters it was given (for example bedrooms, lot width or a feature such as elevator), which plans came back, and the general kind of assistant that asked (for example ChatGPT or Claude, read from the user agent of the request). It does not record free-text words typed into a search or question, IP addresses, or anything else about the person. The counts show which plans and features assistants ask about, and are kept for up to three months. The server builds no profile of anyone. To answer, it reads the store's public product and FAQ pages and keeps a copy of that public catalog data for about 30 minutes.</p>
+<p>For each MCP tool call the server records an anonymous count: which tool was used, the structured filters it was given (for example bedrooms, lot width or a feature such as elevator), which plans came back, and the general kind of assistant that asked (for example ChatGPT or Claude, read from the user agent of the request). MCP analytics omit free-text search terms and IP addresses. The counts show which plans and features assistants ask about, and are kept for up to three months. Storefront search analytics record catalog-related search terms after privacy filtering, validated non-text filters, match counts and whether keyword fallback was used. Rejected and unrelated searches are counted without the query text. The rate limiter uses a temporary salted hash of the connection IP and a minute-based count. The server builds no profile of anyone. To answer, it reads the store's public product and FAQ pages and keeps a copy of that public catalog data for about 30 minutes.</p>
 <h2>Hosting</h2>
 <p>The server runs on Cloudflare Workers. Like any web host, Cloudflare may process standard request information such as IP address, time and user agent to deliver and protect the service, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
 <h2>Sharing</h2>
-<p>We do not sell, rent or share request data with anyone. Links in answers point to the store and carry a tag (<code>utm_source=mcp</code>) so the store can count visits that came from an assistant. That tag identifies the channel, not you.</p>
+<p>For storefront searches, the server sends the cleaned description to Anthropic to extract house-plan filters. Cloudflare verifies Turnstile challenges. The search uses catalog facts to build result cards. The server does not sell request data. Links carry channel tags (<code>utm_source=mcp</code> or <code>utm_source=site_search</code>) so the store can count visits by source.</p>
 <h2>Retention</h2>
-<p>Anonymous usage counts are kept for up to three months. No other request data is retained by the server. Any request logs kept by the host are kept only as long as the host's own policy allows for security and operations.</p>
+<p>Anonymous usage records are kept for up to three months. Rate-limit counters rotate each minute on the next verified request, and the model-call counter resets each UTC day. Any request logs kept by the host are kept only as long as the host's own policy allows for security and operations.</p>
 <h2>Children</h2>
 <p>The service is meant for adults shopping for house plans and does not knowingly collect anything from children.</p>
 <h2>Changes and contact</h2>
@@ -476,6 +491,7 @@ function record(env, ctx, msgs, results, ua) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url); const origin = url.origin;
+    if (url.pathname === "/search") return siteSearch(request, env, { plans: PLANS, searchSchema: TOOLS[0].inputSchema, lotSchema: TOOLS[2].inputSchema, loadLive, match: matchSitePlans });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     // Server card at the well-known path, plus <endpoint>/server-card as in the MCP Server Card proposal (SEP-2127).
     if (url.pathname === "/.well-known/mcp/server-card.json" || url.pathname === "/mcp/server-card") return json(CARD(origin));
