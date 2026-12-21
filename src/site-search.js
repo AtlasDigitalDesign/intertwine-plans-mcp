@@ -235,17 +235,23 @@ function whyFor(plan, reading) {
   return (line.match(/\d+(?:\.\d+)?/g) || []).every((number) => allowed.has(number)) ? line : "";
 }
 // For a "Close, but" card: the plan's own value for the requirement it misses.
-function differsFor(plan, group) {
-  if (group.id === "size") return `${plan.heatedSqFt} heated sq ft`;
-  if (group.id === "baths") return `${plan.bathrooms} bathrooms`;
-  if (group.id === "beds" || group.id === "maxBeds") return `${plan.bedrooms} ${plan.bedrooms === 1 ? "bedroom" : "bedrooms"}${plan.optionalBedrooms ? ` plus ${plan.optionalBedrooms} optional` : ""}`;
-  if (group.id === "stories") return `${plan.stories} ${plan.stories === 1 ? "story" : "stories"}`;
+function differsFor(plan, group, filters = {}) {
+  if (group.id === "size") {
+    const side = filters.maxSqFt != null && plan.heatedSqFt > filters.maxSqFt ? "Larger than you asked" : "Smaller than you asked";
+    return `${side}: ${commas(plan.heatedSqFt)} heated sq ft`;
+  }
+  if (group.id === "baths") return `Fewer baths than you asked: ${plan.bathrooms}`;
+  if (group.id === "beds" || group.id === "maxBeds") return `Different bedroom count: ${plan.bedrooms}${plan.optionalBedrooms ? ` plus ${plan.optionalBedrooms} optional` : ""}`;
+  if (group.id === "stories") return `Different story count: ${plan.stories}`;
   if (group.style) return `Not ${group.style} style`;
   return "";
 }
 async function hasWalkthrough(plan, fetcher) {
   try {
-    const response = await fetcher(plan.url, { signal: AbortSignal.timeout(3500), cf: { cacheTtl: 1800, cacheEverything: true } });
+    // Same identifying User-Agent as the catalog read in worker.js; without one the store turned the request away
+    // and every card lost its Walk through link (found live Dec 21).
+    const response = await fetcher(plan.url, { signal: AbortSignal.timeout(3500), cf: { cacheTtl: 1800, cacheEverything: true },
+      headers: { "User-Agent": "IntertwinePlanFinder/1.4 (+https://agents.intertwinehouseplans.com)" } });
     if (!response.ok) return false;
     const html = await response.text();
     // The existing product structured data reads custom.tour_360 dynamically.
@@ -361,7 +367,7 @@ export async function siteSearch(request, env, catalog, fetcher = fetch) {
   const plans = (await Promise.all(matches.slice(0, 6).map((plan) => card(plan, reading, live, fetcher)))).filter(Boolean);
   const close = (await Promise.all(closeBut.map(async (plan) => {
     const c = await card(plan, reading, live, fetcher);
-    return c && { ...c, differs: differsFor(plan, closeGroup) };
+    return c && { ...c, differs: differsFor(plan, closeGroup, filters) };
   }))).filter(Boolean);
   const message = plans.length ? null
     : parsed.buildCost && !exactCount && !Object.keys(filters).length && bedroomTarget == null ? null
