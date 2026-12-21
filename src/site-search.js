@@ -38,16 +38,14 @@ function schemaFor(properties) {
     relevant: { type: "boolean" }, filters: { type: "object", additionalProperties: false, properties },
   } };
 }
-// Only the fields the model may still contribute. Yes/no requirements, plan price and plan names come from the
+// Only the fields the model may still contribute. Yes/no requirements, styles, plan price and plan names come from the
 // buyer's own words (search-vocab.js), so they stay out of the schema. Fewer optional fields keeps the
 // structured-output grammar small: the API caps optional fields at 24 per request and can refuse a complex schema with a 400.
 const MODEL_FIELDS = ["minBedrooms", "maxBedrooms", "minBathrooms", "minSqFt", "maxSqFt", "stories", "maxWidthFt", "maxDepthFt",
-  "lotWidthFt", "lotDepthFt", "sideSetbackFt", "frontSetbackFt", "rearSetbackFt", "feature"];
-const MODEL_STYLES = ["beach", "cottage", "Low Country"];
+  "lotWidthFt", "lotDepthFt", "sideSetbackFt", "frontSetbackFt", "rearSetbackFt"];
 function filterSchema(searchSchema, lotSchema) {
   const { limit, ...all } = { ...searchSchema.properties, ...lotSchema.properties };
-  const properties = Object.fromEntries(MODEL_FIELDS.filter((key) => all[key]).map((key) => [key,
-    key === "feature" ? { ...all.feature, enum: MODEL_STYLES, description: "A style the buyer named: beach, cottage or Low Country." } : all[key]]));
+  const properties = Object.fromEntries(MODEL_FIELDS.filter((key) => all[key]).map((key) => [key, all[key]]));
   // Strip annotations and unsupported schema constraints; validate bounds in code.
   const schema = Object.fromEntries(Object.entries(properties).map(([key, spec]) => [key, {
     type: spec.type, ...(spec.enum ? { enum: spec.enum } : {}), description: spec.description,

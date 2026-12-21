@@ -73,7 +73,7 @@ _setLive(live);
 const post = (body) => worker.fetch(new Request("https://x/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 const tl = await (await post({ jsonrpc: "2.0", id: 1, method: "tools/list" })).json();
 assert.equal(tl.result.tools.length, 6);
-const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.4.0"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
+const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.4.1"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
 const card2 = await (await worker.fetch(new Request("https://x/mcp/server-card"))).json(); assert.deepEqual(card2, card);
 console.log("ALL TESTS PASSED");
 const gj = await (await worker.fetch(new Request("https://x/mcp/.well-known/glama.json"))).json();
@@ -108,7 +108,7 @@ globalThis.fetch = async (url, options) => {
     assert.equal(sent.model, "claude-haiku-5-5");
     assert.equal(sent.output_config.format.schema.additionalProperties, false);
     assert.equal(sent.output_config.format.schema.properties.filters.additionalProperties, false);
-    assert.ok(Object.keys(sent.output_config.format.schema.properties.filters.properties).length <= 14, "schema stays small");
+    assert.ok(Object.keys(sent.output_config.format.schema.properties.filters.properties).length <= 13, "schema stays small");
     assert.ok(!JSON.stringify(sent.output_config.format.schema).match(/"(minimum|maximum|exclusiveMinimum|default)"/), "no unsupported constraints");
     if (failModel) return new Response(null, { status: 503 });
     return Response.json({ content: [{ type: "text", text: JSON.stringify(response) }] });
@@ -143,8 +143,10 @@ const TABLE = [
       body.plans.forEach((c, i) => { if (recs[i].bedrooms < 4) assert.match(c.why, /4th bedroom optional/); });
       assert.ok(body.plans.every((c) => c.why.includes("Elevated foundation")));
     } },
-  { q: "I want one with an elivator thats 2000sqft", model: { elevator: true, minSqFt: 1800, maxSqFt: 2200 },
+  { q: "I want one with an elivator thats 2000sqft", model: { elevator: true, minSqFt: 1800, maxSqFt: 2200, feature: "beach" }, // live Haiku added a style on Dec 21
     check(body, recs) {
+      assert.equal(body.filters.styles, undefined, "no style the buyer didn't name");
+      assert.equal(recs[0].name, "Little Oak Enclosed Dining", "closest size first");
       assert.equal(body.filters.elevator, true);
       assert.equal(body.filters.minSqFt, 1700); assert.equal(body.filters.maxSqFt, 2300);
       assert.ok(body.approximate);

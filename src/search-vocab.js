@@ -211,13 +211,8 @@ export function mergeReadings(model, parsed) {
   if (Object.hasOwn(p, "maxPrice")) filters.maxPrice = p.maxPrice;
   // A feature from the model: hard ones become flags, style ones become ranking.
   const styles = new Set(parsed.styles), mustStyles = new Set(parsed.mustStyles);
-  if (filters.feature) {
-    const f = filters.feature;
-    const hard = Object.keys(HARD_FEATURE_FOR).find((k) => k.toLowerCase() === String(f).toLowerCase());
-    if (hard) delete filters.feature;
-    else if ([...STYLE_FEATURES].some((s) => s.toLowerCase() === String(f).toLowerCase())) { if (!mustStyles.has(f)) styles.add(f); delete filters.feature; }
-  }
-  if (filters.feature && !STYLE_FEATURES.has(filters.feature)) delete filters.feature;
+  // Styles, like yes/no requirements, come only from the buyer's own words.
+  delete filters.feature;
   if (p.feature) filters.feature = p.feature;
   // Free text only through a recognized plan name.
   delete filters.text;
