@@ -228,7 +228,9 @@ function whyFor(plan, reading) {
   if (optional) facts.push(`${ORDINAL(n)} bedroom optional`);
   const width = feetInches(plan.widthFt);
   if ((f.lotWidthFt || f.maxWidthFt) && width) facts.push(`${width.text} wide`);
-  facts.push(`${plan.heatedSqFt} heated sq ft`, `${plan.bedrooms} ${plan.bedrooms === 1 ? "bedroom" : "bedrooms"}`);
+  // A plan read only from the store can lack a field; state only what the record holds.
+  if (Number.isFinite(plan.heatedSqFt)) facts.push(`${plan.heatedSqFt} heated sq ft`);
+  if (Number.isFinite(plan.bedrooms)) facts.push(`${plan.bedrooms} ${plan.bedrooms === 1 ? "bedroom" : "bedrooms"}`);
   const unique = [...new Set(facts)];
   const line = unique.slice(0, 5).join(", ") + ".";
   const allowed = new Set([plan.heatedSqFt, plan.bedrooms, plan.optionalBedrooms, ...(width ? width.numbers : []), ...(optional ? [n] : [])].map(String));

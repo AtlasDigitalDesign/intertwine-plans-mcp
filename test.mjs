@@ -73,7 +73,7 @@ _setLive(live);
 const post = (body) => worker.fetch(new Request("https://x/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 const tl = await (await post({ jsonrpc: "2.0", id: 1, method: "tools/list" })).json();
 assert.equal(tl.result.tools.length, 6);
-const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.4.4"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
+const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.5.0"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
 const card2 = await (await worker.fetch(new Request("https://x/mcp/server-card"))).json(); assert.deepEqual(card2, card);
 console.log("ALL TESTS PASSED");
 const gj = await (await worker.fetch(new Request("https://x/mcp/.well-known/glama.json"))).json();
@@ -321,3 +321,96 @@ try {
   assert.ok(!JSON.stringify(points).includes("rate-test"));
   console.log("SITE SEARCH TESTS PASSED (all requests mocked)");
 } finally { globalThis.fetch = originalFetch; }
+
+// ---------- live plan specs (1.5.0): the store's plan-specs view over plans.json ----------
+{
+  const { mergeSpecs, specsFromStore, _setPlans } = await import("./src/worker.js");
+  const { default: BAKED } = await import("./src/plans.json", { with: { type: "json" } });
+  const FEATURE_TO_COLLECTION = { "elevated coastal": "elevated-coastal-house-plans", "pilings and stilts": "house-plans-on-pilings-and-stilts",
+    "drive-under garage": "drive-under-house-plans", beach: "beach-house-plans", "in-law suite": "house-plans-with-in-law-suite",
+    elevator: "house-plans-with-elevator", cottage: "cottage-house-plans", "carriage house": "carriage-house-plans",
+    "garage ADU": "garage-adu-plans", "Low Country": "low-country-house-plans" };
+  // What the theme view would print for a plan whose store data matches the file (metafields arrive as strings).
+  const record = (p) => ({ h: p.handle, t: `${p.name} | ${p.subtitle || ""}`, ty: p.planType, sq: String(p.heatedSqFt), tsq: p.totalSqFt == null ? null : String(p.totalSqFt),
+    bd: String(p.bedrooms), obd: String(p.optionalBedrooms || 0), ba: String(p.bathrooms), st: String(p.stories), w: String(p.widthFt), d: String(p.depthFt),
+    fd: p.foundation, ev: p.elevated ? "Elevated" : "Not elevated", ef: p.elevated ? "true" : "false", gl: p.groundLevel ?? null, rh: p.maxRidgeHeight ?? null,
+    ga: p.garage ?? null, ce: p.ceilings ?? null, rp: p.roofPitch ?? null, fr: p.framing ?? null, aka: JSON.stringify(p.alsoKnownAs || []),
+    c: ["all", "house-plans", ...p.features.map((f) => FEATURE_TO_COLLECTION[f]).filter(Boolean)] });
+  const agreeing = BAKED.map(record);
+
+  // 1. Store and file agree: every plan comes from the store, nothing changes, nothing is kept from the file.
+  const same = mergeSpecs(BAKED, agreeing);
+  assert.equal(same.report.fromStore, BAKED.length);
+  assert.deepEqual(same.report.changed, {}, "store and file agree");
+  assert.equal(same.report.storeOnly.length, 0);
+  for (const k of ["elevator", "inLawSuite", "driveUnder", "garageADU", "elevated", "stories", "heatedSqFt"])
+    assert.ok(same.plans.every((p, i) => p[k] === BAKED[i][k]), `${k} matches`);
+
+  // Store-shaped fetch mock for loadLive: products.json, FAQ, study map and the plan-specs view.
+  const products = BAKED.map((p, i) => ({ handle: p.handle, body_html: "", images: [{ src: `https://cdn.shopify.com/${p.handle}.jpg` }],
+    variants: [{ id: 900000 + i, title: "PDF", option1: "PDF Files", price: String(p.priceFrom), available: true }] }));
+  let specsView = () => Response.json({ v: 1, count: agreeing.length, next: false, plans: agreeing });
+  let specsCalls = 0;
+  const store = async (url) => {
+    const u = String(url);
+    if (u.includes("view=plan-specs")) { specsCalls++; return specsView(); }
+    if (u.includes("view=study-map")) return Response.json({ price: 75, plans: [] });
+    if (u.includes("/pages/faq")) return new Response("<html></html>");
+    if (u.includes("/products.json")) return Response.json({ products: [...products, ...extraProducts] });
+    throw new Error("unexpected " + u);
+  };
+  let extraProducts = [];
+  const tool = async (name, args) => { _setLive(null); return JSON.parse((await callTool(name, args, store)).content[0].text); };
+
+  // 2. A spec changed in Shopify reaches search with no deploy.
+  const changed = agreeing.map((r) => r.h === "little-oak-enclosed" ? { ...r, sq: "2050" } : r);
+  specsView = () => Response.json({ v: 1, count: changed.length, next: false, plans: changed });
+  const moved = await tool("search_plans", { elevator: true, minSqFt: 2000, maxSqFt: 2100 });
+  assert.ok(moved.plans.some((p) => p.name === "Little Oak Enclosed Dining" && p.heatedSqFt === 2050), "search follows the store");
+  const dropped = changed.map((r) => r.h === "2299-sq-ft-ellies-hideaway" ? { ...r, c: r.c.filter((c) => c !== "house-plans-with-elevator") } : r);
+  specsView = () => Response.json({ v: 1, count: dropped.length, next: false, plans: dropped });
+  const noEllie = await tool("search_plans", { elevator: true, limit: 25 });
+  assert.ok(!noEllie.plans.some((p) => p.name === "Ellie's Hideaway"), "leaving the elevator collection removes the elevator flag");
+
+  // 3a. A failed read after a good one keeps the last store data (a hiccup never brings back older file values).
+  specsView = () => new Response("Not found", { status: 404 });
+  assert.equal((await tool("get_plan", { plan: "Little Oak Enclosed Dining" })).heatedSqFt, 2050, "last good store read kept");
+  // 3b. On a cold start the view fails, is missing, is short or is not JSON: the file answers, nothing is lost.
+  for (const broken of [() => new Response("Not found", { status: 404 }), () => new Response("<html>theme page</html>"),
+    () => Response.json({ v: 1, next: false, plans: agreeing.slice(0, 10) }), () => { throw new Error("offline"); }]) {
+    specsView = broken;
+    _setPlans(BAKED);
+    const all = await tool("search_plans", { limit: 25 });
+    assert.equal(all.count, BAKED.length, "file fallback keeps every plan");
+    const lo = await tool("get_plan", { plan: "Little Oak Enclosed Dining" });
+    assert.equal(lo.heatedSqFt, BAKED.find((p) => p.handle === "little-oak-enclosed").heatedSqFt, "file value after a failed read");
+  }
+  const pj = await (await worker.fetch(new Request("https://x/plans.json"))).json();
+  assert.ok(["file", "store (previous read)"].includes(pj.specsFrom));
+
+  // 4. A plan that exists only in the store appears, with just the fields the store gives.
+  const fresh = { h: "the-test-cottage", t: "The Test Cottage | Elevated Coastal Cottage | 1,500 Sq Ft | 3BR 2BA", ty: "Plan Set", sq: "1500", bd: "3", ba: "2", st: "2",
+    w: "30.0", d: "40.0", fd: "Pier / Piling", ev: "Elevated", c: ["all", "house-plans", "cottage-house-plans", "elevated-coastal-house-plans"] };
+  extraProducts = [{ handle: "the-test-cottage", body_html: "", images: [], variants: [{ id: 999999, title: "PDF", option1: "PDF Files", price: "1395.00", available: true }] }];
+  specsView = () => Response.json({ v: 1, count: agreeing.length + 1, next: false, plans: [...agreeing, fresh] });
+  const found = await tool("search_plans", { feature: "cottage", elevated: true, minBedrooms: 3, limit: 25 });
+  const tc = found.plans.find((p) => p.name === "The Test Cottage");
+  assert.ok(tc && tc.heatedSqFt === 1500 && tc.priceFrom === 1395 && tc.url.startsWith("https://intertwinehouseplans.com/products/the-test-cottage"), "store-only plan appears");
+  const tcFull = await tool("get_plan", { plan: "The Test Cottage" });
+  assert.equal(tcFull.elevator, false); assert.equal(tcFull.maxRidgeHeight, undefined, "no invented fields");
+  assert.equal((await tool("list_features", {})).totalPlans, BAKED.length + 1);
+
+  // 5. Junk in a store record never becomes a spec.
+  const junk = specsFromStore({ h: "x", sq: "about lots", bd: null, st: "", fd: "x".repeat(500), c: "not-a-list", ev: 7 });
+  assert.deepEqual(junk, {}, "unusable values are dropped");
+  assert.equal(mergeSpecs(BAKED, [{ h: "../../etc", sq: "1" }]).report.storeOnly.length, 0, "bad handles are ignored");
+
+  // 6. Paging: a second page is read when the view says there is one.
+  let pages = 0;
+  specsView = () => { pages++; return Response.json({ v: 1, next: pages === 1, plans: pages === 1 ? agreeing.slice(0, 40) : agreeing.slice(40) }); };
+  assert.equal((await tool("search_plans", { limit: 25 })).count, BAKED.length);
+  assert.equal(pages, 2);
+
+  _setPlans(BAKED); _setLive(live);
+  console.log("LIVE SPECS TESTS PASSED (store reads mocked)");
+}

@@ -5,13 +5,13 @@
 // Specs are baked in (plans.json). Photos, package prices, sale prices, the full write-up,
 // study sets and the FAQ are read live from the store's public pages, cached for 30 minutes.
 // If the store can't be reached, every tool still answers from the baked specs.
-import PLANS from "./plans.json" with { type: "json" };
+import BAKED_PLANS from "./plans.json" with { type: "json" };
 import OPENAPI from "../openapi.json" with { type: "json" };
 import { siteSearch, SearchBudget } from "./site-search.js";
 export { SearchBudget };
 
 const SITE = "https://intertwinehouseplans.com";
-const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.4.4",
+const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.5.0",
   icons: [{ src: "https://agents.intertwinehouseplans.com/icon.png", mimeType: "image/png", sizes: ["512x512"] }] };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
@@ -142,6 +142,93 @@ export function writeUp(html) {
 // ---------- live store data ----------
 let LIVE = null; // { at, byHandle, faq }
 
+// Plan specs. src/plans.json is the fallback; the store is the source. The theme view
+// /collections/all?view=plan-specs (templates/collection.plan-specs.liquid, Dec 21 2026) returns every plan's
+// plan_specs metafields and collection handles in one request. Each field the store provides replaces the
+// baked value; any field it lacks, or a failed read, keeps the baked value. A plan that exists only in the store
+// is added with the fields the store gives. PLANS always holds the current merged list.
+let PLANS = BAKED_PLANS;
+let SPECS = { source: "file" };
+const FEATURE_COLLECTIONS = { "elevated-coastal-house-plans": "elevated coastal", "house-plans-on-pilings-and-stilts": "pilings and stilts",
+  "drive-under-house-plans": "drive-under garage", "beach-house-plans": "beach", "house-plans-with-in-law-suite": "in-law suite",
+  "house-plans-with-elevator": "elevator", "cottage-house-plans": "cottage", "carriage-house-plans": "carriage house",
+  "garage-adu-plans": "garage ADU", "low-country-house-plans": "Low Country" };
+const FLAG_COLLECTIONS = { elevator: "house-plans-with-elevator", inLawSuite: "house-plans-with-in-law-suite",
+  driveUnder: "drive-under-house-plans", garageADU: "garage-adu-plans" };
+const specNum = (v) => { const m = String(v ?? "").replace(/,/g, "").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : undefined; };
+const specText = (v) => { const t = typeof v === "string" ? v.trim() : ""; return t && t.length <= 120 ? t : undefined; };
+function specList(v) {
+  if (Array.isArray(v)) return v.map(specText).filter(Boolean);
+  if (typeof v === "string") { try { const a = JSON.parse(v); if (Array.isArray(a)) return a.map(specText).filter(Boolean); } catch { /* plain text */ } }
+  return undefined;
+}
+// One store record to plan fields. Only fields with a usable value are returned.
+export function specsFromStore(r) {
+  const out = {};
+  const put = (k, v) => { if (v !== undefined && !(typeof v === "number" && !Number.isFinite(v))) out[k] = v; };
+  put("heatedSqFt", specNum(r.sq)); put("totalSqFt", specNum(r.tsq));
+  put("bedrooms", specNum(r.bd)); put("optionalBedrooms", specNum(r.obd)); put("bathrooms", specNum(r.ba));
+  put("stories", specNum(r.st)); put("widthFt", specNum(r.w)); put("depthFt", specNum(r.d));
+  put("foundation", specText(r.fd)); put("groundLevel", specText(r.gl)); put("maxRidgeHeight", specText(r.rh));
+  put("garage", specText(r.ga)); put("ceilings", specText(r.ce)); put("roofPitch", specText(r.rp)); put("framing", specText(r.fr));
+  const aka = specList(r.aka); if (aka && aka.length) out.alsoKnownAs = aka;
+  const ev = specText(r.ev);
+  if (ev) out.elevated = /^elevated$/i.test(ev);
+  else if (r.ef === true || r.ef === false) out.elevated = r.ef;
+  else if (r.ef === "true" || r.ef === "false") out.elevated = r.ef === "true";
+  if (Array.isArray(r.c)) {
+    const c = new Set(r.c.map(String));
+    for (const [flag, handle] of Object.entries(FLAG_COLLECTIONS)) out[flag] = c.has(handle);
+    out.features = Object.entries(FEATURE_COLLECTIONS).filter(([handle]) => c.has(handle)).map(([, f]) => f);
+  }
+  return out;
+}
+const SPEC_FIELDS = ["heatedSqFt", "totalSqFt", "bedrooms", "optionalBedrooms", "bathrooms", "stories", "widthFt", "depthFt", "foundation",
+  "elevated", "elevator", "inLawSuite", "driveUnder", "garageADU", "features"];
+// Merge the store's records over the baked list. Returns { plans, report } where report counts, without any buyer data,
+// how many plans came from the store, which baked fields were kept for lack of a store value, and store-only plans.
+export function mergeSpecs(baked, records) {
+  const byHandle = new Map();
+  for (const r of records || []) if (r && typeof r.h === "string" && /^[a-z0-9-]+$/.test(r.h)) byHandle.set(r.h, r);
+  const report = { fromStore: 0, kept: {}, changed: {}, storeOnly: [], notInStore: [] };
+  const plans = baked.map((p) => {
+    const r = byHandle.get(p.handle);
+    if (!r) { report.notInStore.push(p.handle); return p; }
+    byHandle.delete(p.handle);
+    report.fromStore++;
+    const live = specsFromStore(r);
+    for (const k of SPEC_FIELDS) {
+      if (!Object.hasOwn(live, k)) report.kept[k] = (report.kept[k] || 0) + 1;
+      else if (JSON.stringify(k === "features" ? [...live[k]].sort() : live[k]) !== JSON.stringify(k === "features" ? [...(p[k] || [])].sort() : p[k])) report.changed[k] = (report.changed[k] || 0) + 1;
+    }
+    return { ...p, ...live };
+  });
+  for (const [handle, r] of byHandle) {
+    const live = specsFromStore(r);
+    const title = specText(r.t) || handle;
+    const [name, subtitle] = title.split(" | ");
+    plans.push({ handle, name: name.trim(), subtitle: subtitle?.trim(), url: `${SITE}/products/${handle}`,
+      planType: specText(r.ty), features: [], ...live, liveOnly: true });
+    report.storeOnly.push(handle);
+  }
+  return { plans, report };
+}
+async function loadSpecs(fetcher, opts) {
+  const records = [];
+  for (let page = 1; page <= 3; page++) {
+    const res = await fetcher(`${SITE}/collections/all?view=plan-specs${page > 1 ? `&page=${page}` : ""}`, opts);
+    if (!res.ok) throw new Error(`plan specs ${res.status}`);
+    const data = JSON.parse(await res.text());
+    if (!data || data.v !== 1 || !Array.isArray(data.plans)) throw new Error("plan specs shape");
+    records.push(...data.plans);
+    if (!data.next) break;
+  }
+  // A short or empty read means the view is broken or missing; keep the baked list rather than lose plans.
+  if (records.length < Math.floor(BAKED_PLANS.length * 0.8)) throw new Error("plan specs short");
+  return records;
+}
+export function _setPlans(v) { PLANS = v; }
+
 // studyMap: the theme's /collections/all?view=study-map (theme 1.67, Nov 16 2026), the store's own
 // plan-to-study-set link: { price, plans: [{ h: plan handle, t: "own" | "made_to_order", v: variant id }] }.
 // Same rule as the plan page: a plan's own set; the $75 made-to-order set for other house plans;
@@ -215,8 +302,19 @@ async function loadLive(fetcher = fetch) {
   if (LIVE && Date.now() - LIVE.at < LIVE_TTL_MS) return LIVE;
   try {
     const opts = { cf: { cacheTtl: 1800, cacheEverything: true }, headers: { "User-Agent": "IntertwinePlanFinder/1.2 (+https://agents.intertwinehouseplans.com)" } };
-    const [pr, fr, mr] = await Promise.all([fetcher(`${SITE}/products.json?limit=250`, opts), fetcher(`${SITE}/pages/faq`, opts).catch(() => null),
-      fetcher(`${SITE}/collections/all?view=study-map`, opts).catch(() => null)]);
+    const [pr, fr, mr, sr] = await Promise.all([fetcher(`${SITE}/products.json?limit=250`, opts), fetcher(`${SITE}/pages/faq`, opts).catch(() => null),
+      fetcher(`${SITE}/collections/all?view=study-map`, opts).catch(() => null), loadSpecs(fetcher, opts).catch((e) => e)]);
+    if (Array.isArray(sr)) {
+      const { plans, report } = mergeSpecs(BAKED_PLANS, sr);
+      PLANS = plans;
+      SPECS = { source: "store", at: Date.now(), ...report };
+      // Counts and handles only; never buyer text.
+      const kept = Object.values(report.kept).reduce((a, b) => a + b, 0);
+      if (kept || report.storeOnly.length || report.notInStore.length) console.warn("plan_specs_partial", JSON.stringify({ kept: report.kept, storeOnly: report.storeOnly, notInStore: report.notInStore }));
+    } else {
+      SPECS = { source: SPECS?.source === "store" ? "store (previous read)" : "file", at: Date.now(), error: String(sr?.message || sr).slice(0, 80) };
+      console.warn("plan_specs_fallback", SPECS.error);
+    }
     if (!pr.ok) throw new Error(`products ${pr.status}`);
     const { products } = await pr.json();
     const faq = fr && fr.ok ? parseFaq(await fr.text()) : (LIVE ? LIVE.faq : []);
@@ -491,7 +589,10 @@ function record(env, ctx, msgs, results, ua) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url); const origin = url.origin;
-    if (url.pathname === "/search") return siteSearch(request, env, { plans: PLANS, searchSchema: TOOLS[0].inputSchema, lotSchema: TOOLS[2].inputSchema, loadLive, match: matchSitePlans });
+    if (url.pathname === "/search") {
+      if (request.method === "POST") await loadLive();
+      return siteSearch(request, env, { plans: PLANS, searchSchema: TOOLS[0].inputSchema, lotSchema: TOOLS[2].inputSchema, loadLive, match: matchSitePlans });
+    }
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     // Server card at the well-known path, plus <endpoint>/server-card as in the MCP Server Card proposal (SEP-2127).
     if (url.pathname === "/.well-known/mcp/server-card.json" || url.pathname === "/mcp/server-card") return json(CARD(origin));
@@ -500,7 +601,7 @@ export default {
     // Glama ownership claim for this endpoint; keep published to stay verified.
     if (url.pathname === "/mcp/.well-known/glama.json" || url.pathname === "/.well-known/glama.json")
       return json({ $schema: "https://glama.ai/mcp/schemas/connector.json", claim: GLAMA_CLAIM });
-    if (url.pathname === "/plans.json") { const live = await loadLive(); return json({ source: SITE, designer: DESIGNER.designer, count: PLANS.length, plans: PLANS.map((p) => full(p, live)) }); }
+    if (url.pathname === "/plans.json") { const live = await loadLive(); return json({ source: SITE, designer: DESIGNER.designer, count: PLANS.length, specsFrom: SPECS.source, specsAt: SPECS.at ? new Date(SPECS.at).toISOString() : undefined, plans: PLANS.map((p) => full(p, live)) }); }
     if (url.pathname === "/.well-known/openai-apps-challenge" && OPENAI_APPS_CHALLENGE)
       return new Response(OPENAI_APPS_CHALLENGE, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
     if (url.pathname === `/${INDEXNOW_KEY}.txt`) return new Response(INDEXNOW_KEY, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
