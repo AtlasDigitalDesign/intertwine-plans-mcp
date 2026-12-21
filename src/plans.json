@@ -807,7 +807,7 @@
   "bathrooms": 2.5,
   "heatedSqFt": 2000,
   "totalSqFt": 4010,
-  "stories": 2,
+  "stories": 1,
   "widthFt": 39.0,
   "depthFt": 76.0,
   "foundation": "Pier / Piling",
@@ -923,7 +923,7 @@
   "depthFt": 56.0,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
@@ -932,6 +932,7 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "in-law suite",
    "beach",
    "drive-under garage"
@@ -961,7 +962,7 @@
   "depthFt": 66.0,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
@@ -971,6 +972,7 @@
    "elevated coastal",
    "cottage",
    "pilings and stilts",
+   "elevator",
    "in-law suite",
    "beach",
    "drive-under garage"
@@ -1342,7 +1344,7 @@
   "bathrooms": 2.5,
   "heatedSqFt": 1784,
   "totalSqFt": 4160,
-  "stories": 2,
+  "stories": 1,
   "widthFt": 56.0,
   "depthFt": 52.1667,
   "foundation": "Pier / Piling",
@@ -2050,7 +2052,7 @@
   "depthFt": 64.0,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
@@ -2059,6 +2061,7 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "in-law suite",
    "drive-under garage"
   ],

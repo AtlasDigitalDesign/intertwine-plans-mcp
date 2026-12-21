@@ -54,7 +54,7 @@ assert.equal(heron.garage, "2-car drive-under"); assert.equal(heron.fitsLotsFrom
 assert.ok(heron.description.includes("Key Design Features")); assert.ok(heron.requestChanges.includes("modification-request"));
 assert.ok(heron.url.includes("utm_source=mcp")); assert.ok(heron.pricesAsOf);
 const s = await call("search_plans", { elevated: true, elevator: true, minBedrooms: 3, maxSqFt: 2500 });
-assert.equal(s.count, 5); console.log("search ok", s.count);
+assert.equal(s.count, 7); // 7 since Dec 21: Palmetto Beach Hut and The Quinn Pilings have elevators (Angela via Jeff) console.log("search ok", s.count);
 const f = await call("buying_help", { topic: "faq", question: "license" }); assert.equal(f.questions.length, 1);
 const b = await call("buying_help", { topic: "built_homes" }); assert.equal(b.plans.length, 3);
 const w = await call("buying_help", { topic: "whats_included" }); assert.ok(w.text.includes("Chief Architect"));
@@ -73,7 +73,7 @@ _setLive(live);
 const post = (body) => worker.fetch(new Request("https://x/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 const tl = await (await post({ jsonrpc: "2.0", id: 1, method: "tools/list" })).json();
 assert.equal(tl.result.tools.length, 6);
-const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.4.3"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
+const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.4.4"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
 const card2 = await (await worker.fetch(new Request("https://x/mcp/server-card"))).json(); assert.deepEqual(card2, card);
 console.log("ALL TESTS PASSED");
 const gj = await (await worker.fetch(new Request("https://x/mcp/.well-known/glama.json"))).json();
@@ -151,7 +151,7 @@ const TABLE = [
       assert.equal(body.filters.styles, undefined, "no style the buyer didn't name");
       assert.equal(body.filters.stories, undefined, "no story count the buyer didn't give");
       assert.equal(body.filters.maxWidthFt, undefined, "no width the buyer didn't give");
-      assert.equal(recs[0].name, "Little Oak Enclosed Dining", "closest size first");
+      assert.equal(recs[0].name, "Palmetto Beach Hut", "closest size first (2,018 sq ft; elevator confirmed Dec 21)");
       assert.equal(body.filters.elevator, true);
       assert.equal(body.filters.minSqFt, 1700); assert.equal(body.filters.maxSqFt, 2300);
       assert.ok(body.approximate);
