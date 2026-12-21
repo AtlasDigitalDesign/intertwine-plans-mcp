@@ -108,6 +108,8 @@ globalThis.fetch = async (url, options) => {
     assert.equal(sent.model, "claude-haiku-5-5");
     assert.equal(sent.output_config.format.schema.additionalProperties, false);
     assert.equal(sent.output_config.format.schema.properties.filters.additionalProperties, false);
+    assert.ok(Object.keys(sent.output_config.format.schema.properties.filters.properties).length <= 14, "schema stays small");
+    assert.ok(!JSON.stringify(sent.output_config.format.schema).match(/"(minimum|maximum|exclusiveMinimum|default)"/), "no unsupported constraints");
     if (failModel) return new Response(null, { status: 503 });
     return Response.json({ content: [{ type: "text", text: JSON.stringify(response) }] });
   }
