@@ -31,6 +31,6 @@ curl -X POST https://agents.intertwinehouseplans.com/mcp \
 
 ## Data
 
-69 plan sets (58 house plans and 11 garage ADU plans) by Angela Kamer, residential designer. The plan page is always the source of truth.
+70 plan sets (59 house plans and 11 garage ADU plans) by Angela Kamer, residential designer. The plan page is always the source of truth.
 
 Built by [Atlas Digital Design](https://atlasdigital.design).
