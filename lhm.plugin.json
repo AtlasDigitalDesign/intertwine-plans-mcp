@@ -68,6 +68,10 @@
             "type": "boolean",
             "description": "Garage with an apartment or ADU"
           },
+          "virtualTour": {
+            "type": "boolean",
+            "description": "Has a 360-degree virtual tour on the plan page"
+          },
           "feature": {
             "type": "string",
             "enum": [
@@ -80,7 +84,8 @@
               "cottage",
               "carriage house",
               "garage ADU",
-              "Low Country"
+              "Low Country",
+              "virtual tour"
             ],
             "description": "A style or collection"
           },
@@ -240,5 +245,5 @@
       }
     }
   ],
-  "version": "1.5.0"
+  "version": "1.6.0"
 }

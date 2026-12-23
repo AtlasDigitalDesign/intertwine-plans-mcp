@@ -23,6 +23,7 @@ export const VOCABULARY = [
   { words: "drive-under garage, parking underneath, park under the house", meaning: "driveUnder=true (hard)" },
   { words: "in-law suite, mother-in-law suite, multigenerational, space for parents", meaning: "inLawSuite=true (hard)" },
   { words: "garage apartment, apartment above the garage, garage with an apartment, ADU", meaning: "garageADU=true (hard)" },
+  { words: "virtual tour, 3D tour, 360 tour, walkthrough, walk through the house", meaning: "virtualTour=true (hard); a walk-through pantry or closet is not a tour" },
   { words: "carriage house", meaning: "feature=carriage house (hard)" },
   { words: "4 bed, four bedrooms, 4br, 4bd", meaning: "bedroom count; code decides exact vs at least from the wording" },
   { words: "at least 4 bedrooms, 4+ bedrooms, 4 or more bedrooms", meaning: "minBedrooms=4" },
@@ -52,7 +53,8 @@ const STYLES = [
   { feature: "Low Country", re: /\blow\s*-?\s*country\b/i },
 ];
 const HARD_FEATURE_FOR = { "elevated coastal": ["elevated", true], "pilings and stilts": ["elevated", true], "drive-under garage": ["driveUnder", true],
-  "in-law suite": ["inLawSuite", true], elevator: ["elevator", true], "garage ADU": ["garageADU", true] };
+  "in-law suite": ["inLawSuite", true], elevator: ["elevator", true], "garage ADU": ["garageADU", true],
+  "virtual tour": ["virtualTour", true] };
 export const STYLE_FEATURES = new Set(STYLES.map((s) => s.feature));
 export { HARD_FEATURE_FOR };
 
@@ -120,6 +122,10 @@ export function parseQuery(raw, plans = []) {
   if (/\bin[- ]?law\b|\bmulti[- ]?gen(?:erational)?\b|\bspace for (?:my |our )?parents\b/.test(t)) filters.inLawSuite = !negated(t, "(?:mother[- ])?in[- ]?law");
   // Garage apartment.
   if (/\bgarage (?:apartment|apt|adu)\b|\bapartment (?:above|over) (?:the |a )?garage\b|\bgarage with (?:an? )?(?:apartment|apt|adu)\b|\badu\b|\bgranny flat\b/.test(t)) filters.garageADU = true;
+  // Virtual tour (the 360 walkthrough on the plan page). "Walk-through pantry" is a room and "video tour" is a different thing.
+  const TOUR = "(?:(?:virtual|interactive|online|3d|360)(?:\\s*(?:°|degrees?))?[\\s-]+){0,2}(?:(?:house|home)\\s+)?(?:tours?\\b|walk[\\s-]?(?:throughs?|thrus?)\\b(?!\\s+(?:pantry|pantries|closets?|showers?|kitchens?|butler|laundry|mud\\s?room|bath|dressing|wardrobe)))";
+  const tourText = t.replace(/\b(?:video|youtube)\s+(?:tours?|walk[\s-]?throughs?)\b/g, " ");
+  if (new RegExp(`\\b${TOUR}`).test(tourText)) filters.virtualTour = !negated(tourText, TOUR);
   if (/\bcarriage house\b/.test(t)) filters.feature = "carriage house";
 
   // Bedrooms.
@@ -195,8 +201,8 @@ export function mergeReadings(model, parsed) {
   const filters = { ...model };
   const p = parsed.filters;
   // Yes/no requirements come only from the buyer's own words, so the model can never add one they didn't ask for.
-  for (const key of ["elevated", "elevator", "driveUnder", "inLawSuite", "garageADU"]) delete filters[key];
-  for (const key of ["elevated", "elevator", "driveUnder", "inLawSuite", "garageADU", "stories", "maxWidthFt", "maxDepthFt", "lotWidthFt", "lotDepthFt", "sideSetbackFt", "frontSetbackFt", "rearSetbackFt", "minBathrooms", "maxBedrooms"]) {
+  for (const key of ["elevated", "elevator", "driveUnder", "inLawSuite", "garageADU", "virtualTour"]) delete filters[key];
+  for (const key of ["elevated", "elevator", "driveUnder", "inLawSuite", "garageADU", "virtualTour", "stories", "maxWidthFt", "maxDepthFt", "lotWidthFt", "lotDepthFt", "sideSetbackFt", "frontSetbackFt", "rearSetbackFt", "minBathrooms", "maxBedrooms"]) {
     if (Object.hasOwn(p, key)) filters[key] = p[key];
   }
   // Size: the buyer's own wording decides hard limit vs approximate range.

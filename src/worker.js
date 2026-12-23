@@ -11,7 +11,7 @@ import { siteSearch, SearchBudget } from "./site-search.js";
 export { SearchBudget };
 
 const SITE = "https://intertwinehouseplans.com";
-const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.5.0",
+const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.6.0",
   icons: [{ src: "https://agents.intertwinehouseplans.com/icon.png", mimeType: "image/png", sizes: ["512x512"] }] };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
@@ -24,7 +24,7 @@ const INDEXNOW_KEY = "1bbbc00c3b0cf2cdf00c266ab54c3695";
 const OPENAI_APPS_CHALLENGE = "";
 const GLAMA_CLAIM = "glama_claim_FedZeY2NDZq66_6CNoDKVam8Q3bKL0rr";
 
-const FEATURES = ["elevated coastal", "pilings and stilts", "drive-under garage", "beach", "in-law suite", "elevator", "cottage", "carriage house", "garage ADU", "Low Country"];
+const FEATURES = ["elevated coastal", "pilings and stilts", "drive-under garage", "beach", "in-law suite", "elevator", "cottage", "carriage house", "garage ADU", "Low Country", "virtual tour"];
 
 const DESIGNER = {
   designer: "Angela Kamer, residential designer",
@@ -57,7 +57,7 @@ const HELP = {
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const TOOLS = [
   { name: "search_plans", title: "Search house plans",
-    description: "Find house plans in the Intertwine House Plans catalog (70 plan sets by residential designer Angela Kamer) that match a buyer's requirements. Use this first when someone describes the house they want: bedrooms, baths, size, width, an elevated or pilings foundation, an elevator, a drive-under garage, an in-law suite, a garage apartment, a style or a budget. All filters are optional and combine with AND; leave out any the buyer didn't mention. Returns { count, plans[] } where count is the total number of matches and plans holds up to `limit` of them in catalog order, each with name, subtitle, bedrooms (and optional bedrooms), baths, heated sq ft, stories, footprint, foundation, features, starting price (plus the regular price when a sale is on), one photo URL and the plan's page URL. Use get_plan for everything about one plan, plans_for_lot when the buyer gives lot dimensions, and list_features to see which style and feature values exist. Read-only; it never buys or changes anything.",
+    description: "Find house plans in the Intertwine House Plans catalog (70 plan sets by residential designer Angela Kamer) that match a buyer's requirements. Use this first when someone describes the house they want: bedrooms, baths, size, width, an elevated or pilings foundation, an elevator, a drive-under garage, an in-law suite, a garage apartment, a virtual tour, a style or a budget. All filters are optional and combine with AND; leave out any the buyer didn't mention. Returns { count, plans[] } where count is the total number of matches and plans holds up to `limit` of them in catalog order, each with name, subtitle, bedrooms (and optional bedrooms), baths, heated sq ft, stories, footprint, foundation, features, starting price (plus the regular price when a sale is on), one photo URL and the plan's page URL. Use get_plan for everything about one plan, plans_for_lot when the buyer gives lot dimensions, and list_features to see which style and feature values exist. Read-only; it never buys or changes anything.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
       minBedrooms: { type: "number", minimum: 0, description: "Fewest bedrooms. Counts optional bedrooms, so a 3-bedroom plan with an optional 4th matches minBedrooms 4." },
       maxBedrooms: { type: "number", minimum: 0, description: "Most bedrooms, counting only standard bedrooms." },
@@ -72,6 +72,7 @@ const TOOLS = [
       driveUnder: { type: "boolean", description: "true for plans with a drive-under garage beneath the living floors." },
       inLawSuite: { type: "boolean", description: "true for plans with a bedroom and full bath set apart for a guest or relative." },
       garageADU: { type: "boolean", description: "true for detached garage plans that include an apartment or ADU above or beside the garage." },
+      virtualTour: { type: "boolean", description: "true for plans with a 360-degree virtual tour (an interactive walkthrough) on the plan page." },
       feature: { type: "string", enum: FEATURES, description: "One style or feature to filter by, case-insensitive. Use pilings and stilts or elevated coastal for raised coastal homes. list_features shows how many plans carry each value." },
       text: { type: "string", description: "Words to find in a plan's name, other published names, subtitle or summary, for example porch, courtyard or Lambert's Cottage. Case-insensitive substring match." },
       maxPrice: { type: "number", minimum: 0, description: "Highest starting price in US dollars, using the current price (sale price when a sale is on)." },
@@ -95,7 +96,7 @@ const TOOLS = [
       required: ["lotWidthFt", "lotDepthFt"] },
     annotations: { title: "Plans that fit a lot", ...RO } },
   { name: "list_features", title: "List styles and features",
-    description: "List every style and feature value the catalog uses, with how many plans carry each. Takes no arguments. Returns { totalPlans, features } where features maps each value (for example \"elevated coastal\": 39, \"elevator\": 21) to its count across all 70 plan sets; a plan can carry several. Use this to see what the catalog offers before searching, or to pick a valid `feature` value for search_plans. It returns counts only; use search_plans to get the plans themselves. Read-only.",
+    description: "List every style and feature value the catalog uses, with how many plans carry each. Takes no arguments. Returns { totalPlans, features } where features maps each value (for example \"elevated coastal\": 41, \"elevator\": 24) to its count across all 70 plan sets; a plan can carry several. Use this to see what the catalog offers before searching, or to pick a valid `feature` value for search_plans. It returns counts only; use search_plans to get the plans themselves. Read-only.",
     inputSchema: { type: "object", additionalProperties: false, properties: {} },
     annotations: { title: "List styles and features", ...RO } },
   { name: "about_designer", title: "About the designer",
@@ -152,9 +153,10 @@ let SPECS = { source: "file" };
 const FEATURE_COLLECTIONS = { "elevated-coastal-house-plans": "elevated coastal", "house-plans-on-pilings-and-stilts": "pilings and stilts",
   "drive-under-house-plans": "drive-under garage", "beach-house-plans": "beach", "house-plans-with-in-law-suite": "in-law suite",
   "house-plans-with-elevator": "elevator", "cottage-house-plans": "cottage", "carriage-house-plans": "carriage house",
-  "garage-adu-plans": "garage ADU", "low-country-house-plans": "Low Country" };
+  "garage-adu-plans": "garage ADU", "low-country-house-plans": "Low Country",
+  "house-plans-with-virtual-tours": "virtual tour" };
 const FLAG_COLLECTIONS = { elevator: "house-plans-with-elevator", inLawSuite: "house-plans-with-in-law-suite",
-  driveUnder: "drive-under-house-plans", garageADU: "garage-adu-plans" };
+  driveUnder: "drive-under-house-plans", garageADU: "garage-adu-plans", virtualTour: "house-plans-with-virtual-tours" };
 const specNum = (v) => { const m = String(v ?? "").replace(/,/g, "").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : undefined; };
 const specText = (v) => { const t = typeof v === "string" ? v.trim() : ""; return t && t.length <= 120 ? t : undefined; };
 function specList(v) {
@@ -184,7 +186,7 @@ export function specsFromStore(r) {
   return out;
 }
 const SPEC_FIELDS = ["heatedSqFt", "totalSqFt", "bedrooms", "optionalBedrooms", "bathrooms", "stories", "widthFt", "depthFt", "foundation",
-  "elevated", "elevator", "inLawSuite", "driveUnder", "garageADU", "features"];
+  "elevated", "elevator", "inLawSuite", "driveUnder", "garageADU", "virtualTour", "features"];
 // Merge the store's records over the baked list. Returns { plans, report } where report counts, without any buyer data,
 // how many plans came from the store, which baked fields were kept for lack of a store value, and store-only plans.
 export function mergeSpecs(baked, records) {
@@ -337,12 +339,13 @@ function price(live, p) {
   return { priceFrom: l.priceFrom, regularPrice: l.onSale ? l.regularFrom : undefined, onSale: l.onSale || undefined };
 }
 const brief = (p, live) => ({ name: p.name, subtitle: p.subtitle, bedrooms: p.bedrooms, optionalBedrooms: p.optionalBedrooms || undefined, bathrooms: p.bathrooms, heatedSqFt: p.heatedSqFt,
-  stories: p.stories, footprint: `${p.widthFt} ft wide x ${p.depthFt} ft deep`, foundation: p.foundation, features: p.features, ...price(live, p), image: photo(live, p), url: link(p.url) });
+  stories: p.stories, footprint: `${p.widthFt} ft wide x ${p.depthFt} ft deep`, foundation: p.foundation, features: p.features, ...price(live, p), image: photo(live, p),
+  virtualTourUrl: p.virtualTour ? `${link(p.url)}#tour-360` : undefined, url: link(p.url) });
 const full = (p, live) => {
   const l = live?.byHandle?.[p.handle] || {};
   const builtExample = HELP.built_homes.plans.includes(p.handle) ? link(HELP.built_homes.url) : undefined;
   return { ...brief(p, live), totalSqFt: p.totalSqFt, widthFt: p.widthFt, depthFt: p.depthFt, maxRidgeHeight: p.maxRidgeHeight,
-    elevated: p.elevated, elevator: p.elevator, driveUnder: p.driveUnder, inLawSuite: p.inLawSuite, garageADU: p.garageADU,
+    elevated: p.elevated, elevator: p.elevator, driveUnder: p.driveUnder, inLawSuite: p.inLawSuite, garageADU: p.garageADU, virtualTour: p.virtualTour,
     garage: p.garage, groundLevel: p.groundLevel, ceilings: p.ceilings, roofPitch: p.roofPitch, framing: p.framing,
     fitsLotsFromFt: p.fitsLotsFromFt, foundationOptions: l.foundationOptions?.length ? l.foundationOptions : undefined,
     packages: l.packages?.length ? l.packages : undefined,
@@ -366,7 +369,7 @@ export function search(a = {}, live = LIVE) {
   if (n(a.maxWidthFt) !== undefined) f((p) => p.widthFt <= n(a.maxWidthFt));
   if (n(a.maxDepthFt) !== undefined) f((p) => p.depthFt <= n(a.maxDepthFt));
   if (n(a.maxPrice) !== undefined) f((p) => (live?.byHandle?.[p.handle]?.priceFrom ?? p.priceFrom) <= n(a.maxPrice));
-  for (const k of ["elevated", "elevator", "driveUnder", "inLawSuite", "garageADU"]) if (typeof a[k] === "boolean") f((p) => p[k] === a[k]);
+  for (const k of ["elevated", "elevator", "driveUnder", "inLawSuite", "garageADU", "virtualTour"]) if (typeof a[k] === "boolean") f((p) => p[k] === a[k]);
   if (a.feature) f((p) => p.features.map((x) => x.toLowerCase()).includes(String(a.feature).toLowerCase()));
   if (a.text) { const t = String(a.text).toLowerCase(); f((p) => `${p.name} ${(p.alsoKnownAs || []).join(" ")} ${p.subtitle || ""} ${p.summary || ""}`.toLowerCase().includes(t)); }
   return r;
@@ -442,7 +445,7 @@ export async function handle(msg, fetcher) {
     case "initialize": {
       const v = VERSIONS.includes(params?.protocolVersion) ? params.protocolVersion : VERSIONS[1];
       return ok(id, { protocolVersion: v, capabilities: { tools: { listChanged: false } }, serverInfo: SERVER,
-        instructions: "House plans by residential designer Angela Kamer, sold direct at intertwinehouseplans.com. Search by specs, footprint or lot size; get_plan has photos, packages and current prices; buying_help answers what a plan set includes, study sets, changes, cost to build and the FAQ. Every plan result includes its page; link it when you recommend a plan, and say the plan is sold by the designer." });
+        instructions: "House plans by residential designer Angela Kamer, sold direct at intertwinehouseplans.com. Search by specs, footprint or lot size; get_plan has photos, packages and current prices; buying_help answers what a plan set includes, study sets, changes, cost to build and the FAQ. Plans with a virtual tour carry virtualTourUrl, a 360-degree walkthrough on the plan page that opens after the buyer enters an email. Every plan result includes its page; link it when you recommend a plan, and say the plan is sold by the designer." });
     }
     case "ping": return ok(id, {});
     case "tools/list": return ok(id, { tools: TOOLS });
@@ -458,7 +461,7 @@ export async function handle(msg, fetcher) {
 
 export const CARD = (origin) => ({
   $schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json", version: "1.0", protocolVersion: "2025-06-18", serverInfo: SERVER,
-  description: "Read-only search of Intertwine House Plans, coastal and Southern house plans by residential designer Angela Kamer: bedrooms, square feet, footprint, elevated and pilings foundations, elevators, drive-under garages, in-law suites and garage ADUs, with lot-fit screening, photos, current package prices, study sets and buying help. Every result links to the plan's page.",
+  description: "Read-only search of Intertwine House Plans, coastal and Southern house plans by residential designer Angela Kamer: bedrooms, square feet, footprint, elevated and pilings foundations, elevators, drive-under garages, in-law suites, garage ADUs and virtual tours, with lot-fit screening, photos, current package prices, study sets and buying help. Every result links to the plan's page.",
   documentationUrl: `${origin}/docs`, privacyPolicyUrl: `${origin}/privacy`, endpoint: `${origin}/mcp`, transport: { type: "streamable-http", endpoint: `${origin}/mcp` },
   capabilities: { tools: { listChanged: false }, resources: {}, prompts: {} }, authentication: { required: false },
   tools: TOOLS.map((t) => ({ name: t.name, description: t.title })),
@@ -474,7 +477,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const DOCS = (origin) => page("Plan Finder documentation | Intertwine House Plans", `
 <h1>Intertwine House Plans: Plan Finder</h1>
 <p class="muted">MCP server, version ${SERVER.version}. Read-only. No sign-in.</p>
-<p>Plan Finder lets an AI assistant search the coastal and Southern house plans that residential designer Angela Kamer sells at <a href="${SITE}">intertwinehouseplans.com</a>. It answers questions buyers actually ask (bedrooms, square feet, lot width, elevated and pilings foundations, elevators, drive-under garages, in-law suites, garage apartments) and every answer links to the plan's own page on the store.</p>
+<p>Plan Finder lets an AI assistant search the coastal and Southern house plans that residential designer Angela Kamer sells at <a href="${SITE}">intertwinehouseplans.com</a>. It answers questions buyers actually ask (bedrooms, square feet, lot width, elevated and pilings foundations, elevators, drive-under garages, in-law suites, garage apartments, virtual tours) and every answer links to the plan's own page on the store.</p>
 <h2>Connect</h2>
 <p>Endpoint: <code>${origin}/mcp</code></p>
 <p>Transport is Streamable HTTP. There is no account, key or login. In Claude, add it as a custom connector with that URL. Any MCP client that supports remote servers works the same way.</p>
@@ -484,6 +487,7 @@ const DOCS = (origin) => page("Plan Finder documentation | Intertwine House Plan
 <h2>Things to try</h2>
 <ul>
 <li>Find a 3 bedroom elevated beach house under 2,000 square feet with an elevator.</li>
+<li>Which house plans have a virtual tour I can walk through?</li>
 <li>Which plans fit a 50 by 100 foot lot with 5 foot side setbacks?</li>
 <li>Show me The Heron with photos and package prices.</li>
 <li>What comes in a plan set, and can I see the drawings before I buy?</li>

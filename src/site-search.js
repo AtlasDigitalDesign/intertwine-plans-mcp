@@ -171,6 +171,7 @@ function requirementGroups(reading) {
   if (f.driveUnder != null) add("driveUnder", f.driveUnder ? "a drive-under garage" : "no drive-under garage", ["driveUnder"]);
   if (f.inLawSuite != null) add("inLawSuite", f.inLawSuite ? "an in-law suite" : "no in-law suite", ["inLawSuite"]);
   if (f.garageADU != null) add("garageADU", f.garageADU ? "a garage apartment" : "no garage apartment", ["garageADU"]);
+  if (f.virtualTour != null) add("virtualTour", f.virtualTour ? "a virtual tour" : "no virtual tour", ["virtualTour"]);
   if (f.feature) add("feature", `a ${f.feature}`, ["feature"]);
   if (f.maxWidthFt != null || f.maxDepthFt != null) add("footprint", [f.maxWidthFt != null && `no wider than ${f.maxWidthFt} ft`, f.maxDepthFt != null && `no deeper than ${f.maxDepthFt} ft`].filter(Boolean).join(" and "), ["maxWidthFt", "maxDepthFt"]);
   if (f.lotWidthFt != null || f.lotDepthFt != null) add("lot", f.lotDepthFt != null ? `a ${f.lotWidthFt} by ${f.lotDepthFt} ft lot` : `a ${f.lotWidthFt} ft wide lot`, ["lotWidthFt", "lotDepthFt", "sideSetbackFt", "frontSetbackFt", "rearSetbackFt"]);
@@ -221,6 +222,7 @@ function whyFor(plan, reading) {
   if (f.driveUnder === true && plan.driveUnder) facts.push("drive-under garage");
   if (f.inLawSuite === true && plan.inLawSuite) facts.push("in-law suite");
   if (f.garageADU === true && plan.garageADU) facts.push("garage apartment");
+  if (f.virtualTour === true && plan.virtualTour) facts.push("virtual tour");
   if (f.feature && plan.features.includes(f.feature)) facts.push(f.feature);
   for (const style of [...reading.mustStyles, ...reading.styles]) if (plan.features.includes(style)) facts.push(style);
   const n = reading.bedroomTarget;
@@ -264,7 +266,7 @@ function log(env, { query = "", relevant = false, filters = {}, count = 0, exact
   try {
     // Only catalog-specific tokens and numbers are retained; contact details and arbitrary names stay out.
     const safeWords = query.toLowerCase().match(/[a-z]+|\d+(?:[,.]\d+)*/g) || [];
-    const vocabulary = /^(?:i|we|want|need|looking|for|a|an|the|with|and|or|on|in|of|to|under|over|around|between|at|least|most|about|wide|deep|width|depth|foot|feet|ft|sq|square|heated|house|home|plan|plans|bed|beds|bedroom|bedrooms|bath|baths|bathroom|bathrooms|cottage|coastal|beach|elevated|elevator|stilts|pilings|piers|garage|adu|suite|lot|low|country|lowcountry|carriage|porch|floor|story|stories|single|one|two|three|four|five|ranch|drive|beneath|apartment|mother|law|multigenerational|budget|price|parking|raised|flood|zone|narrow|small|large|room|rooms)$/;
+    const vocabulary = /^(?:i|we|want|need|looking|for|a|an|the|with|and|or|on|in|of|to|under|over|around|between|at|least|most|about|wide|deep|width|depth|foot|feet|ft|sq|square|heated|house|home|plan|plans|bed|beds|bedroom|bedrooms|bath|baths|bathroom|bathrooms|cottage|coastal|beach|elevated|elevator|stilts|pilings|piers|garage|adu|suite|lot|low|country|lowcountry|carriage|porch|floor|story|stories|single|one|two|three|four|five|ranch|drive|beneath|apartment|mother|law|multigenerational|budget|price|parking|raised|flood|zone|narrow|small|large|room|rooms|virtual|tour|tours|walkthrough|walkthroughs|interactive)$/;
     const phrase = relevant && !blocked ? safeWords.filter((word) => vocabulary.test(word) || /^\d+(?:[,.]\d+)*$/.test(word)).join(" ").slice(0, 200) : "";
     const safeFilters = Object.fromEntries(Object.entries(filters).filter(([key]) => key !== "text"));
     env?.USAGE?.writeDataPoint({ indexes: ["site_search"], blobs: ["site_search", phrase, JSON.stringify(safeFilters)], doubles: [Number(relevant), Object.keys(filters).length, count, Number(fallback), Number(blocked), exactCount] });

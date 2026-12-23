@@ -20,6 +20,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "32' 9\"",
   "studySetAvailable": false,
   "features": [],
@@ -50,6 +51,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "34' 9\"",
   "studySetAvailable": false,
   "features": [
@@ -91,6 +93,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "39' 8\"",
   "studySetAvailable": true,
   "features": [
@@ -130,6 +133,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "24' 8\"",
   "studySetAvailable": false,
   "features": [
@@ -164,6 +168,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "27' 11\"",
   "studySetAvailable": false,
   "features": [
@@ -201,6 +206,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "31' 6\"",
   "studySetAvailable": true,
   "features": [
@@ -237,6 +243,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "34' 9\"",
   "studySetAvailable": false,
   "features": [
@@ -276,6 +283,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "39' 2\"",
   "studySetAvailable": true,
   "features": [
@@ -316,6 +324,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "37' 9\"",
   "studySetAvailable": true,
   "features": [
@@ -357,6 +366,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "37' 9\"",
   "studySetAvailable": true,
   "features": [
@@ -397,6 +407,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "36' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -436,6 +447,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "36' 9\"",
   "studySetAvailable": true,
   "features": [
@@ -474,6 +486,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "36' 9\"",
   "studySetAvailable": true,
   "features": [
@@ -511,6 +524,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "34' 9\"",
   "studySetAvailable": false,
   "features": [
@@ -550,6 +564,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "29' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -583,6 +598,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "33' 8\"",
   "studySetAvailable": true,
   "features": [
@@ -624,6 +640,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "33' 8\"",
   "studySetAvailable": false,
   "features": [
@@ -661,6 +678,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "30' 0\"",
   "studySetAvailable": false,
   "features": [],
@@ -694,6 +712,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": true,
   "maxRidgeHeight": "30' 6\"",
   "studySetAvailable": true,
   "features": [
@@ -702,7 +721,8 @@
    "pilings and stilts",
    "elevator",
    "beach",
-   "drive-under garage"
+   "drive-under garage",
+   "virtual tour"
   ],
   "summary": "1,430 sq ft elevated coastal cottage house plan with 3 beds, 2.5 baths and an elevator. 30' front porch, vaulted living, rear grilling deck.",
   "garage": "2-car drive-under",
@@ -733,6 +753,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "30' 6\"",
   "studySetAvailable": true,
   "features": [
@@ -775,6 +796,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "29' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -816,6 +838,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "35' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -855,6 +878,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "25' 0\"",
   "studySetAvailable": false,
   "features": [
@@ -889,6 +913,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "40' 10\"",
   "studySetAvailable": true,
   "features": [
@@ -927,6 +952,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "34' 9\"",
   "studySetAvailable": true,
   "features": [
@@ -966,6 +992,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": true,
   "maxRidgeHeight": "30' 10\"",
   "studySetAvailable": true,
   "features": [
@@ -975,7 +1002,8 @@
    "elevator",
    "in-law suite",
    "beach",
-   "drive-under garage"
+   "drive-under garage",
+   "virtual tour"
   ],
   "summary": "2,018 sq ft elevated coastal cottage house plan on a narrow 30' footprint with 4 beds & 3 baths. Vaulted living, dual-sided fireplace.",
   "garage": "2-car drive-under",
@@ -1006,6 +1034,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "30' 6\"",
   "studySetAvailable": true,
   "features": [
@@ -1041,6 +1070,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "38' 10\"",
   "studySetAvailable": true,
   "features": [
@@ -1083,6 +1113,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "38' 4\"",
   "studySetAvailable": false,
   "features": [
@@ -1125,6 +1156,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "35' 4\"",
   "studySetAvailable": false,
   "features": [
@@ -1161,6 +1193,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "37' 6\"",
   "studySetAvailable": true,
   "features": [
@@ -1199,6 +1232,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "26' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -1235,6 +1269,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "38' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -1276,6 +1311,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "38' 9\"",
   "studySetAvailable": false,
   "features": [
@@ -1316,6 +1352,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "38' 2\"",
   "studySetAvailable": false,
   "features": [
@@ -1353,6 +1390,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "35' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -1394,6 +1432,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "32' 0\"",
   "studySetAvailable": false,
   "features": [],
@@ -1423,6 +1462,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "33' 2\"",
   "studySetAvailable": true,
   "features": [
@@ -1463,6 +1503,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "35' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -1498,6 +1539,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "41' 6\"",
   "studySetAvailable": true,
   "features": [
@@ -1539,6 +1581,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "29' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -1579,6 +1622,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "33' 4\"",
   "studySetAvailable": false,
   "features": [],
@@ -1609,6 +1653,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "40' 0\"",
   "studySetAvailable": false,
   "features": [
@@ -1650,6 +1695,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": true,
   "maxRidgeHeight": "34' 9\"",
   "studySetAvailable": true,
   "features": [
@@ -1658,7 +1704,8 @@
    "elevator",
    "in-law suite",
    "beach",
-   "drive-under garage"
+   "drive-under garage",
+   "virtual tour"
   ],
   "summary": "2,532 sq ft elevated coastal contemporary house plan with 4 beds & 4 baths. All en-suite bedrooms, butler's pantry, fireplace, elevator, covered porches.",
   "alsoKnownAs": [
@@ -1692,6 +1739,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": true,
   "maxRidgeHeight": "34' 9\"",
   "studySetAvailable": true,
   "features": [
@@ -1700,7 +1748,8 @@
    "elevator",
    "in-law suite",
    "beach",
-   "drive-under garage"
+   "drive-under garage",
+   "virtual tour"
   ],
   "summary": "2,532 sq ft elevated coastal contemporary house plan with 4 beds & 4 baths. Dual primary baths, all en-suite bedrooms, butler's pantry, fireplace.",
   "alsoKnownAs": [
@@ -1734,6 +1783,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "34' 9\"",
   "studySetAvailable": false,
   "features": [
@@ -1773,6 +1823,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "35' 0\"",
   "studySetAvailable": true,
   "features": [],
@@ -1806,13 +1857,15 @@
   "inLawSuite": true,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": true,
   "maxRidgeHeight": "39' 11\"",
   "studySetAvailable": true,
   "features": [
    "elevated coastal",
    "pilings and stilts",
    "elevator",
-   "in-law suite"
+   "in-law suite",
+   "virtual tour"
   ],
   "summary": "3,492 sq ft elevated coastal house plan with 5 beds & 4.5 baths, up to 5.5. Elevator, two fireplaces, walk-in pantry, optional 3-car garage.",
   "alsoKnownAs": [
@@ -1846,6 +1899,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "25' 0\"",
   "studySetAvailable": false,
   "features": [
@@ -1882,6 +1936,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "39' 0\"",
   "studySetAvailable": false,
   "features": [
@@ -1918,10 +1973,12 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": true,
   "maxRidgeHeight": "19' 0\"",
   "studySetAvailable": true,
   "features": [
-   "cottage"
+   "cottage",
+   "virtual tour"
   ],
   "summary": "848 sq ft single-story coastal cottage house plan with 1 bed & 1.5 baths. Open living areas, U-shaped kitchen with peninsula.",
   "garage": "none",
@@ -1951,6 +2008,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "29' 7\"",
   "studySetAvailable": false,
   "features": [
@@ -1985,6 +2043,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "37' 5\"",
   "studySetAvailable": false,
   "features": [
@@ -2022,6 +2081,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "37' 5\"",
   "studySetAvailable": false,
   "features": [],
@@ -2056,6 +2116,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "37' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -2094,6 +2155,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "34' 9\"",
   "studySetAvailable": false,
   "features": [
@@ -2129,6 +2191,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "26' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -2165,6 +2228,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "23' 2\"",
   "studySetAvailable": true,
   "features": [
@@ -2198,6 +2262,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "39' 8\"",
   "studySetAvailable": false,
   "features": [
@@ -2238,6 +2303,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "24' 0\"",
   "studySetAvailable": true,
   "features": [
@@ -2273,6 +2339,7 @@
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "29' 4\"",
   "studySetAvailable": false,
   "features": [
@@ -2311,6 +2378,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "39' 7\"",
   "studySetAvailable": false,
   "features": [
@@ -2347,6 +2415,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "27' 11\"",
   "studySetAvailable": false,
   "features": [
@@ -2381,6 +2450,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "24' 9\"",
   "studySetAvailable": false,
   "features": [
@@ -2415,6 +2485,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "25' 0\"",
   "studySetAvailable": false,
   "features": [
@@ -2449,6 +2520,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "26' 8\"",
   "studySetAvailable": false,
   "features": [
@@ -2483,6 +2555,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "26' 11\"",
   "studySetAvailable": false,
   "features": [
@@ -2517,6 +2590,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "26' 11\"",
   "studySetAvailable": false,
   "features": [
@@ -2551,6 +2625,7 @@
   "inLawSuite": false,
   "driveUnder": false,
   "garageADU": true,
+  "virtualTour": false,
   "maxRidgeHeight": "25' 0\"",
   "studySetAvailable": false,
   "features": [
@@ -2584,6 +2659,7 @@
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
+  "virtualTour": false,
   "maxRidgeHeight": "34' 10\"",
   "studySetAvailable": false,
   "features": [
