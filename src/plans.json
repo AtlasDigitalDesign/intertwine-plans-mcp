@@ -47,7 +47,7 @@
   "depthFt": 74.5,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
@@ -57,11 +57,12 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "in-law suite",
    "beach",
    "drive-under garage"
   ],
-  "summary": "3,699 sq ft coastal house plan with 5-6 beds & 5 baths. Private balcony per bedroom, bi-fold doors to outdoor kitchen, flexible bonus room.",
+  "summary": "3,699 sq ft coastal house plan with an elevator, 5-6 beds & 5 baths. Private balcony per bedroom, bi-fold doors to outdoor kitchen, flexible bonus room.",
   "alsoKnownAs": [
    "Capri Isle"
   ],
@@ -282,7 +283,7 @@
   "depthFt": 68.5833,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
@@ -292,11 +293,12 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "beach",
    "drive-under garage",
    "reverse living"
   ],
-  "summary": "3,450 sq ft elevated reverse-living coastal house plan with 4 beds & 3.5 baths. Upper-level living & dining for views, spa primary suite.",
+  "summary": "3,450 sq ft elevated reverse-living coastal house plan with an elevator, 4 beds & 3.5 baths. Upper-level living & dining for views, spa primary suite.",
   "alsoKnownAs": [
    "Haddrell Point"
   ],
@@ -324,7 +326,7 @@
   "depthFt": 64.0,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
@@ -334,12 +336,13 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "in-law suite",
    "beach",
    "drive-under garage",
    "reverse living"
   ],
-  "summary": "2,797 sq ft reverse-living coastal house plan with 3-4 beds & 4 baths. Island kitchen, optional game room & 3-car drive-under garage.",
+  "summary": "2,797 sq ft reverse-living coastal house plan with an elevator, 3-4 beds & 4 baths. Island kitchen, optional game room & 3-car drive-under garage.",
   "alsoKnownAs": [
    "Morris Island I"
   ],
@@ -409,7 +412,7 @@
   "depthFt": 66.0,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
@@ -419,9 +422,10 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "drive-under garage"
   ],
-  "summary": "3,089 sq ft elevated modern coastal house plan with 4 beds & 3.5 baths. Rear-view deck, private study, primary suite with freestanding tub.",
+  "summary": "3,089 sq ft elevated modern coastal house plan with an elevator, 4 beds & 3.5 baths. Rear-view deck, private study, primary suite with freestanding tub.",
   "alsoKnownAs": [
    "Belhaven"
   ],
@@ -488,7 +492,7 @@
   "depthFt": 56.0,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
@@ -498,10 +502,11 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "in-law suite",
    "drive-under garage"
   ],
-  "summary": "2,939 sq ft elevated all-suites coastal house plan with 4 beds & 4.5 baths. Dual primary suites, en-suite for every bedroom, coffee bar lounge.",
+  "summary": "2,939 sq ft elevated all-suites coastal house plan with an elevator, 4 beds & 4.5 baths. Dual primary suites, en-suite for every bedroom, coffee bar lounge.",
   "garage": "2-car drive-under",
   "ceilings": "9' Lower / 9' First / 9' Second",
   "roofPitch": "4:12 Primary / 3:12 Secondary",
@@ -1667,7 +1672,7 @@
   "depthFt": 54.8333,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": true,
   "driveUnder": true,
   "garageADU": false,
@@ -1677,11 +1682,12 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "Low Country",
    "in-law suite",
    "drive-under garage"
   ],
-  "summary": "3,125 sq ft elevated Low Country house plan with 3-4 beds & 3.5 baths. Wraparound porch, screened porch with fireplace, main-floor primary suite, loft.",
+  "summary": "3,125 sq ft elevated Low Country house plan with an elevator, 3-4 beds & 3.5 baths. Wraparound porch, screened porch with fireplace, main-floor primary suite.",
   "alsoKnownAs": [
    "Eldridge Bay Cottage"
   ],
@@ -1955,7 +1961,7 @@
   "depthFt": 72.0,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
@@ -1965,9 +1971,10 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "drive-under garage"
   ],
-  "summary": "3,445 sq ft 2-story coastal house plan with 4 beds & 3.5 baths. Exposed beams, screened porch with fireplace, open deck, primary balcony.",
+  "summary": "3,445 sq ft 2-story coastal house plan with an elevator, 4 beds & 3.5 baths. Exposed beams, screened porch with fireplace, open deck, primary balcony.",
   "garage": "2-car drive-under",
   "ceilings": "8' Lower / 10' First / 9' Second",
   "roofPitch": "6:12",
@@ -2404,7 +2411,7 @@
   "depthFt": 54.5,
   "foundation": "Pier / Piling",
   "elevated": true,
-  "elevator": false,
+  "elevator": true,
   "inLawSuite": false,
   "driveUnder": true,
   "garageADU": false,
@@ -2414,10 +2421,11 @@
   "features": [
    "elevated coastal",
    "pilings and stilts",
+   "elevator",
    "beach",
    "drive-under garage"
   ],
-  "summary": "Upland I is a 3,287 sq ft elevated coastal plan on piers: 4 to 5 bedrooms, 3.5 baths and a two-car drive-under garage for flood zone and beachfront lots.",
+  "summary": "Upland I is a 3,287 sq ft elevated coastal plan on piers: 4 to 5 bedrooms, 3.5 baths, an elevator and a two-car drive-under garage for flood zone lots.",
   "garage": "2-car drive-under",
   "ceilings": "10' First / 9' Second",
   "roofPitch": "10:12",
@@ -2557,7 +2565,7 @@
    "garage ADU",
    "carriage house"
   ],
-  "summary": "780 sq ft Craftsman garage ADU: 1 bed, 1 bath, private exterior stair, covered deck, open kitchen and living, two bath layout options. 31'8\" x 30' slab.",
+  "summary": "780 sq ft Craftsman garage ADU: 1 bed, 1 bath, private exterior stair, covered deck, open kitchen and living, three bath layout options. 31'8\" x 30' slab.",
   "garage": "2-car drive-under",
   "ceilings": "9' Garage / 9' Second Floor",
   "roofPitch": "6:12 Main Gable / 10:12 Secondary",
