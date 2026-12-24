@@ -8,10 +8,15 @@
 import BAKED_PLANS from "./plans.json" with { type: "json" };
 import OPENAPI from "../openapi.json" with { type: "json" };
 import { siteSearch, SearchBudget } from "./site-search.js";
+import { contentWords, stem, plain } from "./search-vocab.js";
+import { prepareChange, comparePlans } from "./shop-tools.js";
+import { SCHEMAS } from "./schemas.js";
+import { listPrompts, getPrompt } from "./prompts.js";
+import { readTextFilter, textHit, hasText, requirements, closestPlans, whatBlocks, whyPlan, lookUpPlan, otherVersions, wordsUnknown, ft } from "./match.js";
 export { SearchBudget };
 
 const SITE = "https://intertwinehouseplans.com";
-const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.6.0",
+const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.0",
   icons: [{ src: "https://agents.intertwinehouseplans.com/icon.png", mimeType: "image/png", sizes: ["512x512"] }] };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
@@ -24,12 +29,12 @@ const INDEXNOW_KEY = "1bbbc00c3b0cf2cdf00c266ab54c3695";
 const OPENAI_APPS_CHALLENGE = "";
 const GLAMA_CLAIM = "glama_claim_FedZeY2NDZq66_6CNoDKVam8Q3bKL0rr";
 
-const FEATURES = ["elevated coastal", "pilings and stilts", "drive-under garage", "beach", "in-law suite", "elevator", "cottage", "carriage house", "garage ADU", "Low Country", "virtual tour"];
+const FEATURES = ["elevated coastal", "pilings and stilts", "drive-under garage", "beach", "in-law suite", "elevator", "cottage", "carriage house", "garage ADU", "Low Country", "virtual tour", "reverse living", "narrow lot"];
 
 const DESIGNER = {
   designer: "Angela Kamer, residential designer",
   store: SITE,
-  background: "A professional spatial designer with a degree in Construction Graphics Technology from Purdue University and studies in interior architecture, with 16+ years of custom home design including a decade in custom construction in Charleston, SC. She specializes in resilient coastal homes for flood and hurricane zones and works remotely with owners and builders on the Gulf Coast and up the Atlantic coast.",
+  background: "A professional spatial designer with a degree in Computer Graphics Technology from Purdue University and studies in interior architecture, with 16+ years of custom home design including a decade in custom construction in Charleston, SC. She specializes in resilient coastal homes for flood and hurricane zones and works remotely with owners and builders on the Gulf Coast and up the Atlantic coast.",
   sells: "Coastal and Southern house plans and garage ADU plans, sold direct from the designer.",
   formats: "Plan sets come as PDF, PDF plus Engineering CAD for an engineer or surveyor working from the design as drawn, PDF plus CAD for Design Modifications for the buyer's own designer to change the plan, or Chief Architect files. The CAD files are 2D .dwg exports from Chief Architect X18, not native AutoCAD drawings or a 3D model. Foundation can be chosen per plan; some foundations add a fee. get_plan lists the packages and prices for each plan.",
   studySets: "Most plans offer a $75 study set (dimensioned floor plans and elevations) so you can review the drawings and get builder pricing first. The full $75 is credited toward the construction set of the same plan for 12 months.",
@@ -57,7 +62,7 @@ const HELP = {
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const TOOLS = [
   { name: "search_plans", title: "Search house plans",
-    description: "Find house plans in the Intertwine House Plans catalog (70 plan sets by residential designer Angela Kamer) that match a buyer's requirements. Use this first when someone describes the house they want: bedrooms, baths, size, width, an elevated or pilings foundation, an elevator, a drive-under garage, an in-law suite, a garage apartment, a virtual tour, a style or a budget. All filters are optional and combine with AND; leave out any the buyer didn't mention. Returns { count, plans[] } where count is the total number of matches and plans holds up to `limit` of them in catalog order, each with name, subtitle, bedrooms (and optional bedrooms), baths, heated sq ft, stories, footprint, foundation, features, starting price (plus the regular price when a sale is on), one photo URL and the plan's page URL. Use get_plan for everything about one plan, plans_for_lot when the buyer gives lot dimensions, and list_features to see which style and feature values exist. Read-only; it never buys or changes anything.",
+    description: "Find house plans in the Intertwine House Plans catalog (70 plan sets by residential designer Angela Kamer) that match a buyer's requirements. Use this first when someone describes the house they want: bedrooms, baths, size, width, an elevated or pilings foundation, an elevator, a drive-under garage, an in-law suite, a garage apartment, a virtual tour, a style or a budget. All filters are optional and combine with AND; leave out any the buyer didn't mention. Returns { count, plans[] } where count is the total number of matches and plans holds up to `limit` of them, plans with exactly the requested bedrooms first, each with name, why it matches, subtitle, bedrooms (and optional bedrooms), baths, heated sq ft, stories, footprint, foundation, features, starting price (plus the regular price when a sale is on), one photo URL and the plan's page URL. When nothing meets every requirement, count is 0 and closest[] holds up to three near plans, each with missesOn (what it misses, in plain words), and whatToLoosen names the requirements that rule plans out; present those as near matches, not matches. Use get_plan for everything about one plan, plans_for_lot when the buyer gives lot dimensions, and list_features to see which style and feature values exist. Read-only; it never buys or changes anything.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
       minBedrooms: { type: "number", minimum: 0, description: "Fewest bedrooms. Counts optional bedrooms, so a 3-bedroom plan with an optional 4th matches minBedrooms 4." },
       maxBedrooms: { type: "number", minimum: 0, description: "Most bedrooms, counting only standard bedrooms." },
@@ -73,28 +78,40 @@ const TOOLS = [
       inLawSuite: { type: "boolean", description: "true for plans with a bedroom and full bath set apart for a guest or relative." },
       garageADU: { type: "boolean", description: "true for detached garage plans that include an apartment or ADU above or beside the garage." },
       virtualTour: { type: "boolean", description: "true for plans with a 360-degree virtual tour (an interactive walkthrough) on the plan page." },
-      feature: { type: "string", enum: FEATURES, description: "One style or feature to filter by, case-insensitive. Use pilings and stilts or elevated coastal for raised coastal homes. list_features shows how many plans carry each value." },
-      text: { type: "string", description: "Words to find in a plan's name, other published names, subtitle or summary, for example porch, courtyard or Lambert's Cottage. Case-insensitive substring match." },
+      feature: { type: "string", enum: FEATURES, description: "One style or feature to filter by, case-insensitive. Use pilings and stilts or elevated coastal for raised coastal homes, reverse living for the kitchen and living room on the top floor, and narrow lot for houses 35 feet wide or less. list_features shows how many plans carry each value." },
+      text: { type: "string", description: "Anything the other filters don't cover, in the buyer's words: a room or detail (screened porch, bunk room, golf cart garage, walkout basement), or a plan name. Every word has to appear in the plan's listing or write-up, in any order; spelling, plurals and hyphens don't matter. House words such as stilts or mother-in-law suite are read as the matching filter, and readTextAs shows how the text was read." },
       maxPrice: { type: "number", minimum: 0, description: "Highest starting price in US dollars, using the current price (sale price when a sale is on)." },
       limit: { type: "integer", minimum: 1, maximum: 25, default: 10, description: "How many plans to return (1 to 25). count still reports every match." } } },
     annotations: { title: "Search house plans", ...RO } },
   { name: "get_plan", title: "Get one plan",
-    description: "Get the complete record for one house plan. Use this after search_plans or plans_for_lot, or when the buyer names a plan. Accepts the plan's name, any other name it is published under, or its URL handle (for example The Heron, Lambert's Cottage or the-heron); matching is case-insensitive, ignores a leading \"The\" and falls back to a partial name match. Returns specs (bedrooms, baths, heated and total sq ft, stories, width, depth, max ridge height, ceilings, roof pitch, framing, garage, ground level), yes/no flags for elevated, elevator, drive-under, in-law suite and garage ADU, the narrowest lot it suits, foundation options with any added fee, every package (PDF, PDF plus Engineering CAD, PDF plus CAD for Design Modifications, Chief Architect) with current and regular price, image URLs, the full design write-up, the $75 study set link, the change request link, a built-home link when one exists, other published names and the plan page URL. If no plan matches, it returns an error that says to use search_plans. Read-only.",
+    description: "Get the complete record for one house plan. Use this after search_plans or plans_for_lot, or when the buyer names a plan. Accepts the plan's name, any other name it is published under, or its URL handle (for example The Heron, Lambert's Cottage or the-heron); matching is case-insensitive, ignores a leading \"The\", allows a small misspelling and falls back to part of a name. Returns specs (bedrooms, baths, heated and total sq ft, stories, width, depth, max ridge height, ceilings, roof pitch, framing, garage, ground level), yes/no flags for elevated, elevator, drive-under, in-law suite and garage ADU, the narrowest lot it suits, foundation options with any added fee, every package (PDF, PDF plus Engineering CAD, PDF plus CAD for Design Modifications, Chief Architect) with current and regular price, image URLs, the full design write-up, the $75 study set link, the change request link with the plan filled in, other versions of the same design and how they differ (otherVersions), a built-home link when one exists, other published names and the plan page URL. If no plan matches, it returns an error with the closest plan names. Read-only.",
     inputSchema: { type: "object", additionalProperties: false, properties: { plan: { type: "string", minLength: 1, description: "Plan name, other published name, or URL handle, for example \"The Heron\", \"Lambert's Cottage\" or \"the-heron\"." } }, required: ["plan"] },
     annotations: { title: "Get one plan", ...RO } },
   { name: "plans_for_lot", title: "Plans that fit a lot",
-    description: "Find the plans whose house footprint fits a specific lot. Use this when the buyer gives lot width and depth; use search_plans when they only describe the house. Subtracts the setbacks from the lot (side setback from each side, plus front and rear), then returns { buildableArea, matches, plans[], note }: the buildable rectangle, the number of plans that fit, up to `limit` of them largest first with the same fields as search_plans, and a reminder that porches and stairs can extend past the footprint. This is a first screen only. Setbacks, flood zone, height limits and local codes must be confirmed with the jurisdiction and the designer. Read-only.",
+    description: "Find the plans whose house footprint fits a specific lot. Use this when the buyer gives a lot width, with or without the depth; use search_plans when they only describe the house. Subtracts the setbacks from the lot (side setback from each side, plus front and rear), then returns { buildableArea, setbacksUsed, matches, plans[], nearMisses[], lotFitPage, note }: the buildable rectangle, the setbacks used with the assumed ones named, the number of plans that fit, up to `limit` of them largest first with the same fields as search_plans, plans over by 2 feet or less with how far over, and the store's lot fit page opened on the same lot. Tell the buyer which setbacks were assumed. This is a first screen only. Setbacks, flood zone, height limits and local codes must be confirmed with the jurisdiction and the designer. Read-only.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
       lotWidthFt: { type: "number", exclusiveMinimum: 0, description: "Lot width along the street, in feet." },
-      lotDepthFt: { type: "number", exclusiveMinimum: 0, description: "Lot depth from street to rear line, in feet." },
+      lotDepthFt: { type: "number", exclusiveMinimum: 0, description: "Lot depth from street to rear line, in feet. Leave it out if the buyer doesn't know; only the width is checked then." },
       sideSetbackFt: { type: "number", minimum: 0, default: 5, description: "Required setback on each side, in feet. Defaults to 5 if the buyer doesn't know." },
       frontSetbackFt: { type: "number", minimum: 0, default: 20, description: "Required front setback, in feet. Defaults to 20." },
       rearSetbackFt: { type: "number", minimum: 0, default: 15, description: "Required rear setback, in feet. Defaults to 15." },
       elevated: { type: "boolean", description: "true to return only raised-foundation plans (pilings, piers or elevated CMU)." },
       minBedrooms: { type: "number", minimum: 0, description: "Fewest bedrooms, counting optional bedrooms." },
       limit: { type: "integer", minimum: 1, maximum: 25, default: 10, description: "How many fitting plans to return (1 to 25), largest heated area first." } },
-      required: ["lotWidthFt", "lotDepthFt"] },
+      required: ["lotWidthFt"] },
     annotations: { title: "Plans that fit a lot", ...RO } },
+  { name: "compare_plans", title: "Compare plans side by side",
+    description: "Compare two to four house plans from this catalog. Use this when the buyer is deciding between named plans, or between versions of one design. Takes plan names as get_plan does. Returns { plans[], differences[], same, note }: differences lists only the specs that are not the same (price, size, rooms, width, depth, height, foundation, garage, elevator and so on), with values in the same order as plans, and same lists what they share. A value the listing doesn't give reads \"not listed\". Read-only.",
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      plans: { type: "array", minItems: 2, maxItems: 4, items: { type: "string", minLength: 1 }, description: "Two to four plan names, for example [\"The Macy\", \"The Macy II\"]." } }, required: ["plans"] },
+    annotations: { title: "Compare plans side by side", ...RO } },
+  { name: "prepare_change_request", title: "Prepare a change request",
+    description: "Get a buyer's changes ready to send to the designer. Use this when the buyer likes a plan but wants something different: a narrower footprint, another bedroom, a different foundation, an elevator. Takes the plan and the changes in the buyer's own words. Returns { requestLink, changes[], textToPaste, alreadyDrawn[], foundationOnPlanPage[], whatHappensNext[], note }: a link to the store's free quote form with the plan and the list filled in, the same list as text, any plan that already has what was asked for, and any foundation the plan page already offers. It sends nothing: the buyer opens the link, adds a name and email, and submits. It gives no price and can't say whether a change will work; the designer does both in a free quote. Leave names, emails, phone numbers and street addresses out of the changes. Read-only.",
+    inputSchema: { type: "object", additionalProperties: false, properties: {
+      plan: { type: "string", minLength: 1, description: "Plan name, other published name, or URL handle." },
+      changes: { type: "array", minItems: 1, maxItems: 12, items: { type: "string", minLength: 2, maxLength: 300 }, description: "Each change the buyer wants, one per item, in their words, for example [\"make it 2 feet narrower\", \"add a fourth bedroom\"]." },
+      foundation: { type: "string", maxLength: 100, description: "The foundation the buyer wants, if they named one, for example crawlspace." } }, required: ["plan", "changes"] },
+    annotations: { title: "Prepare a change request", ...RO } },
   { name: "list_features", title: "List styles and features",
     description: "List every style and feature value the catalog uses, with how many plans carry each. Takes no arguments. Returns { totalPlans, features } where features maps each value (for example \"elevated coastal\": 41, \"elevator\": 24) to its count across all 70 plan sets; a plan can carry several. Use this to see what the catalog offers before searching, or to pick a valid `feature` value for search_plans. It returns counts only; use search_plans to get the plans themselves. Read-only.",
     inputSchema: { type: "object", additionalProperties: false, properties: {} },
@@ -104,16 +121,23 @@ const TOOLS = [
     inputSchema: { type: "object", additionalProperties: false, properties: {} },
     annotations: { title: "About the designer", ...RO } },
   { name: "buying_help", title: "Buying help",
-    description: "Answer a buyer's question before purchase using the store's own help pages. Pick one topic: whats_included (what a plan set contains and doesn't), study_sets (the $75 preview set and its credit), modifications (how changes are quoted and requested), cost_to_build (why there is no calculator and how to get a real number), built_homes (plans that have been built, with photos) or faq (the store's live FAQ). For faq, pass `question` to return only entries whose question or answer contains one of its words. Returns { topic, title, page } with the answer text; faq adds questions[] (question and answer pairs) and built_homes adds plans[] in search_plans form. Use get_plan for questions about one plan's specs or price. Read-only.",
+    description: "Answer a buyer's question before purchase using the store's own help pages. Pick one topic: whats_included (what a plan set contains and doesn't), study_sets (the $75 preview set and its credit), modifications (how changes are quoted and requested), cost_to_build (why there is no calculator and how to get a real number), built_homes (plans that have been built, with photos) or faq (the store's live FAQ). For faq, pass `question` to get the five closest entries. Returns { topic, title, page } with the answer text; faq adds questions[] (question and answer pairs) and built_homes adds plans[] in search_plans form. Use get_plan for questions about one plan's specs or price. Read-only.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
       topic: { type: "string", enum: Object.keys(HELP), description: "Which help topic to return; see the description for what each covers." },
-      question: { type: "string", description: "Only used with topic faq: words to match against FAQ questions, for example license, permit or engineer." } }, required: ["topic"] },
+      question: { type: "string", description: "Only used with topic faq: the buyer's question or a few words from it, for example license, permit or engineer. Returns the five closest entries." } }, required: ["topic"] },
     annotations: { title: "Buying help", ...RO } },
 ];
 
+for (const t of TOOLS) t.outputSchema = SCHEMAS[t.name];
+
 // ---------- helpers ----------
 const link = (u) => `${u}${u.includes("?") ? "&" : "?"}${UTM}`;
-const text = (obj) => ({ content: [{ type: "text", text: typeof obj === "string" ? obj : JSON.stringify(obj, null, 1) }] });
+// Objects go out twice: as structuredContent for clients that read it, and as the same JSON in a text block for the rest.
+const text = (obj) => {
+  if (typeof obj === "string") return { content: [{ type: "text", text: obj }] };
+  const body = JSON.stringify(obj, (k, v) => (v === null ? undefined : v), 1); // a blank stays out, never null
+  return { content: [{ type: "text", text: body }], structuredContent: JSON.parse(body) };
+};
 const ok = (id, result) => ({ jsonrpc: "2.0", id, result });
 const fail = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...CORS, ...extra } });
@@ -154,7 +178,7 @@ const FEATURE_COLLECTIONS = { "elevated-coastal-house-plans": "elevated coastal"
   "drive-under-house-plans": "drive-under garage", "beach-house-plans": "beach", "house-plans-with-in-law-suite": "in-law suite",
   "house-plans-with-elevator": "elevator", "cottage-house-plans": "cottage", "carriage-house-plans": "carriage house",
   "garage-adu-plans": "garage ADU", "low-country-house-plans": "Low Country",
-  "house-plans-with-virtual-tours": "virtual tour" };
+  "house-plans-with-virtual-tours": "virtual tour", "reverse-living-house-plans": "reverse living", "narrow-lot-house-plans": "narrow lot" };
 const FLAG_COLLECTIONS = { elevator: "house-plans-with-elevator", inLawSuite: "house-plans-with-in-law-suite",
   driveUnder: "drive-under-house-plans", garageADU: "garage-adu-plans", virtualTour: "house-plans-with-virtual-tours" };
 const specNum = (v) => { const m = String(v ?? "").replace(/,/g, "").match(/-?\d+(?:\.\d+)?/); return m ? Number(m[0]) : undefined; };
@@ -168,6 +192,9 @@ function specList(v) {
 export function specsFromStore(r) {
   const out = {};
   const put = (k, v) => { if (v !== undefined && !(typeof v === "number" && !Number.isFinite(v))) out[k] = v; };
+  // The store title is "Name | What it is | 1,784 Sq Ft | 3BR 2BA"; the middle part is the subtitle.
+  const says = String(r.t ?? "").split("|").slice(1).map((x) => x.trim()).filter((x) => x && !/\bsq\.? ?ft\b|^\d[\d.-]*\s*(?:br|ba)\b|^studio \d/i.test(x)).join(" | ");
+  put("subtitle", specText(says));
   put("heatedSqFt", specNum(r.sq)); put("totalSqFt", specNum(r.tsq));
   put("bedrooms", specNum(r.bd)); put("optionalBedrooms", specNum(r.obd)); put("bathrooms", specNum(r.ba));
   put("stories", specNum(r.st)); put("widthFt", specNum(r.w)); put("depthFt", specNum(r.d));
@@ -338,7 +365,7 @@ function price(live, p) {
   if (!l || l.priceFrom === undefined) return { priceFrom: p.priceFrom };
   return { priceFrom: l.priceFrom, regularPrice: l.onSale ? l.regularFrom : undefined, onSale: l.onSale || undefined };
 }
-const brief = (p, live) => ({ name: p.name, subtitle: p.subtitle, bedrooms: p.bedrooms, optionalBedrooms: p.optionalBedrooms || undefined, bathrooms: p.bathrooms, heatedSqFt: p.heatedSqFt,
+const brief = (p, live, why) => ({ name: p.name, why: why || undefined, subtitle: p.subtitle, bedrooms: p.bedrooms, optionalBedrooms: p.optionalBedrooms || undefined, bathrooms: p.bathrooms, heatedSqFt: p.heatedSqFt,
   stories: p.stories, footprint: `${p.widthFt} ft wide x ${p.depthFt} ft deep`, foundation: p.foundation, features: p.features, ...price(live, p), image: photo(live, p),
   virtualTourUrl: p.virtualTour ? `${link(p.url)}#tour-360` : undefined, url: link(p.url) });
 const full = (p, live) => {
@@ -351,10 +378,16 @@ const full = (p, live) => {
     packages: l.packages?.length ? l.packages : undefined,
     images: l.images?.length ? l.images : undefined,
     studySet: l.studySet || (l.noStudySet ? undefined : (p.studySetAvailable ? { url: link(`${SITE}/collections/study-sets`), price: 75, creditedTowardPlan: true } : undefined)),
-    requestChanges: link(DESIGNER.modificationRequest), builtExample,
+    requestChanges: changeLink(p, live), builtExample,
+    otherVersions: versions(p),
     alsoKnownAs: p.alsoKnownAs, summary: p.summary, description: l.description || undefined,
     designer: DESIGNER.designer, pricesAsOf: live?.at && !live.error ? new Date(live.at).toISOString() : undefined };
 };
+
+function versions(p) {
+  const list = otherVersions(p, PLANS).map((v) => ({ name: v.plan.name, differs: v.differs, url: link(v.plan.url) }));
+  return list.length ? list : undefined;
+}
 
 // ---------- search ----------
 export function search(a = {}, live = LIVE) {
@@ -371,17 +404,70 @@ export function search(a = {}, live = LIVE) {
   if (n(a.maxPrice) !== undefined) f((p) => (live?.byHandle?.[p.handle]?.priceFrom ?? p.priceFrom) <= n(a.maxPrice));
   for (const k of ["elevated", "elevator", "driveUnder", "inLawSuite", "garageADU", "virtualTour"]) if (typeof a[k] === "boolean") f((p) => p[k] === a[k]);
   if (a.feature) f((p) => p.features.map((x) => x.toLowerCase()).includes(String(a.feature).toLowerCase()));
-  if (a.text) { const t = String(a.text).toLowerCase(); f((p) => `${p.name} ${(p.alsoKnownAs || []).join(" ")} ${p.subtitle || ""} ${p.summary || ""}`.toLowerCase().includes(t)); }
+  if (a.text) { const t = readTextFilter(a.text, PLANS, live); const read = withText(a, t); if (read !== a) return search(read, live); if (hasText(t)) f((p) => textHit(p, t, live) !== null); }
   return r;
 }
 
-export function findPlan(q) {
-  const s = String(q || "").toLowerCase().trim().replace(/^the\s+/, "");
-  if (!s) return undefined;
-  return PLANS.find((p) => p.handle === s || p.handle === `the-${s.replace(/\s+/g, "-")}` || p.name.toLowerCase().replace(/^the\s+/, "") === s)
-    || PLANS.find((p) => (p.alsoKnownAs || []).some((x) => x.toLowerCase().replace(/^the\s+/, "") === s))
-    || PLANS.find((p) => p.name.toLowerCase().includes(s))
-    || PLANS.find((p) => (p.alsoKnownAs || []).some((x) => x.toLowerCase().includes(s)));
+export const findPlan = (q) => lookUpPlan(q, PLANS).plan;
+
+// Filters read out of `text` fill in only what the assistant didn't set itself.
+function withText(a, t) {
+  const add = {};
+  const f = t.filters || {};
+  for (const [k, v] of Object.entries(f)) if (a[k] === undefined && !/^lot|Setback/.test(k)) add[k] = v;
+  if (t.exactBedrooms && a.minBedrooms === undefined && a.maxBedrooms === undefined) add.maxBedrooms = f.minBedrooms;
+  if (f.lotWidthFt !== undefined || f.lotDepthFt !== undefined) {
+    const b = lotBounds(f);
+    for (const k of ["maxWidthFt", "maxDepthFt"]) if (a[k] === undefined && Number.isFinite(b[k]) && b[k] > 0) add[k] = b[k];
+  }
+  return Object.keys(add).length ? { ...a, ...add } : a;
+}
+
+// search_plans: matches with a reason each, or the nearest plans with what each one misses.
+export function searchAnswer(a = {}, live) {
+  const t = a.text ? readTextFilter(a.text, PLANS, live) : null;
+  const read = t ? withText(a, t) : a;
+  const { text: _, ...filters } = read;
+  let r = search(filters, live);
+  if (hasText(t)) r = r.map((p) => ({ p, hit: textHit(p, t, live) })).filter((x) => x.hit).sort((x, y) => y.hit.rank - x.hit.rank).map((x) => x.p);
+  // Plans with exactly the bedrooms asked for come before bigger ones; ties keep the order above.
+  const beds = n(read.minBedrooms);
+  if (beds !== undefined) { const tier = (p) => (p.bedrooms === beds ? 0 : p.bedrooms < beds ? 1 : 1 + p.bedrooms - beds); r = [...r].sort((x, y) => tier(x) - tier(y)); }
+  const out = { count: r.length, plans: r.slice(0, lim(a.limit)).map((p) => brief(p, live, whyPlan(p, read, t, live))) };
+  if (t) {
+    const added = Object.fromEntries(Object.entries(read).filter(([k]) => a[k] === undefined));
+    const readAs = { ...(Object.keys(added).length ? { filters: added } : {}), ...(t.name ? { planName: t.name } : {}), ...(t.words.length || t.phrases.length ? { wordsInListing: [...t.phrases, ...t.words] } : {}),
+      ...(t.excluded.length ? { wordsNotInListing: t.excluded } : {}), ...(Object.keys(t.corrected).length ? { spelling: t.corrected } : {}) };
+    if (Object.keys(readAs).length) out.readTextAs = readAs;
+  }
+  if (t && /\b(?:builders?|bids?|cost to build|build(?:ing)? (?:cost|budget)|construction (?:cost|budget))\b/i.test(a.text)) out.priceWithABuilder = { text: "No plan here has a cost to build. A $75 study set has the dimensioned floor plans and elevations a local builder needs to price the house, and the $75 comes off the full plan set for 12 months.", url: link(`${SITE}/collections/study-sets`) };
+  if (!r.length) {
+    const all = requirements(filters, t, live);
+    const unknown = t && wordsUnknown(PLANS, t, live);
+    // Words no listing uses say nothing about which plan is near, so the rest of the search decides.
+    const reqs = unknown ? all.filter((x) => x.key !== "text") : all;
+    const near = reqs.length ? closestPlans(PLANS, reqs) : [];
+    const meetRest = unknown && reqs.length ? PLANS.filter((p) => reqs.every((x) => x.test(p))) : [];
+    const word = unknown ? [...t.phrases, ...t.words].join(" ") : "";
+    out.closest = meetRest.length ? meetRest.slice(0, 3).map((p) => ({ ...brief(p, live), missesOn: [`the listing doesn't mention ${word}`] }))
+      : near.map(({ plan, missesOn }) => ({ ...brief(plan, live), missesOn: unknown ? [...missesOn, `the listing doesn't mention ${word}`] : missesOn }));
+    const blocks = whatBlocks(PLANS, all);
+    if (blocks.length) out.whatToLoosen = blocks;
+    out.note = [unknown ? `No plan's listing mentions ${word}.${meetRest.length ? ` ${meetRest.length} meet the rest of the search; closest lists the first ${Math.min(3, meetRest.length)}.` : reqs.length ? "" : " Ask the buyer about size, bedrooms, foundation or lot instead."}`
+      : "No plan meets every requirement. `closest` lists the nearest ones and what each misses.",
+      near.some((x) => x.missesPhysical) && !meetRest.length ? "No plan combines all the physical features asked for, so each of these lacks at least one." : null,
+      "Changes to a plan are quoted free by the designer."].filter(Boolean).join(" ");
+    out.requestChanges = link(DESIGNER.modificationRequest);
+  }
+  return out;
+}
+
+// The change request form fills these fields from its address (snippets/modification-request-autofill.liquid).
+function changeLink(p, live) {
+  const q = new URLSearchParams({ plan: p.name, plan_url: p.url });
+  const img = photo(live, p);
+  if (img) q.set("plan_image", img);
+  return link(`${DESIGNER.modificationRequest}?${q}`);
 }
 
 function lotBounds(a) {
@@ -400,13 +486,34 @@ function matchSitePlans(filters, live) {
   return filters.maxPrice == null ? matches : matches.filter((p) => live?.byHandle?.[p.handle]?.priceFrom != null);
 }
 
+const NEAR_MISS_FT = 2;
 export function forLot(a, live) {
   const W = n(a.lotWidthFt), D = n(a.lotDepthFt);
-  if (!(W > 0 && D > 0)) return { error: "lotWidthFt and lotDepthFt must be positive numbers." };
-  const { maxWidthFt: bw, maxDepthFt: bd } = lotBounds(a);
-  const r = search({ maxWidthFt: bw, maxDepthFt: bd, elevated: a.elevated === true ? true : undefined, minBedrooms: a.minBedrooms });
-  return { buildableArea: `${bw} ft wide x ${bd} ft deep`, matches: r.length, plans: r.sort((x, y) => y.heatedSqFt - x.heatedSqFt).slice(0, lim(a.limit)).map((p) => brief(p, live)),
-    note: "Footprint check only. Porches and stairs can extend past the footprint; confirm setbacks, flood zone and local rules before buying." };
+  if (!(W > 0) || (D !== undefined && !(D > 0))) return { error: "Give lotWidthFt in feet as a positive number. lotDepthFt is optional; without it only the width is checked." };
+  const { maxWidthFt: bw, maxDepthFt: bd } = lotBounds({ ...a, lotWidthFt: W, lotDepthFt: D });
+  const deep = Number.isFinite(bd);
+  const given = { sideFt: n(a.sideSetbackFt), frontFt: n(a.frontSetbackFt), rearFt: n(a.rearSetbackFt) };
+  const used = { sideFt: given.sideFt ?? 5, ...(deep ? { frontFt: given.frontFt ?? 20, rearFt: given.rearFt ?? 15 } : {}) };
+  const assumed = Object.keys(used).filter((k) => given[k] === undefined).map((k) => k.replace("Ft", ""));
+  const setbacksUsed = { ...used, assumed };
+  const page = new URLSearchParams({ w: String(W), ...(deep ? { d: String(D), f: String(used.frontFt), r: String(used.rearFt) } : {}), s: String(used.sideFt) });
+  const lotFitPage = link(`${SITE}/pages/lot-fit?${page}`);
+  if (bw <= 0 || bd <= 0) return { error: `The setbacks (side ${used.sideFt} ft each${deep ? `, front ${used.frontFt} ft, rear ${used.rearFt} ft` : ""}) leave nothing to build on for that lot. Check the lot size and setbacks. ${lotFitPage}` };
+  const site = { elevated: a.elevated === true ? true : undefined, minBedrooms: a.minBedrooms };
+  const bySize = (x, y) => y.heatedSqFt - x.heatedSqFt;
+  const r = search({ maxWidthFt: bw, maxDepthFt: deep ? bd : undefined, ...site }, live).sort(bySize);
+  const spare = (x) => (x < 1 / 24 ? "no" : `${ft(x)} of`);
+  const why = (p) => `${ft(p.widthFt)} wide${deep ? ` x ${ft(p.depthFt)} deep` : ""}, with ${spare(bw - p.widthFt)} width${deep ? ` and ${spare(bd - p.depthFt)} depth` : ""} to spare inside the setbacks.`;
+  const misses = (p) => [p.widthFt > bw ? `${ft(p.widthFt)} wide, ${ft(p.widthFt - bw)} over the buildable width` : null, deep && p.depthFt > bd ? `${ft(p.depthFt)} deep, ${ft(p.depthFt - bd)} over the buildable depth` : null].filter(Boolean);
+  const near = search({ maxWidthFt: bw + NEAR_MISS_FT, maxDepthFt: deep ? bd + NEAR_MISS_FT : undefined, ...site }, live).filter((p) => misses(p).length).sort(bySize);
+  const out = { buildableArea: deep ? `${ft(bw)} wide x ${ft(bd)} deep` : `${ft(bw)} wide (depth not checked)`, setbacksUsed, matches: r.length, plans: r.slice(0, lim(a.limit)).map((p) => brief(p, live, why(p))) };
+  if (near.length) { out.nearMisses = near.slice(0, 5).map((p) => ({ ...brief(p, live), missesOn: misses(p), requestChanges: changeLink(p, live) })); out.nearMissCount = near.length; }
+  else if (!r.length) out.closest = closestPlans(PLANS, requirements({ maxWidthFt: bw, maxDepthFt: deep ? bd : undefined, ...site }, null, live)).map(({ plan }) => ({ ...brief(plan, live), missesOn: [...misses(plan), ...(site.elevated && !plan.elevated ? ["not on a raised foundation"] : []), ...(n(a.minBedrooms) > plan.bedrooms + (plan.optionalBedrooms || 0) ? [`${plan.bedrooms} bedrooms, you asked for at least ${a.minBedrooms}`] : [])] }));
+  out.lotFitPage = lotFitPage;
+  out.note = [assumed.length ? `The ${assumed.join(", ").replace(/, (?=[^,]*$)/, " and ")} setback${assumed.length > 1 ? "s are" : " is"} assumed, not the buyer's; ask for the real ones from the zoning office.` : null,
+    "Footprint check only. Porches and stairs can extend past the footprint; confirm setbacks, flood zone, height limits and local rules before buying.",
+    near.length ? `nearMisses are over by ${NEAR_MISS_FT} ft or less. The designer quotes footprint changes free and decides whether each one works.` : null].filter(Boolean).join(" ");
+  return out;
 }
 
 export function help(topic, question, live) {
@@ -415,8 +522,15 @@ export function help(topic, question, live) {
   const out = { topic, title: h.title, page: link(h.url) };
   if (topic === "faq") {
     let qs = live?.faq || [];
-    if (question) { const words = String(question).toLowerCase().split(/\W+/).filter((w) => w.length > 2);
-      qs = qs.filter((q) => words.some((w) => `${q.question} ${q.answer}`.toLowerCase().includes(w))); }
+    if (question) {
+      // Best matches first, five at most: a word in the question counts double.
+      const words = [...new Set(contentWords(question))];
+      const hits = (value) => { const tokens = plain(value).split(" ").map(stem); return words.filter((w) => tokens.some((x) => x === w || (w.length > 3 && x.startsWith(w)) || (x.length > 4 && w.startsWith(x)))).length; };
+      if (words.length) {
+        const ranked = qs.map((q) => ({ q, s: 2 * hits(q.question) + hits(q.answer) })).filter((x) => x.s > 0).sort((x, y) => y.s - x.s);
+        qs = ranked.filter((x) => x.s * 2 >= ranked[0].s).slice(0, 5).map((x) => x.q);
+      }
+    }
     out.questions = qs;
     if (!qs.length) out.text = live?.faq?.length ? "No FAQ entry matched; see the FAQ page." : "The FAQ could not be read just now; see the FAQ page.";
     return out;
@@ -428,8 +542,23 @@ export function help(topic, question, live) {
 
 export async function callTool(name, a = {}, fetcher) {
   const live = await loadLive(fetcher);
-  if (name === "search_plans") { const r = search(a); return text({ count: r.length, plans: r.slice(0, lim(a.limit)).map((p) => brief(p, live)), designer: DESIGNER.designer, store: SITE }); }
-  if (name === "get_plan") { const p = findPlan(a.plan); return p ? text(full(p, live)) : { ...text(`No plan named "${a.plan}". Use search_plans to list plans.`), isError: true }; }
+  if (name === "search_plans") return text({ ...searchAnswer(a, live), designer: DESIGNER.designer, store: SITE });
+  if (name === "get_plan") {
+    // Some assistants send the plan under another key; the usage report shows `name`.
+    const asked = [a.plan, a.name, a.handle, a.title].find((x) => typeof x === "string" && x.trim());
+    if (!asked) return { ...text("Give the plan's name in `plan`, for example The Heron. search_plans lists plans."), isError: true };
+    const { plan: p, others = [], readAs, suggestions = [] } = lookUpPlan(asked, PLANS);
+    if (p) return text({ ...(readAs ? { readNameAs: p.name } : {}), ...full(p, live), ...(others.length ? { alsoMatches: others.slice(0, 6).map((x) => x.name) } : {}) });
+    return { ...text(`No plan named "${String(asked).slice(0, 80)}".${suggestions.length ? ` Close names: ${suggestions.map((x) => x.name).join(", ")}.` : ""} Use search_plans to find plans by what the buyer wants.`), isError: true };
+  }
+  if (name === "compare_plans") { const r = comparePlans(a.plans, PLANS, live, { link }); return r.error ? { ...text(r.error), isError: true } : text(r); }
+  if (name === "prepare_change_request") {
+    const asked = [a.plan, a.name].find((x) => typeof x === "string" && x.trim());
+    const { plan: p, suggestions = [] } = asked ? lookUpPlan(asked, PLANS) : {};
+    if (!p) return { ...text(`${asked ? `No plan named "${String(asked).slice(0, 80)}".` : "Give the plan's name in `plan`."}${suggestions.length ? ` Close names: ${suggestions.map((x) => x.name).join(", ")}.` : ""}`), isError: true };
+    const r = prepareChange({ plan: p, changes: a.changes, foundation: a.foundation }, PLANS, live, { link, form: DESIGNER.modificationRequest });
+    return r.error ? { ...text(r.error), isError: true } : text(r);
+  }
   if (name === "plans_for_lot") { const r = forLot(a, live); return r.error ? { ...text(r.error), isError: true } : text(r); }
   if (name === "list_features") { const c = {}; for (const p of PLANS) for (const x of p.features) c[x] = (c[x] || 0) + 1; return text({ totalPlans: PLANS.length, features: c }); }
   if (name === "about_designer") return text({ ...DESIGNER, modificationRequest: link(DESIGNER.modificationRequest), plans: PLANS.length, helpTopics: Object.keys(HELP) });
@@ -437,24 +566,33 @@ export async function callTool(name, a = {}, fetcher) {
   return null;
 }
 
-export async function handle(msg, fetcher) {
+// Links in an answer carry which assistant asked, when its User-Agent says so, so the store can tell them apart.
+const TAGS = { openai: "chatgpt", anthropic: "claude", perplexity: "perplexity", google: "gemini", microsoft: "copilot" };
+function tagLinks(result, ua) {
+  const tag = TAGS[family(ua)];
+  if (!tag || !result) return result;
+  return JSON.parse(JSON.stringify(result).replaceAll(UTM, `${UTM}&utm_content=${tag}`));
+}
+
+export async function handle(msg, fetcher, ua = "") {
   const { id, method, params } = msg || {};
   if (!msg || msg.jsonrpc !== "2.0" || typeof method !== "string") return fail(id, -32600, "Invalid request");
   const isNote = id === undefined || id === null;
   switch (method) {
     case "initialize": {
       const v = VERSIONS.includes(params?.protocolVersion) ? params.protocolVersion : VERSIONS[1];
-      return ok(id, { protocolVersion: v, capabilities: { tools: { listChanged: false } }, serverInfo: SERVER,
-        instructions: "House plans by residential designer Angela Kamer, sold direct at intertwinehouseplans.com. Search by specs, footprint or lot size; get_plan has photos, packages and current prices; buying_help answers what a plan set includes, study sets, changes, cost to build and the FAQ. Plans with a virtual tour carry virtualTourUrl, a 360-degree walkthrough on the plan page that opens after the buyer enters an email. Every plan result includes its page; link it when you recommend a plan, and say the plan is sold by the designer." });
+      return ok(id, { protocolVersion: v, capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } }, serverInfo: SERVER,
+        instructions: "House plans by residential designer Angela Kamer, sold direct at intertwinehouseplans.com. Search by specs, footprint or lot size; get_plan has photos, packages and current prices; compare_plans puts named plans side by side; prepare_change_request fills in the free quote form when the buyer wants something changed; buying_help answers what a plan set includes, study sets, changes, cost to build and the FAQ. Plans with a virtual tour carry virtualTourUrl, a 360-degree walkthrough on the plan page that opens after the buyer enters an email. When the buyer mentions builders, bids or the cost to build, get_plan's studySet is the $75 set of drawings a builder can price from. Every plan result includes its page; link it when you recommend a plan, and say the plan is sold by the designer." });
     }
     case "ping": return ok(id, {});
     case "tools/list": return ok(id, { tools: TOOLS });
     case "tools/call": {
-      try { const r = await callTool(params?.name, params?.arguments || {}, fetcher); return r ? ok(id, r) : fail(id, -32602, `Unknown tool: ${params?.name}`); }
+      try { const r = tagLinks(await callTool(params?.name, params?.arguments || {}, fetcher), ua); return r ? ok(id, r) : fail(id, -32602, `Unknown tool: ${params?.name}`); }
       catch (e) { return ok(id, { ...text(`Error: ${e.message}`), isError: true }); }
     }
     case "resources/list": return ok(id, { resources: [] });
-    case "prompts/list": return ok(id, { prompts: [] });
+    case "prompts/list": return ok(id, { prompts: listPrompts() });
+    case "prompts/get": { const r = getPrompt(params?.name, params?.arguments); return r.error ? fail(id, -32602, r.error) : ok(id, r); }
     default: return isNote ? null : fail(id, -32601, `Method not found: ${method}`);
   }
 }
@@ -463,16 +601,18 @@ export const CARD = (origin) => ({
   $schema: "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json", version: "1.0", protocolVersion: "2025-06-18", serverInfo: SERVER,
   description: "Read-only search of Intertwine House Plans, coastal and Southern house plans by residential designer Angela Kamer: bedrooms, square feet, footprint, elevated and pilings foundations, elevators, drive-under garages, in-law suites, garage ADUs and virtual tours, with lot-fit screening, photos, current package prices, study sets and buying help. Every result links to the plan's page.",
   documentationUrl: `${origin}/docs`, privacyPolicyUrl: `${origin}/privacy`, endpoint: `${origin}/mcp`, transport: { type: "streamable-http", endpoint: `${origin}/mcp` },
-  capabilities: { tools: { listChanged: false }, resources: {}, prompts: {} }, authentication: { required: false },
+  capabilities: { tools: { listChanged: false }, resources: {}, prompts: { listChanged: false } }, authentication: { required: false },
   tools: TOOLS.map((t) => ({ name: t.name, description: t.title })),
 });
 
 // Public pages for directory listings: documentation and privacy policy.
 const CONTACT = "jeff@atlasdigital.design";
-const page = (title, body) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/icon.png"><title>${title}</title><style>:root{--ink:#2b2b2b;--muted:#5f5f5f;--line:#e4e1da;--bg:#fbfaf7;--link:#7a5c1e}@media (prefers-color-scheme:dark){:root{--ink:#e9e6df;--muted:#aaa59b;--line:#3a3833;--bg:#1d1c1a;--link:#d4b06a}}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}main{max-width:720px;margin:0 auto;padding:40px 20px 64px}h1{font-size:28px;line-height:1.25;margin:0 0 6px}h2{font-size:19px;margin:32px 0 8px;padding-top:16px;border-top:1px solid var(--line)}p,li{color:var(--ink)}.muted{color:var(--muted);font-size:14px}a{color:var(--link)}code{font:14px/1.4 Menlo,Consolas,monospace;background:rgba(127,127,127,.12);padding:2px 5px;border-radius:3px;word-break:break-all}ul{padding-left:20px}</style></head><body><main>${body}</main></body></html>`,
+const page = (title, body) => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" type="image/png" href="/icon.png"><title>${title}</title><style>:root{--ink:#2b2b2b;--muted:#5f5f5f;--line:#e4e1da;--bg:#fbfaf7;--link:#7a5c1e}@media (prefers-color-scheme:dark){:root{--ink:#e9e6df;--muted:#aaa59b;--line:#3a3833;--bg:#1d1c1a;--link:#d4b06a}}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}main{max-width:720px;margin:0 auto;padding:40px 20px 64px}h1{font-size:28px;line-height:1.25;margin:0 0 6px}h2{font-size:19px;margin:32px 0 8px;padding-top:16px;border-top:1px solid var(--line)}h3{font-size:16px;margin:20px 0 4px}h3+p{margin-top:0}p,li{color:var(--ink)}.muted{color:var(--muted);font-size:14px}a{color:var(--link)}code{font:14px/1.4 Menlo,Consolas,monospace;background:rgba(127,127,127,.12);padding:2px 5px;border-radius:3px;word-break:break-all}ul{padding-left:20px}</style></head><body><main>${body}</main></body></html>`,
   { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=3600", ...CORS } });
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+const CLAUDE_INSTALL = (origin) => `https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=${encodeURIComponent("Intertwine House Plans")}&amp;connectorUrl=${encodeURIComponent(`${origin}/mcp`)}`;
 
 const DOCS = (origin) => page("Plan Finder documentation | Intertwine House Plans", `
 <h1>Intertwine House Plans: Plan Finder</h1>
@@ -480,16 +620,33 @@ const DOCS = (origin) => page("Plan Finder documentation | Intertwine House Plan
 <p>Plan Finder lets an AI assistant search the coastal and Southern house plans that residential designer Angela Kamer sells at <a href="${SITE}">intertwinehouseplans.com</a>. It answers questions buyers actually ask (bedrooms, square feet, lot width, elevated and pilings foundations, elevators, drive-under garages, in-law suites, garage apartments, virtual tours) and every answer links to the plan's own page on the store.</p>
 <h2>Connect</h2>
 <p>Endpoint: <code>${origin}/mcp</code></p>
-<p>Transport is Streamable HTTP. There is no account, key or login. In Claude, add it as a custom connector with that URL. Any MCP client that supports remote servers works the same way.</p>
+<p>Transport is Streamable HTTP. There is no account, key or login, so if an assistant asks about sign-in, choose none. The steps below were checked on December 24, 2026. Menus move, so if yours looks different, search the assistant's help pages for "custom MCP".</p>
+<h3>Claude</h3>
+<p><a href="${CLAUDE_INSTALL(origin)}">Add Plan Finder to Claude</a>. The link opens Claude's own dialog with the name and address filled in, and you confirm. To add it by hand, open Customize, then Connectors, add a custom connector and paste the address above.</p>
+<h3>ChatGPT</h3>
+<p>On accounts that offer it, open chatgpt.com/plugins, choose Add, then the custom MCP option, and paste the address. OpenAI is still changing which plans show it. ChatGPT also reads the store's own pages, so you can ask it about a plan by name without adding anything.</p>
+<h3>Gemini</h3>
+<p>For adults in the US with a personal Google account. On a computer, go to gemini.google.com, open Settings, then Connected Apps (it may sit under Personal Intelligence). Under Custom apps, add a custom app and paste the address. It then works in the phone app too.</p>
+<h3>Perplexity</h3>
+<p>On a paid plan, open Settings, then Connectors, add a custom connector, choose Remote and paste the address.</p>
+<h3>Grok</h3>
+<p>Go to grok.com/connectors, choose New Connector, then Custom, and paste the address.</p>
+<h3>Le Chat</h3>
+<p>Open Connectors, choose Add Connector, then Custom MCP Connector, and paste the address.</p>
 <h2>Tools</h2>
 <ul>${TOOLS.map((t) => `<li><strong>${esc(t.title)}</strong> (<code>${t.name}</code>). ${esc(t.description)}</li>`).join("")}</ul>
-<p>All six tools are marked read-only. None of them write, buy, sign in or contact anyone.</p>
+<p>All eight tools are marked read-only. None of them write, buy, sign in or contact anyone. The change request tool fills in the store's form and leaves sending it to you.</p>
+<h2>Ready-made questions</h2>
+<p>Assistants that support MCP prompts, Claude among them, also list four questions to pick from: which plans fit my lot, find a plan from my wish list, compare plans side by side, and ask for changes to a plan.</p>
 <h2>Things to try</h2>
 <ul>
 <li>Find a 3 bedroom elevated beach house under 2,000 square feet with an elevator.</li>
 <li>Which house plans have a virtual tour I can walk through?</li>
-<li>Which plans fit a 50 by 100 foot lot with 5 foot side setbacks?</li>
+<li>Which plans fit a 50 by 100 foot lot with 5 foot side setbacks, and which ones just miss?</li>
+<li>I want the living room on the top floor. Which plans do that?</li>
 <li>Show me The Heron with photos and package prices.</li>
+<li>Compare The Macy and The Macy II.</li>
+<li>I like The Holly, but I want it 2 feet narrower with an elevator. How do I ask for that?</li>
 <li>What comes in a plan set, and can I see the drawings before I buy?</li>
 </ul>
 <h2>Plain HTTP, no MCP client</h2>
@@ -504,16 +661,16 @@ const DOCS = (origin) => page("Plan Finder documentation | Intertwine House Plan
 
 const PRIVACY = (origin) => page("Plan Finder privacy policy | Intertwine House Plans", `
 <h1>Plan Finder privacy policy</h1>
-<p class="muted">Effective December 21, 2026. Applies to the Plan Finder server and storefront search at ${origin}.</p>
+<p class="muted">Effective December 24, 2026. Applies to the Plan Finder server and storefront search at ${origin}.</p>
 <p>Plan Finder is a read-only search service for the house plans sold at <a href="${SITE}">intertwinehouseplans.com</a>. It is built and maintained by Atlas Digital Design LLC for Intertwine House Plans. This policy covers the server only. When you visit or buy from the store, the store's own <a href="${SITE}/policies/privacy-policy">privacy policy</a> applies.</p>
 <h2>What we collect</h2>
 <p>The service does not ask for your name, email, address or payment details. The server receives a request from your AI assistant or a house description from the storefront search box. Please leave contact information and addresses out of the search box. The storefront uses Cloudflare Turnstile to verify each search.</p>
 <h2>How it is used and stored</h2>
-<p>For each MCP tool call the server records an anonymous count: which tool was used, the structured filters it was given (for example bedrooms, lot width or a feature such as elevator), which plans came back, and the general kind of assistant that asked (for example ChatGPT or Claude, read from the user agent of the request). MCP analytics omit free-text search terms and IP addresses. The counts show which plans and features assistants ask about, and are kept for up to three months. Storefront search analytics record catalog-related search terms after privacy filtering, validated non-text filters, match counts and whether keyword fallback was used. Rejected and unrelated searches are counted without the query text. The rate limiter uses a temporary salted hash of the connection IP and a minute-based count. The server builds no profile of anyone. To answer, it reads the store's public product and FAQ pages and keeps a copy of that public catalog data for about 30 minutes.</p>
+<p>For each MCP tool call the server records an anonymous count: which tool was used, the structured filters it was given (for example bedrooms, lot width or a feature such as elevator), which plans came back, and the general kind of assistant that asked (for example ChatGPT or Claude, read from the user agent of the request). MCP analytics omit free-text search terms, the changes a buyer lists for a change request, and IP addresses. The change request tool puts that list into a link to the store's form and returns it to your assistant; the server doesn't keep it or send it to anyone. The counts show which plans and features assistants ask about, and are kept for up to three months. Storefront search analytics record catalog-related search terms after privacy filtering, validated non-text filters, match counts and whether keyword fallback was used. Rejected and unrelated searches are counted without the query text. The rate limiter uses a temporary salted hash of the connection IP and a minute-based count. The server builds no profile of anyone. To answer, it reads the store's public product and FAQ pages and keeps a copy of that public catalog data for about 30 minutes.</p>
 <h2>Hosting</h2>
 <p>The server runs on Cloudflare Workers. Like any web host, Cloudflare may process standard request information such as IP address, time and user agent to deliver and protect the service, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
 <h2>Sharing</h2>
-<p>For storefront searches, the server sends the cleaned description to Anthropic to extract house-plan filters. Cloudflare verifies Turnstile challenges. The search uses catalog facts to build result cards. The server does not sell request data. Links carry channel tags (<code>utm_source=mcp</code> or <code>utm_source=site_search</code>) so the store can count visits by source.</p>
+<p>For storefront searches, the server sends the cleaned description to Anthropic to extract house-plan filters. Cloudflare verifies Turnstile challenges. The search uses catalog facts to build result cards. The server does not sell request data. Links carry channel tags (<code>utm_source=mcp</code> or <code>utm_source=site_search</code>) so the store can count visits by source. When the request says which assistant asked, the link carries that name too, for example <code>utm_content=claude</code>.</p>
 <h2>Retention</h2>
 <p>Anonymous usage records are kept for up to three months. Rate-limit counters rotate each minute on the next verified request, and the model-call counter resets each UTC day. Any request logs kept by the host are kept only as long as the host's own policy allows for security and operations.</p>
 <h2>Children</h2>
@@ -553,7 +710,7 @@ const SUPPORT = (origin) => page("Plan Finder support | Intertwine House Plans",
 // One data point per tool call in Cloudflare Analytics Engine (binding USAGE). Records the tool, the structured
 // filters (numbers, yes/no, feature, topic, plan name), which plans came back, and the assistant family from the
 // User-Agent. Never records free-text fields (text, question), IP addresses or anything else about the person.
-const FREE_TEXT = new Set(["text", "question"]);
+const FREE_TEXT = new Set(["text", "question", "changes", "foundation"]);
 function family(ua = "") {
   const u = ua.toLowerCase();
   if (/openai|chatgpt|gpt/.test(u)) return "openai";
@@ -576,7 +733,7 @@ export function usagePoint(msg, res, ua) {
   try {
     error = res?.error || res?.result?.isError ? 1 : 0;
     const body = JSON.parse(res?.result?.content?.[0]?.text || "{}");
-    const list = body.plans || (body.name ? [body] : []);
+    const list = body.plans || (body.name ? [body] : typeof body.plan === "string" ? [{ name: body.plan }] : []);
     plans = list.map((x) => x.name).filter(Boolean).slice(0, 10);
     count = body.count ?? body.matches ?? plans.length;
   } catch { /* text answer, nothing to parse */ }
@@ -628,7 +785,7 @@ export default {
     if (request.method !== "POST") return json(fail(null, -32600, "Use POST"), 405, { Allow: "POST, OPTIONS" });
     let body; try { body = await request.json(); } catch { return json(fail(null, -32700, "Parse error"), 400); }
     const ua = request.headers.get("User-Agent") || "";
-    if (Array.isArray(body)) { const all = await Promise.all(body.map((m) => handle(m))); record(env, ctx, body, all, ua); const out = all.filter(Boolean); return out.length ? json(out) : new Response(null, { status: 202, headers: CORS }); }
-    const res = await handle(body); record(env, ctx, [body], [res], ua); return res ? json(res) : new Response(null, { status: 202, headers: CORS });
+    if (Array.isArray(body)) { const all = await Promise.all(body.map((m) => handle(m, undefined, ua))); record(env, ctx, body, all, ua); const out = all.filter(Boolean); return out.length ? json(out) : new Response(null, { status: 202, headers: CORS }); }
+    const res = await handle(body, undefined, ua); record(env, ctx, [body], [res], ua); return res ? json(res) : new Response(null, { status: 202, headers: CORS });
   },
 };

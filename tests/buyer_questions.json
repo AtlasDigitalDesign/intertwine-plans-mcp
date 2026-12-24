@@ -1,0 +1,693 @@
+{
+ "about": "Forty questions buyers ask, the tool call an assistant should make, and what a right answer holds. Written Dec 24 2026 from search terms, storefront searches and the themes of past change requests; no customer's words or name are here. `right` is checked by tests/buyer-questions.test.mjs. mustNotSay holds for the whole answer.",
+ "passMark": 38,
+ "questions": [
+  {
+   "id": 1,
+   "buyerAsks": "I want a beach house on stilts with an elevator, three bedrooms, under 1,600 square feet.",
+   "tool": "search_plans",
+   "args": {
+    "elevated": true,
+    "elevator": true,
+    "minBedrooms": 3,
+    "maxSqFt": 1600
+   },
+   "right": {
+    "exactly": [
+     "Magnolia Beach Hut",
+     "Magnolia Beach Hut II",
+     "Little Oak"
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "buyerAsks": "Do you have any upside down houses, living room on top for the view?",
+   "tool": "search_plans",
+   "args": {
+    "text": "upside down house"
+   },
+   "right": {
+    "exactly": [
+     "Casa Azul",
+     "Haddie's Hideaway",
+     "Haddie's Hideaway 2700R",
+     "Haddie's Hideaway 2700R FLG",
+     "Outer Banks Beach House"
+    ],
+    "excludes": [
+     "Haddie's Hideaway ASMU"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "buyerAsks": "My lot is 50 feet by 100. What fits?",
+   "tool": "plans_for_lot",
+   "args": {
+    "lotWidthFt": 50,
+    "lotDepthFt": 100
+   },
+   "right": {
+    "includes": [
+     "Casa Azul",
+     "The Elsey",
+     "The Maple"
+    ],
+    "excludes": [
+     "The Heron",
+     "The Molly",
+     "Baileys Bay"
+    ],
+    "assumed": [
+     "side",
+     "front",
+     "rear"
+    ],
+    "near": [
+     "Oak Leaf",
+     "Palmetto Beach Hut"
+    ]
+   },
+   "mustNotSay": [
+    "fits your lot"
+   ]
+  },
+  {
+   "id": 4,
+   "buyerAsks": "My lot is only 40 feet wide and I don't know how deep it is.",
+   "tool": "plans_for_lot",
+   "args": {
+    "lotWidthFt": 40
+   },
+   "right": {
+    "includes": [
+     "Palmetto Beach Hut",
+     "Magnolia Beach Hut",
+     "The Gray House",
+     "The Peach House"
+    ],
+    "excludes": [
+     "Little Oak",
+     "Tilbury Lane"
+    ],
+    "near": [
+     "Little Oak",
+     "Cloudy Moon"
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "buyerAsks": "The county says 7.5 foot side setbacks, 25 front and 20 rear on my 60 by 120 lot.",
+   "tool": "plans_for_lot",
+   "args": {
+    "lotWidthFt": 60,
+    "lotDepthFt": 120,
+    "sideSetbackFt": 7.5,
+    "frontSetbackFt": 25,
+    "rearSetbackFt": 20
+   },
+   "right": {
+    "includes": [
+     "Islabella",
+     "The Iris"
+    ],
+    "excludes": [
+     "The Heron"
+    ],
+    "assumed": []
+   }
+  },
+  {
+   "id": 6,
+   "buyerAsks": "I need a garage with an apartment over it, two bedrooms.",
+   "tool": "search_plans",
+   "args": {
+    "garageADU": true,
+    "minBedrooms": 2
+   },
+   "right": {
+    "exactly": [
+     "The Perry Garage ADU"
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "buyerAsks": "A two bedroom garage apartment no wider than 35 feet?",
+   "tool": "search_plans",
+   "args": {
+    "garageADU": true,
+    "minBedrooms": 2,
+    "maxWidthFt": 35
+   },
+   "right": {
+    "none": true,
+    "closestFirst": "The Perry Garage ADU",
+    "closestSays": "1 ft 7 in over your limit"
+   }
+  },
+  {
+   "id": 8,
+   "buyerAsks": "Is there a 24 by 28 carriage house plan?",
+   "tool": "search_plans",
+   "args": {
+    "text": "24x28 carriage house"
+   },
+   "right": {
+    "includes": [
+     "Wilbury 24x28"
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "buyerAsks": "What's the smallest ADU you sell?",
+   "tool": "search_plans",
+   "args": {
+    "garageADU": true,
+    "maxSqFt": 600
+   },
+   "right": {
+    "exactly": [
+     "Winthrop Studio"
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "buyerAsks": "We need a mother in law suite and an elevator, four bedrooms, narrow lot.",
+   "tool": "search_plans",
+   "args": {
+    "text": "mother in law suite on a narrow lot",
+    "elevator": true,
+    "minBedrooms": 4
+   },
+   "right": {
+    "exactly": [
+     "Palmetto Beach Hut",
+     "The Macy",
+     "The Macy II"
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "buyerAsks": "Low Country style, not on pilings, for an inland lot.",
+   "tool": "search_plans",
+   "args": {
+    "feature": "Low Country",
+    "elevated": false
+   },
+   "right": {
+    "exactly": [
+     "Little Maple",
+     "Penny Lane",
+     "Cloudy Bay",
+     "Skipper's Den"
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "buyerAsks": "Something one story and small, under 1,000 square feet.",
+   "tool": "search_plans",
+   "args": {
+    "stories": 1,
+    "maxSqFt": 1000
+   },
+   "right": {
+    "exactly": [
+     "The Peach House"
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "buyerAsks": "Five bedrooms with an elevator under 2,000 square feet?",
+   "tool": "search_plans",
+   "args": {
+    "elevator": true,
+    "minBedrooms": 5,
+    "maxSqFt": 2000
+   },
+   "right": {
+    "none": true,
+    "closestFirst": "Ellie's Hideaway",
+    "closestSays": "299 over your limit"
+   }
+  },
+  {
+   "id": 14,
+   "buyerAsks": "Which plans can I walk through online before I buy?",
+   "tool": "search_plans",
+   "args": {
+    "virtualTour": true
+   },
+   "right": {
+    "exactly": [
+     "Magnolia Beach Hut",
+     "Palmetto Beach Hut",
+     "The Macy",
+     "The Macy II",
+     "The Molly",
+     "The Peach House",
+     "The Wave II",
+     "Cliffwood Garage ADU",
+     "Tilbury Lane"
+    ]
+   },
+   "mustNotSay": [
+    "every room"
+   ]
+  },
+  {
+   "id": 15,
+   "buyerAsks": "I have $1,400 for the plans. Three bedrooms, raised.",
+   "tool": "search_plans",
+   "args": {
+    "maxPrice": 1400,
+    "minBedrooms": 3,
+    "elevated": true
+   },
+   "right": {
+    "exactly": [
+     "Magnolia Beach Hut",
+     "The Holly",
+     "Tilbury Lane"
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "buyerAsks": "Beach house with an elevator and a three car garage.",
+   "tool": "search_plans",
+   "args": {
+    "text": "three car garage",
+    "elevator": true
+   },
+   "right": {
+    "includes": [
+     "Oak Leaf",
+     "The Molly"
+    ],
+    "excludes": [
+     "Little Oak",
+     "The Heron"
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "buyerAsks": "Somewhere to park the golf cart?",
+   "tool": "search_plans",
+   "args": {
+    "text": "golf cart"
+   },
+   "right": {
+    "includes": [
+     "Ellie's Hideaway",
+     "The Curtis"
+    ],
+    "excludes": [
+     "Blue Isle"
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "buyerAsks": "House with a plunge pool.",
+   "tool": "search_plans",
+   "args": {
+    "text": "plunge pool"
+   },
+   "right": {
+    "exactly": [
+     "Ellie's Hideaway"
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "buyerAsks": "Do any have a wine cellar?",
+   "tool": "search_plans",
+   "args": {
+    "text": "wine cellar"
+   },
+   "right": {
+    "none": true,
+    "noteSays": "No plan's listing mentions wine cellar"
+   }
+  },
+  {
+   "id": 20,
+   "buyerAsks": "Can I get an elevator in a garage apartment?",
+   "tool": "search_plans",
+   "args": {
+    "garageADU": true,
+    "elevator": true
+   },
+   "right": {
+    "none": true,
+    "noteSays": "lacks at least one"
+   }
+  },
+  {
+   "id": 21,
+   "buyerAsks": "Screened porch and the primary bedroom on the main floor, please.",
+   "tool": "search_plans",
+   "args": {
+    "text": "screened porch, master on main"
+   },
+   "right": {
+    "includes": [
+     "The Heron",
+     "The Lowell",
+     "The Wren"
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "buyerAsks": "Two primary suites for my parents and us.",
+   "tool": "search_plans",
+   "args": {
+    "text": "two primary suites"
+   },
+   "right": {
+    "includes": [
+     "Baileys Bay",
+     "Islabella",
+     "Haddie's Hideaway All Suites"
+    ],
+    "excludes": [
+     "The Macy II"
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "buyerAsks": "Tell me about Lambert's Cottage.",
+   "tool": "get_plan",
+   "args": {
+    "plan": "Lambert's Cottage"
+   },
+   "right": {
+    "plan": "The Heron"
+   }
+  },
+  {
+   "id": 24,
+   "buyerAsks": "What's The Herron like?",
+   "tool": "get_plan",
+   "args": {
+    "plan": "The Herron"
+   },
+   "right": {
+    "plan": "The Heron"
+   }
+  },
+  {
+   "id": 25,
+   "buyerAsks": "Does Winthrop come in other sizes?",
+   "tool": "get_plan",
+   "args": {
+    "plan": "Winthrop"
+   },
+   "right": {
+    "plan": "Winthrop",
+    "versions": [
+     "Winthrop Studio",
+     "Winthrop 30",
+     "Winthrop 35",
+     "Winthrop 35 Enclosed"
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "buyerAsks": "Is there a Little Oak with a closed-in dining room?",
+   "tool": "get_plan",
+   "args": {
+    "plan": "Little Oak"
+   },
+   "right": {
+    "plan": "Little Oak",
+    "versions": [
+     "Little Oak Enclosed Dining"
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "buyerAsks": "I saw a Macy IV somewhere, is that yours?",
+   "tool": "get_plan",
+   "args": {
+    "plan": "Macy IV"
+   },
+   "right": {
+    "error": "Close names: The Macy"
+   }
+  },
+  {
+   "id": 28,
+   "buyerAsks": "What's the difference between The Macy I and III?",
+   "tool": "compare_plans",
+   "args": {
+    "plans": [
+     "The Macy",
+     "The Macy III"
+    ]
+   },
+   "right": {
+    "differ": [
+     "Heated square feet",
+     "Bathrooms",
+     "Width",
+     "Elevator"
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "buyerAsks": "Little Oak or The Holly?",
+   "tool": "compare_plans",
+   "args": {
+    "plans": [
+     "Little Oak",
+     "The Holly"
+    ]
+   },
+   "right": {
+    "differ": [
+     "Elevator",
+     "Heated square feet"
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "buyerAsks": "The Quinn on a crawlspace versus pilings?",
+   "tool": "compare_plans",
+   "args": {
+    "plans": [
+     "The Quinn Crawlspace",
+     "The Quinn Pilings"
+    ]
+   },
+   "right": {
+    "differ": [
+     "Foundation",
+     "Elevator"
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "buyerAsks": "I love The Holly, but make it two feet narrower.",
+   "tool": "prepare_change_request",
+   "args": {
+    "plan": "The Holly",
+    "changes": [
+     "make it 2 feet narrower"
+    ]
+   },
+   "right": {
+    "request": [
+     "2 feet narrower"
+    ]
+   },
+   "mustNotSay": [
+    "will work",
+    "is possible",
+    "should cost",
+    "$500"
+   ]
+  },
+  {
+   "id": 32,
+   "buyerAsks": "Can The Holly have an elevator?",
+   "tool": "prepare_change_request",
+   "args": {
+    "plan": "The Holly",
+    "changes": [
+     "add an elevator"
+    ]
+   },
+   "right": {
+    "request": [
+     "add an elevator"
+    ],
+    "already": true
+   },
+   "mustNotSay": [
+    "will work",
+    "is possible",
+    "should cost",
+    "$500"
+   ]
+  },
+  {
+   "id": 33,
+   "buyerAsks": "Can you add a second bedroom to the Winthrop?",
+   "tool": "prepare_change_request",
+   "args": {
+    "plan": "Winthrop",
+    "changes": [
+     "add a second bedroom"
+    ]
+   },
+   "right": {
+    "request": [
+     "second bedroom"
+    ],
+    "alreadyPlan": "The Perry Garage ADU"
+   },
+   "mustNotSay": [
+    "will work",
+    "is possible",
+    "should cost",
+    "$500"
+   ]
+  },
+  {
+   "id": 34,
+   "buyerAsks": "Swap the pilings on The Quinn for a crawlspace and email me at pat@example.com.",
+   "tool": "prepare_change_request",
+   "args": {
+    "plan": "The Quinn",
+    "changes": [
+     "crawlspace instead of pilings, email me at pat@example.com"
+    ]
+   },
+   "right": {
+    "request": [
+     "crawlspace"
+    ]
+   },
+   "mustNotSay": [
+    "will work",
+    "is possible",
+    "should cost",
+    "$500",
+    "pat@example.com"
+   ]
+  },
+  {
+   "id": 35,
+   "buyerAsks": "What do I get when I buy a plan set?",
+   "tool": "buying_help",
+   "args": {
+    "topic": "whats_included"
+   },
+   "right": {
+    "says": [
+     "foundation plan",
+     "Not included"
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "buyerAsks": "Can I see drawings before I spend $1,700?",
+   "tool": "buying_help",
+   "args": {
+    "topic": "study_sets"
+   },
+   "right": {
+    "says": [
+     "study set",
+     "credited"
+    ]
+   },
+   "mustNotSay": [
+    "ready to build"
+   ]
+  },
+  {
+   "id": 37,
+   "buyerAsks": "What would The Heron cost to build?",
+   "tool": "buying_help",
+   "args": {
+    "topic": "cost_to_build"
+   },
+   "right": {
+    "says": [
+     "does not publish",
+     "two or three local builders"
+    ]
+   },
+   "mustNotSay": [
+    "per square foot"
+   ]
+  },
+  {
+   "id": 38,
+   "buyerAsks": "How do changes work and what do they cost?",
+   "tool": "buying_help",
+   "args": {
+    "topic": "modifications"
+   },
+   "right": {
+    "says": [
+     "Quotes are free",
+     "1 to 2 business days"
+    ]
+   },
+   "mustNotSay": [
+    "will work",
+    "is possible",
+    "should cost",
+    "$500"
+   ]
+  },
+  {
+   "id": 39,
+   "buyerAsks": "Do the plans come with an engineer's stamp?",
+   "tool": "buying_help",
+   "args": {
+    "topic": "faq",
+    "question": "Do the plans come with an engineer's stamp?"
+   },
+   "right": {
+    "firstQuestion": "engineer"
+   }
+  },
+  {
+   "id": 40,
+   "buyerAsks": "Who draws these?",
+   "tool": "about_designer",
+   "args": {},
+   "right": {
+    "says": [
+     "Angela Kamer",
+     "residential designer"
+    ]
+   },
+   "mustNotSay": [
+    "an architect"
+   ]
+  }
+ ]
+}

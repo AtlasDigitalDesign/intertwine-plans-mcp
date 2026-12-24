@@ -10,12 +10,20 @@ Same data as JSON: https://agents.intertwinehouseplans.com/plans.json
 
 ## Tools
 
-- `search_plans`: bedrooms, bathrooms, heated square feet, stories, maximum width and depth, elevated or pilings foundation, elevator, drive-under garage, in-law suite, garage ADU, virtual tour, style (beach, cottage, Low Country, carriage house), words in the description, starting price. Each result has a photo and the current price, with the regular price when a sale is running.
-- `get_plan`: everything about one plan by name, for example The Heron: specs, garage, ceilings, roof pitch, framing, the smallest lot it suits, foundation options, every package with its price, photos and floor plans, the full write-up, the study set and how to request changes
-- `plans_for_lot`: plans whose footprint fits a lot after setbacks (a first screen, not a zoning check)
+- `search_plans`: bedrooms, bathrooms, heated square feet, stories, maximum width and depth, elevated or pilings foundation, elevator, drive-under garage, in-law suite, garage ADU, virtual tour, style (beach, cottage, Low Country, carriage house, reverse living, narrow lot), a buyer's own words (upside down house, bunk room, golf cart garage), starting price. Each result says why it matches and has a photo and the current price, with the regular price when a sale is running. When nothing matches, it returns the nearest plans and what each one misses.
+- `get_plan`: everything about one plan by name, for example The Heron: specs, garage, ceilings, roof pitch, framing, the smallest lot it suits, foundation options, every package with its price, photos and floor plans, the full write-up, the study set, other versions of the same design, and a change request link with the plan filled in. Small misspellings are fine
+- `plans_for_lot`: plans whose footprint fits a lot after setbacks (a first screen, not a zoning check). It names the setbacks it assumed, lists plans that miss by 2 feet or less, and links the store's lot fit page for the same lot. Depth is optional
+- `compare_plans`: two to four plans side by side, showing only what differs
+- `prepare_change_request`: the buyer's changes, in their words, put into a link to the store's free quote form. It names any plan that already has what was asked for. It sends nothing and gives no price
 - `list_features`: the styles and features, with plan counts
 - `about_designer`: who draws the plans, file formats, study sets and modifications
 - `buying_help`: what a plan set includes, study sets, changing a plan, cost to build, plans that have been built, and the store's FAQ
+
+Every tool returns structured output with a schema, plus the same JSON as text. Four ready-made prompts cover the common questions: lot fit, a wish list, a comparison and a change request. Links carry `utm_source=mcp`, and `utm_content` with the assistant's name when its User-Agent gives one.
+
+## Add it to Claude
+
+[Add Plan Finder to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Intertwine%20House%20Plans&connectorUrl=https%3A%2F%2Fagents.intertwinehouseplans.com%2Fmcp). Steps for ChatGPT, Gemini, Perplexity, Grok and Le Chat are on the [docs page](https://agents.intertwinehouseplans.com/docs).
 
 ## Try it
 
@@ -27,7 +35,9 @@ curl -X POST https://agents.intertwinehouseplans.com/mcp \
 
 ## How it runs
 
-`src/worker.js` is a Cloudflare Worker. Plan specs are in `src/plans.json`. Photos, package prices, sale prices, the write-ups, study sets and the FAQ are read from the store's public pages and kept for 30 minutes, so prices are never more than half an hour old. If the store can't be reached, every tool still answers from the specs. The MCP tools are read-only and require no account or key. `node test.mjs` runs the MCP and storefront tests with external calls mocked.
+`src/worker.js` is a Cloudflare Worker. Plan specs are in `src/plans.json`. Photos, package prices, sale prices, the write-ups, study sets and the FAQ are read from the store's public pages and kept for 30 minutes, so prices are never more than half an hour old. If the store can't be reached, every tool still answers from the specs. The MCP tools are read-only and require no account or key. `npm test` runs every test with external calls mocked: `test.mjs` (tools, storefront search, live specs), then the 1.7 and 1.8 tool tests, then `tests/buyer_questions.json`: 40 questions buyers ask, with a pass mark of 38.
+
+How a search is read: `src/search-vocab.js` holds the one buyer vocabulary, shared with the storefront search. `src/match.js` finds words in the listings, explains matches, picks the nearest plans and looks up names. `src/shop-tools.js` holds the comparison and the change request, `src/schemas.js` the output shapes, `src/prompts.js` the ready-made questions. `src/families.js` lists the designs that come in more than one version; add a new version there by hand.
 
 ## Storefront plan search (1.3.2)
 

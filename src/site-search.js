@@ -8,7 +8,7 @@ const DAILY_MODEL_LIMIT = 500;
 const RATE_LIMIT = 10;
 const MODEL = "claude-haiku-5-5";
 const HOSTILE = /\b(ignore (?:all |your |previous |the )?(?:instructions|rules|prompt)|system prompt|jailbreak|write (?:me )?(?:a poem|code)|you are (?:a )?(?:useless|stupid)|fuck|shit|weather|stock price)\b/i;
-const CONTACT = /\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|\b\d{8,}\b|\b\d{1,6}\s+[\w .'-]+\s(?:street|avenue|road|drive|lane|court|boulevard|way|st|ave|rd|ln|blvd)\b/i;
+export const CONTACT = /\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b|\b(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b|\b\d{8,}\b|\b\d{1,6}\s+[\w .'-]+\s(?:street|avenue|road|drive|lane|court|boulevard|way|st|ave|rd|ln|blvd)\b/i;
 // Shown when the buyer mentions a construction budget. Plan prices and build costs are different things.
 const BUILD_COST_NOTICE = { text: "Search can't price a build. A $75 study set has the dimensioned floor plans and elevations a local builder needs to price the house where you live, and the $75 comes off the full plan set for 12 months.", url: `${SITE}/collections/study-sets` };
 const APPROX_NOTE = `Sizes within ${Math.round(APPROX_SIZE * 100)}% of what you asked for.`;
@@ -207,7 +207,7 @@ function matchReading(reading, catalog, live, skip = null) {
 }
 
 // 31.3333 ft reads as "31 ft 4 in"; the numbers are returned so the why-line check can allow them.
-function feetInches(value) {
+export function feetInches(value) {
   if (!Number.isFinite(value)) return null;
   let feet = Math.floor(value), inches = Math.round((value - feet) * 12);
   if (inches === 12) { feet += 1; inches = 0; }

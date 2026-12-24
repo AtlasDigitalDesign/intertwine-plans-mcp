@@ -42,6 +42,21 @@ export const VOCABULARY = [
   { words: "build for $400k, construction budget, cost to build", meaning: "build cost: never maxPrice" },
   { words: "a plan name such as Little Oak or The Macy III", meaning: "that plan" },
 ];
+// Read by the MCP text search only (1.7.0), so these stay out of the storefront model's prompt.
+// "reverse living" and "narrow lot" are store collections: the collection decides, never a mention in the copy.
+export const LISTING_PHRASES = [
+  { phrase: "reverse living", re: /\b(?:revers(?:e|ed)[\s-]+(?:living|floor\s?plans?|layout)|upside[\s-]*down(?:\s+(?:house|home|living|floor\s?plan|layout))?|inverted\s+(?:living|floor\s?plan|layout))\b/g },
+  { phrase: "narrow lot", re: /\b(?:narrow|skinny)[\s-]+(?:lots?|parcels?)\b/g },
+  { phrase: "a frame", re: /\ba[\s-]frames?\b/g },
+];
+// Different words for the same thing, applied to the buyer's text and to the listing alike.
+const SAME = [
+  [/\bmasters\b/g, "primary suites"], [/\bmaster\b/g, "primary"], [/\bprimary bed ?rooms?\b/g, "primary suite"],
+  [/\bprimary(?: suite)?(?: on| down)?(?: the)? main\b(?! (?:floor|level))/g, "main floor primary suite"], [/\b(?:first|1st|main)[\s-]+(?:floor|level)\b/g, "main floor"],
+  [/\b(?:two|dual)\b/g, "2"], [/\bthree\b/g, "3"], [/\bfour\b/g, "4"], [/\bfive\b/g, "5"],
+];
+const ANY_SAME = /\b(?:masters?|primary|first|1st|main|two|dual|three|four|five)\b/;
+const same = (t) => (ANY_SAME.test(t) ? SAME.reduce((x, [re, to]) => x.replace(re, to), t) : t);
 
 export function promptVocabulary() {
   return VOCABULARY.map((row) => `- ${row.words}: ${row.meaning}`).join("\n");
@@ -52,6 +67,14 @@ const STYLES = [
   { feature: "cottage", re: /\bcottages?\b/i },
   { feature: "Low Country", re: /\blow\s*-?\s*country\b/i },
 ];
+// One definition of each house phrase, used by parseQuery and by readText below.
+const RAISED = "pilings?|piles|stilts?|raised|elevated|piers?";
+const NOT_RAISED = "slab|on grade|crawl\\s*space|crawlspace|ground[- ]level|not elevated";
+const ELEVATOR = "elevator|lift";
+const DRIVE_UNDER = "\\bdrive[- ]?under\\b|\\bpark(?:ing)?\\s+(?:underneath|under|beneath|below)\\b|\\bcarport (?:under|beneath)";
+const IN_LAW = "\\bin[- ]?law\\b|\\bmulti[- ]?gen(?:erational)?\\b|\\bspace for (?:my |our )?parents\\b";
+const GARAGE_ADU = "\\bgarage (?:apartment|apt|adu)\\b|\\bapartment (?:above|over) (?:the |a )?garage\\b|\\bgarage with (?:an? )?(?:apartment|apt|adu)\\b|\\badu\\b|\\bgranny flat\\b";
+const TOUR = "(?:(?:virtual|interactive|online|3d|360)(?:\\s*(?:°|degrees?))?[\\s-]+){0,2}(?:(?:house|home)\\s+)?(?:tours?\\b|walk[\\s-]?(?:throughs?|thrus?)\\b(?!\\s+(?:pantry|pantries|closets?|showers?|kitchens?|butler|laundry|mud\\s?room|bath|dressing|wardrobe)))";
 const HARD_FEATURE_FOR = { "elevated coastal": ["elevated", true], "pilings and stilts": ["elevated", true], "drive-under garage": ["driveUnder", true],
   "in-law suite": ["inLawSuite", true], elevator: ["elevator", true], "garage ADU": ["garageADU", true],
   "virtual tour": ["virtualTour", true] };
@@ -111,19 +134,17 @@ export function parseQuery(raw, plans = []) {
   const out = { filters, bedroomMode: null, bedroomTarget: null, approximateSize: false, styles: [], mustStyles: [], buildCost: false, named: [] };
 
   // Foundation and elevation.
-  const RAISED = "pilings?|piles|stilts?|raised|elevated|piers?";
-  if (negated(t, RAISED) || /\b(?:slab|on grade|crawl\s*space|crawlspace|ground[- ]level|not elevated)\b/.test(t)) filters.elevated = false;
+  if (negated(t, RAISED) || new RegExp(`\\b(?:${NOT_RAISED})\\b`).test(t)) filters.elevated = false;
   else if (new RegExp(`\\b(?:${RAISED})\\b`).test(t)) filters.elevated = true;
   // Elevator.
-  if (/\b(?:elevator|lift)\b/.test(t)) filters.elevator = !negated(t, "elevator|lift");
+  if (new RegExp(`\\b(?:${ELEVATOR})\\b`).test(t)) filters.elevator = !negated(t, ELEVATOR);
   // Drive-under parking.
-  if (/\bdrive[- ]?under\b|\bpark(?:ing)?\s+(?:underneath|under|beneath|below)\b|\bcarport (?:under|beneath)/.test(t)) filters.driveUnder = !negated(t, "drive[- ]?under|parking under");
+  if (new RegExp(DRIVE_UNDER).test(t)) filters.driveUnder = !negated(t, "drive[- ]?under|parking under");
   // In-law suite.
-  if (/\bin[- ]?law\b|\bmulti[- ]?gen(?:erational)?\b|\bspace for (?:my |our )?parents\b/.test(t)) filters.inLawSuite = !negated(t, "(?:mother[- ])?in[- ]?law");
+  if (new RegExp(IN_LAW).test(t)) filters.inLawSuite = !negated(t, "(?:mother[- ])?in[- ]?law");
   // Garage apartment.
-  if (/\bgarage (?:apartment|apt|adu)\b|\bapartment (?:above|over) (?:the |a )?garage\b|\bgarage with (?:an? )?(?:apartment|apt|adu)\b|\badu\b|\bgranny flat\b/.test(t)) filters.garageADU = true;
+  if (new RegExp(GARAGE_ADU).test(t)) filters.garageADU = true;
   // Virtual tour (the 360 walkthrough on the plan page). "Walk-through pantry" is a room and "video tour" is a different thing.
-  const TOUR = "(?:(?:virtual|interactive|online|3d|360)(?:\\s*(?:°|degrees?))?[\\s-]+){0,2}(?:(?:house|home)\\s+)?(?:tours?\\b|walk[\\s-]?(?:throughs?|thrus?)\\b(?!\\s+(?:pantry|pantries|closets?|showers?|kitchens?|butler|laundry|mud\\s?room|bath|dressing|wardrobe)))";
   const tourText = t.replace(/\b(?:video|youtube)\s+(?:tours?|walk[\s-]?throughs?)\b/g, " ");
   if (new RegExp(`\\b${TOUR}`).test(tourText)) filters.virtualTour = !negated(tourText, TOUR);
   if (/\bcarriage house\b/.test(t)) filters.feature = "carriage house";
@@ -223,4 +244,51 @@ export function mergeReadings(model, parsed) {
   // Free text only through a recognized plan name.
   delete filters.text;
   return { filters, styles: [...styles].filter((s) => !mustStyles.has(s)), mustStyles: [...mustStyles] };
+}
+
+// ---------- the MCP tools' `text` filter (1.7.0) ----------
+// A buyer's words become the same yes/no and number filters the storefront reads, and whatever is left
+// becomes words the listing has to contain. Nothing here is used by the storefront route.
+const FILLER = new Set(("a an the and or of in on to at by for from with that thats this it its is are be has have having had want wants wanted need needs looking look like find show me my i we our us you your "
+  + "please some any one ones something house houses home homes plan plans design designs floorplan blueprint blueprints style styled type kind good great nice best big large small which what where can could would should there do does "
+  + "under over around about least most than more less no not without never also just really very plus").split(" "));
+const HALF = "(?:at least|at most|minimum(?: of)?|maximum(?: of)?|min|max|no (?:more|fewer|less|wider|deeper|longer|bigger|larger|smaller) than|up to|under|over|above|below|less than|more than|around|about|between)?";
+// Number phrases parseQuery has already turned into filters.
+const COUNTED = [
+  new RegExp(`${HALF}\\s*\\$\\s?\\d[\\d,.]*\\s*(?:k|thousand)?\\b`, "g"),
+  new RegExp(`${HALF}\\s*\\d[\\d,.]*(?:\\s*(?:sq ft)?\\s*(?:-|to|and)\\s*\\d[\\d,.]*)?\\s*(?:heated\\s+)?sq ft(?:\\s+or\\s+(?:less|more|smaller|larger|bigger|under))?`, "g"),
+  new RegExp(`${HALF}\\s*\\d+(?:\\.\\d+)?\\s*(?:\\+|or more|plus)?\\s*-?\\s*(?:full\\s+)?(?:bed(?:room)?s?|bath(?:room)?s?)\\b(?:\\s*or more)?`, "g"),
+  /\b(?:1|2|single)[\s-]*(?:stor(?:y|ey|ies)|level)\b|\bone[\s-]level\b|\branch\b/g,
+  /\b\d+\s*(?:ft|feet|foot|')?\s*(?:by|x|×)\s*\d+\s*(?:ft|feet|foot|')?\s*(?:lot|parcel)\b|\b\d+\s*(?:ft|feet|foot|')?\s*(?:wide\s+)?(?:lot|parcel)\b/g,
+  /\b\d+\s*(?:ft|feet|foot|')?\s*(?:side|front|rear|back)\s+setbacks?\b/g,
+  /\bno (?:wider|deeper|longer) than\s+\d+\s*(?:ft|feet|foot|')?(?:\s+wide)?|\b(?:max(?:imum)? width|under|less than)\s+\d+\s*(?:ft|feet|foot|')\s+wide\b/g,
+];
+export const plain = (value) => String(value ?? "").toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z0-9.]+/g, " ").replace(/\.(?!\d)/g, " ").replace(/\s+/g, " ").trim();
+export const stem = (w) => w.length < 4 ? w : w.replace(/ies$/, "y").replace(/(ch|sh|x|ss|z)es$/, "$1").replace(/([^s])s$/, "$1");
+export const listingWords = (value) => same(plain(value)).split(" ").filter(Boolean).map(stem);
+export const contentWords = (value) => same(plain(value)).split(" ").filter((w) => w && !FILLER.has(w)).map(stem);
+export const VOCABULARY_WORDS = new Set(VOCABULARY.flatMap((row) => plain(row.words).split(" ")).filter((w) => w.length > 4 && !/\d/.test(w)));
+
+export function readText(raw) {
+  const parsed = parseQuery(raw);
+  let t = normalizeDescription(raw).toLowerCase();
+  const phrases = [];
+  for (const { phrase, re } of LISTING_PHRASES) t = t.replace(re, () => { if (!phrases.includes(phrase)) phrases.push(phrase); return " "; });
+  const strip = (source) => { t = t.replace(new RegExp(`(?:\\b(?:no|not|without)\\s+(?:an?\\s+)?)?(?:${source})`, "g"), " "); };
+  const f = parsed.filters;
+  if (Object.hasOwn(f, "inLawSuite")) { strip("\\b(?:mother|father|parent)s?[\\s-]+in[\\s-]?laws?(?:\\s+(?:suites?|apartments?|quarters?))?"); strip(`(?:${IN_LAW})(?:\\s+suites?)?`); }
+  if (Object.hasOwn(f, "garageADU")) strip(GARAGE_ADU);
+  if (Object.hasOwn(f, "driveUnder")) strip(`(?:${DRIVE_UNDER})(?:\\s+(?:garages?|the house))?`);
+  if (Object.hasOwn(f, "virtualTour")) strip(`\\b${TOUR}`);
+  if (Object.hasOwn(f, "elevator")) strip(`\\b(?:${ELEVATOR})s?\\b`);
+  if (Object.hasOwn(f, "elevated")) strip(`\\b(?:${RAISED})\\b${f.elevated ? "(?:\\s+foundations?)?" : ""}`);
+  if (f.feature === "carriage house") strip("\\bcarriage houses?\\b");
+  for (const re of COUNTED) t = t.replace(re, " ");
+  // "no garage", "without a loft": the listing must not mention it.
+  const excluded = [];
+  t = t.replace(/\b(?:no|without)\s+(?:an?\s+|any\s+)?([a-z]{4,})\b/g, (all, w) => { if (FILLER.has(w)) return all; excluded.push(stem(w)); return " "; });
+  // A number belongs to the word after it: "3-car garage" is not any listing with a 3 in it.
+  const words = contentWords(t);
+  for (let i = 0; i < words.length - 1; i++) if (/^\d+$/.test(words[i]) && !/\d/.test(words[i + 1])) { const span = words[i + 1] === "primary" && words[i + 2] ? 3 : 2; phrases.push(words.slice(i, i + span).join(" ")); words.splice(i, span); i--; }
+  return { parsed, filters: f, phrases, words: [...new Set(words)], excluded };
 }

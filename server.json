@@ -17,7 +17,7 @@
     "url": "https://github.com/AtlasDigitalDesign/intertwine-plans-mcp",
     "source": "github"
   },
-  "version": "1.6.0",
+  "version": "1.8.0",
   "remotes": [
     {
       "type": "streamable-http",

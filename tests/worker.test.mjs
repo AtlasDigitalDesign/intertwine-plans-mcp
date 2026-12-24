@@ -1,3 +1,6 @@
-// Runs the full worker test suite (test.mjs at the repo root): search, lot fit, live prices,
-// the FAQ parser, the server card and every tool call against the real plan data.
-import "../test.mjs";
+// Runs every test: test.mjs at the repo root (tools, live prices, the FAQ parser, the server card and the storefront
+// search), then the 1.7.0 and 1.8.0 tool tests, then the 40 buyer questions.
+await import("../test.mjs");
+await import("./plan-finder-1.7.test.mjs");
+await import("./plan-finder-1.8.test.mjs");
+await import("./buyer-questions.test.mjs");

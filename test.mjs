@@ -72,8 +72,8 @@ const fq = JSON.parse((await callTool("buying_help", { topic: "faq" }, down)).co
 _setLive(live);
 const post = (body) => worker.fetch(new Request("https://x/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 const tl = await (await post({ jsonrpc: "2.0", id: 1, method: "tools/list" })).json();
-assert.equal(tl.result.tools.length, 6);
-const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.6.0"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
+assert.equal(tl.result.tools.length, 8);
+const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.8.0"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
 const card2 = await (await worker.fetch(new Request("https://x/mcp/server-card"))).json(); assert.deepEqual(card2, card);
 console.log("ALL TESTS PASSED");
 const gj = await (await worker.fetch(new Request("https://x/mcp/.well-known/glama.json"))).json();
@@ -218,7 +218,7 @@ const TABLE = [
   { q: "3 bedroom on pilings with a 3D walkthrough", model: { minBedrooms: 3, elevated: true },
     check(body, recs) { assert.ok(recs.length > 0 && recs.every((p) => p.virtualTour && p.elevated && reach(p) >= 3)); } },
   { q: "360 tour under 1000 sq ft", model: { maxSqFt: 1000 },
-    check(body, recs) { assert.deepEqual(recs.map((p) => p.name), ["The Peach House"]); } },
+    check(body, recs) { assert.deepEqual(recs.map((p) => p.name), ["Cliffwood Garage ADU", "The Peach House"]); } },
   { q: "3 bedrooms with a walk-through pantry", model: { minBedrooms: 3 }, // a pantry is not a tour
     check(body, recs) { assert.equal(body.filters.virtualTour, undefined); assert.ok(recs.length > 0); } },
   { q: "elevated with an elevator under 1000 sq ft", model: { elevated: true, elevator: true, maxSqFt: 1000 },
@@ -337,7 +337,7 @@ try {
   const FEATURE_TO_COLLECTION = { "elevated coastal": "elevated-coastal-house-plans", "pilings and stilts": "house-plans-on-pilings-and-stilts",
     "drive-under garage": "drive-under-house-plans", beach: "beach-house-plans", "in-law suite": "house-plans-with-in-law-suite",
     elevator: "house-plans-with-elevator", cottage: "cottage-house-plans", "carriage house": "carriage-house-plans",
-    "garage ADU": "garage-adu-plans", "Low Country": "low-country-house-plans", "virtual tour": "house-plans-with-virtual-tours" };
+    "garage ADU": "garage-adu-plans", "Low Country": "low-country-house-plans", "virtual tour": "house-plans-with-virtual-tours", "reverse living": "reverse-living-house-plans", "narrow lot": "narrow-lot-house-plans" };
   // What the theme view would print for a plan whose store data matches the file (metafields arrive as strings).
   const record = (p) => ({ h: p.handle, t: `${p.name} | ${p.subtitle || ""}`, ty: p.planType, sq: String(p.heatedSqFt), tsq: p.totalSqFt == null ? null : String(p.totalSqFt),
     bd: String(p.bedrooms), obd: String(p.optionalBedrooms || 0), ba: String(p.bathrooms), st: String(p.stories), w: String(p.widthFt), d: String(p.depthFt),
@@ -383,7 +383,7 @@ try {
   // 2b. Joining the virtual tours collection in Shopify (one product tag) is all a new tour needs.
   specsView = () => Response.json({ v: 1, next: false, plans: agreeing.map((r) => r.h === "the-heron" ? { ...r, c: [...r.c, "house-plans-with-virtual-tours"] } : r) });
   const toured = await tool("search_plans", { virtualTour: true, limit: 25 });
-  assert.equal(toured.count, 7);
+  assert.equal(toured.count, 10);
   assert.ok(toured.plans.every((p) => p.features.includes("virtual tour") && p.virtualTourUrl.endsWith("#tour-360")));
   assert.equal((await tool("get_plan", { plan: "Little Oak Enclosed Dining" })).virtualTourUrl, undefined);
   specsView = () => Response.json({ v: 1, count: dropped.length, next: false, plans: dropped });
