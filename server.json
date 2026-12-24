@@ -9,7 +9,7 @@
       "src": "https://agents.intertwinehouseplans.com/icon.png",
       "mimeType": "image/png",
       "sizes": [
-        "512x512"
+        "256x256"
       ]
     }
   ],
@@ -17,7 +17,7 @@
     "url": "https://github.com/AtlasDigitalDesign/intertwine-plans-mcp",
     "source": "github"
   },
-  "version": "1.8.0",
+  "version": "1.8.1",
   "remotes": [
     {
       "type": "streamable-http",

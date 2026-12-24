@@ -57,6 +57,11 @@ export function prepareChange({ plan, changes: raw, foundation }, plans, live, h
   const offered = (store?.foundationOptions || []).map((name) => name.replace(/\s+/g, " ").trim());
   const near = (p) => Math.abs(p.heatedSqFt - plan.heatedSqFt) / plan.heatedSqFt + 0.15 * Math.abs(beds(p) - beds(plan)) + (p.elevated === plan.elevated ? 0 : 0.5);
   const family = new Set(otherVersions(plan, plans).map((v) => v.plan.handle));
+  // Someone who asked for narrower is never shown a wider plan, whichever change it answers (1.8.1).
+  const narrower = changes.some((c) => !REMOVES.test(c) && /\b(?:narrower|less wide|skinnier)\b/i.test(c));
+  const shallower = changes.some((c) => !REMOVES.test(c) && (/\b(?:shallower|less deep)\b/i.test(c) || /\d\s*(?:ft|feet|foot|')\s*shorter\b/i.test(c)));
+  const rightWay = (p) => (!narrower || p.widthFt <= plan.widthFt) && (!shallower || p.depthFt <= plan.depthFt);
+  const sizes = (p) => [narrower && p.widthFt ? `${ft(p.widthFt)} wide` : "", shallower && p.depthFt ? `${ft(p.depthFt)} deep` : ""].filter(Boolean);
   const alreadyDrawn = [], pickFoundation = [];
   for (const change of [...changes, ...(foundation ? [String(foundation).slice(0, 100)] : [])]) {
     // A foundation the plan page already sells needs no quote.
@@ -66,10 +71,10 @@ export function prepareChange({ plan, changes: raw, foundation }, plans, live, h
     const want = wanted(change, plan, plans, live);
     if (!want) continue;
     if (want.test(plan)) { alreadyDrawn.push({ change, plan: plan.name, how: `This plan is ${want.say(plan)}`.replace("is listed", "is already listed"), url: h.link(plan.url) }); continue; }
-    const hit = plans.filter((p) => p.handle !== plan.handle && p.garageADU === plan.garageADU && want.test(p))
+    const hit = plans.filter((p) => p.handle !== plan.handle && p.garageADU === plan.garageADU && want.test(p) && rightWay(p))
       .sort((a, b) => Number(family.has(b.handle)) - Number(family.has(a.handle)) || near(a) - near(b))[0];
     // A plan of a very different size is no help to someone who picked this one.
-    if (hit && (family.has(hit.handle) || near(hit) <= (plan.garageADU ? 1 : 0.5))) alreadyDrawn.push({ change, plan: hit.name, how: `${want.say(hit)}, ${commas(hit.heatedSqFt)} heated sq ft`.replace(/^./, (c) => c.toUpperCase()), url: h.link(hit.url) });
+    if (hit && (family.has(hit.handle) || near(hit) <= (plan.garageADU ? 1 : 0.5))) alreadyDrawn.push({ change, plan: hit.name, how: [want.say(hit), `${commas(hit.heatedSqFt)} heated sq ft`, ...sizes(hit).filter((x) => !want.say(hit).startsWith(x))].join(", ").replace(/^./, (c) => c.toUpperCase()), url: h.link(hit.url) });
   }
   const list = [...changes, ...(foundation ? [`Foundation: ${tidyChanges([foundation]).changes[0] || ""}`.trim()] : [])].filter((x) => x !== "Foundation:");
   let details = `Changes to ${plan.name}:\n${list.map((x, i) => `${i + 1}. ${x}`).join("\n")}`;

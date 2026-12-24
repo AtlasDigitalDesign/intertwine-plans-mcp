@@ -5,13 +5,13 @@
   "serverInfo": {
     "name": "intertwine-house-plans",
     "title": "Intertwine House Plans: Plan Finder",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "icons": [
       {
         "src": "https://agents.intertwinehouseplans.com/icon.png",
         "mimeType": "image/png",
         "sizes": [
-          "512x512"
+          "256x256"
         ]
       }
     ]

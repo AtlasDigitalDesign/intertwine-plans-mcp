@@ -59,6 +59,12 @@ assert.equal(new URL(r.requestLink).origin + new URL(r.requestLink).pathname, "h
 assert.equal(q.get("plan"), "The Holly"); assert.equal(q.get("details"), r.textToPaste); assert.ok(q.get("details").length < 1500);
 assert.deepEqual(r.foundationOnPlanPage, [{ change: "slab foundation", option: "Slab (+$250)" }]);
 const el = r.alreadyDrawn.find((x) => x.change === "add an elevator"); assert.equal(PLANS.find((p) => p.name === el.plan).elevator, true);
+assert.equal(el.plan, "Magnolia Beach Hut"); assert.match(el.how, /30 ft wide/); // 1.8.1: Beach Hut II has the elevator too, but it is wider than The Holly
+// 1.8.1: whatever else is asked, narrower never points at a wider plan and shallower never at a deeper one.
+for (const plan of PLANS) for (const [size, key] of [["2 feet narrower", "widthFt"], ["narrower", "widthFt"], ["2 feet shallower", "depthFt"]]) {
+  const out = await run("prepare_change_request", { plan: plan.name, changes: [size, "add an elevator", "add a bedroom", "screened porch"] });
+  for (const a of out.alreadyDrawn || []) assert.ok(PLANS.find((p) => p.name === a.plan)[key] <= plan[key], `${plan.name}, ${size}: ${a.plan}`);
+}
 assert.ok(!r.alreadyDrawn.some((x) => /remove/.test(x.change)), "taking something out suggests nothing");
 assert.match((await run("prepare_change_request", { plan: "The Heron", changes: ["add an elevator"] })).alreadyDrawn[0].how, /This plan is already listed with an elevator/);
 const said = JSON.stringify(await run("prepare_change_request", { plan: "Winthrop", changes: ["add a second bedroom", "call me at 843-555-0123", "I'm Pat at 12 Ocean View Drive, pat@example.com, wider door"] }));
