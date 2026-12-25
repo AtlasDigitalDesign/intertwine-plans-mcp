@@ -1,0 +1,1800 @@
+{
+ "name": "town_rules",
+ "version": "2026-12-25.1",
+ "read_date": "2026-12-25",
+ "what_this_is": "Published zoning numbers for single-family lots in NC and SC beach towns, read from the pages named in each entry. A first screen for Thallo and the Plan Finder. Not a zoning decision, not legal advice. Most sources are third-party copies of the town code, and codes change. Confirm every number with the town before buying or building. No engineer has reviewed any plan set.",
+ "null_means": "The page read did not give this value. It does not mean there is no rule.",
+ "towns": [
+  {
+   "id": "oak-island-nc.r-7",
+   "town": "Oak Island",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-7",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/oak-island-NC/chapter_8",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Section 8.1 dimensional table. Article 8 amended 5-13-2025 and 1-20-2026. Stored copy dated 2026-10-15. Not the town's own site.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 8,
+    "rear_ft": 20,
+    "corner_side_ft": 10,
+    "max_height_ft": 35,
+    "height_measured_from": "Average finished grade at the four corners of the structure, to the highest point of the structure (Appendix A, Section A.3).",
+    "max_coverage_pct": 45,
+    "coverage_basis": "built-upon area",
+    "min_lot_width_ft": 60,
+    "min_lot_sqft": 7500,
+    "max_height_ve_ft": 41,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 8,
+    "rear_ft": 8,
+    "max_height_ft": 20,
+    "max_size": "All accessory buildings together no more than 10% of the lot area. No more than two (four on parcels over three quarters of an acre).",
+    "placement": "Not in front of the house or the minimum front building line, whichever is greater. Not in a utility easement. Height is 20 ft or the height of the house, whichever is less."
+   },
+   "flood": {
+    "freeboard_ft": 1,
+    "v_zone_notes": "In a V zone the plans must be prepared and certified by a registered professional engineer or architect, and a completed V-Zone Certificate is required before a building permit is issued. Any structure partly or fully in a V zone must be designed by a licensed design professional. Space below the raised floor is for access, parking and storage only.",
+    "source_url": "https://oakislandnc.prod.govaccess.org/home/showpublisheddocument/710/638676972145200000",
+    "section": "Town flood presentation (BFE plus 1 ft); V-zone wording from oakislandnc.gov/home/showpublisheddocument/400/637204984257400000 and oakislandnc.gov/Government/Development-Services/Flood-Information"
+   },
+   "notes": "Height is 35 ft outside a VE flood zone and 41 ft inside one. The table's footnote F on height was not in the copy read. Oceanfront lots in R-9, R-7, R-6 and R-6MF have a 15 ft front setback (Sec. 8.1.1.2, with exceptions). Corner lots next to major water bodies have an 8 ft corner side setback (Sec. 8.1.1.5). Built-upon area counts the house, accessory buildings, driveways and other hard surfaces; slatted decks and pool water are left out.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, built-upon area, accessory rules",
+     "url": "https://www.zoneomics.com/code/oak-island-NC/chapter_8",
+     "section": "Sec. 8.1 table, 8.1.1.1, 8.1.1.2, 8.1.1.5, 8.1.1.10",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-15",
+     "amended_through": "1-20-2026"
+    },
+    {
+     "what": "How height is measured; built-upon area definition",
+     "url": "https://www.zoneomics.com/code/oak-island-NC/chapter_11",
+     "section": "Appendix A, Section A.3",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "Freeboard",
+     "url": "https://oakislandnc.prod.govaccess.org/home/showpublisheddocument/710/638676972145200000",
+     "section": "Town flood presentation",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "V-zone certificate",
+     "url": "https://oakislandnc.gov/home/showpublisheddocument/400/637204984257400000",
+     "section": "Town flood notice",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "V-zone design professional",
+     "url": "https://www.oakislandnc.gov/Government/Development-Services/Flood-Information",
+     "section": "Flood Information page",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    }
+   ],
+   "buyer_note": "Oceanfront lots have a 15 ft front setback."
+  },
+  {
+   "id": "oak-island-nc.r-9",
+   "town": "Oak Island",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-9",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/oak-island-NC/chapter_8",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Section 8.1 dimensional table. Article 8 amended 5-13-2025 and 1-20-2026. Stored copy dated 2026-10-15. Not the town's own site.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 8,
+    "rear_ft": 20,
+    "corner_side_ft": 10,
+    "max_height_ft": 35,
+    "height_measured_from": "Average finished grade at the four corners of the structure, to the highest point of the structure (Appendix A, Section A.3).",
+    "max_coverage_pct": 45,
+    "coverage_basis": "built-upon area",
+    "min_lot_width_ft": 75,
+    "min_lot_sqft": 9000,
+    "max_height_ve_ft": 41,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 8,
+    "rear_ft": 8,
+    "max_height_ft": 20,
+    "max_size": "All accessory buildings together no more than 10% of the lot area. No more than two (four on parcels over three quarters of an acre).",
+    "placement": "Not in front of the house or the minimum front building line, whichever is greater. Not in a utility easement. Height is 20 ft or the height of the house, whichever is less."
+   },
+   "flood": {
+    "freeboard_ft": 1,
+    "v_zone_notes": "In a V zone the plans must be prepared and certified by a registered professional engineer or architect, and a completed V-Zone Certificate is required before a building permit is issued. Any structure partly or fully in a V zone must be designed by a licensed design professional. Space below the raised floor is for access, parking and storage only.",
+    "source_url": "https://oakislandnc.prod.govaccess.org/home/showpublisheddocument/710/638676972145200000",
+    "section": "Town flood presentation (BFE plus 1 ft); V-zone wording from oakislandnc.gov/home/showpublisheddocument/400/637204984257400000 and oakislandnc.gov/Government/Development-Services/Flood-Information"
+   },
+   "notes": "Height is 35 ft outside a VE flood zone and 41 ft inside one. The table's footnote F on height was not in the copy read. Oceanfront lots in R-9, R-7, R-6 and R-6MF have a 15 ft front setback (Sec. 8.1.1.2, with exceptions). Corner lots next to major water bodies have an 8 ft corner side setback (Sec. 8.1.1.5). Built-upon area counts the house, accessory buildings, driveways and other hard surfaces; slatted decks and pool water are left out.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, built-upon area, accessory rules",
+     "url": "https://www.zoneomics.com/code/oak-island-NC/chapter_8",
+     "section": "Sec. 8.1 table, 8.1.1.1, 8.1.1.2, 8.1.1.5, 8.1.1.10",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-15",
+     "amended_through": "1-20-2026"
+    },
+    {
+     "what": "How height is measured; built-upon area definition",
+     "url": "https://www.zoneomics.com/code/oak-island-NC/chapter_11",
+     "section": "Appendix A, Section A.3",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "Freeboard",
+     "url": "https://oakislandnc.prod.govaccess.org/home/showpublisheddocument/710/638676972145200000",
+     "section": "Town flood presentation",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "V-zone certificate",
+     "url": "https://oakislandnc.gov/home/showpublisheddocument/400/637204984257400000",
+     "section": "Town flood notice",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "V-zone design professional",
+     "url": "https://www.oakislandnc.gov/Government/Development-Services/Flood-Information",
+     "section": "Flood Information page",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    }
+   ],
+   "buyer_note": "Oceanfront lots have a 15 ft front setback."
+  },
+  {
+   "id": "oak-island-nc.r-6",
+   "town": "Oak Island",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-6",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/oak-island-NC/chapter_8",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Section 8.1 dimensional table. Article 8 amended 5-13-2025 and 1-20-2026. Stored copy dated 2026-10-15. Not the town's own site.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 8,
+    "rear_ft": 20,
+    "corner_side_ft": 10,
+    "max_height_ft": 35,
+    "height_measured_from": "Average finished grade at the four corners of the structure, to the highest point of the structure (Appendix A, Section A.3).",
+    "max_coverage_pct": 45,
+    "coverage_basis": "built-upon area",
+    "min_lot_width_ft": 60,
+    "min_lot_sqft": 6600,
+    "max_height_ve_ft": 41,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 8,
+    "rear_ft": 8,
+    "max_height_ft": 20,
+    "max_size": "All accessory buildings together no more than 10% of the lot area. No more than two (four on parcels over three quarters of an acre).",
+    "placement": "Not in front of the house or the minimum front building line, whichever is greater. Not in a utility easement. Height is 20 ft or the height of the house, whichever is less."
+   },
+   "flood": {
+    "freeboard_ft": 1,
+    "v_zone_notes": "In a V zone the plans must be prepared and certified by a registered professional engineer or architect, and a completed V-Zone Certificate is required before a building permit is issued. Any structure partly or fully in a V zone must be designed by a licensed design professional. Space below the raised floor is for access, parking and storage only.",
+    "source_url": "https://oakislandnc.prod.govaccess.org/home/showpublisheddocument/710/638676972145200000",
+    "section": "Town flood presentation (BFE plus 1 ft); V-zone wording from oakislandnc.gov/home/showpublisheddocument/400/637204984257400000 and oakislandnc.gov/Government/Development-Services/Flood-Information"
+   },
+   "notes": "Height is 35 ft outside a VE flood zone and 41 ft inside one. The table's footnote F on height was not in the copy read. Oceanfront lots in R-9, R-7, R-6 and R-6MF have a 15 ft front setback (Sec. 8.1.1.2, with exceptions). Corner lots next to major water bodies have an 8 ft corner side setback (Sec. 8.1.1.5). Built-upon area counts the house, accessory buildings, driveways and other hard surfaces; slatted decks and pool water are left out.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, built-upon area, accessory rules",
+     "url": "https://www.zoneomics.com/code/oak-island-NC/chapter_8",
+     "section": "Sec. 8.1 table, 8.1.1.1, 8.1.1.2, 8.1.1.5, 8.1.1.10",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-15",
+     "amended_through": "1-20-2026"
+    },
+    {
+     "what": "How height is measured; built-upon area definition",
+     "url": "https://www.zoneomics.com/code/oak-island-NC/chapter_11",
+     "section": "Appendix A, Section A.3",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "Freeboard",
+     "url": "https://oakislandnc.prod.govaccess.org/home/showpublisheddocument/710/638676972145200000",
+     "section": "Town flood presentation",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "V-zone certificate",
+     "url": "https://oakislandnc.gov/home/showpublisheddocument/400/637204984257400000",
+     "section": "Town flood notice",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "V-zone design professional",
+     "url": "https://www.oakislandnc.gov/Government/Development-Services/Flood-Information",
+     "section": "Flood Information page",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    }
+   ],
+   "buyer_note": "Oceanfront lots have a 15 ft front setback."
+  },
+  {
+   "id": "oak-island-nc.r-20",
+   "town": "Oak Island",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-20",
+   "district_name": "Single-family, large lot",
+   "source_url": "https://www.zoneomics.com/code/oak-island-NC/chapter_8",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Section 8.1 dimensional table. Article 8 amended 5-13-2025 and 1-20-2026. Stored copy dated 2026-10-15. Not the town's own site.",
+   "main_house": {
+    "front_ft": 30,
+    "side_ft": 10,
+    "rear_ft": 15,
+    "corner_side_ft": 20,
+    "max_height_ft": 35,
+    "height_measured_from": "Average finished grade at the four corners of the structure, to the highest point of the structure (Appendix A, Section A.3).",
+    "max_coverage_pct": 45,
+    "coverage_basis": "built-upon area",
+    "min_lot_width_ft": 100,
+    "min_lot_sqft": 20000,
+    "max_height_ve_ft": 41,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 10,
+    "rear_ft": 10,
+    "max_height_ft": 20,
+    "max_size": "All accessory buildings together no more than 10% of the lot area. No more than two (four on parcels over three quarters of an acre).",
+    "placement": "Not in front of the house or the minimum front building line, whichever is greater. Not in a utility easement. Height is 20 ft or the height of the house, whichever is less."
+   },
+   "flood": {
+    "freeboard_ft": 1,
+    "v_zone_notes": "In a V zone the plans must be prepared and certified by a registered professional engineer or architect, and a completed V-Zone Certificate is required before a building permit is issued. Any structure partly or fully in a V zone must be designed by a licensed design professional. Space below the raised floor is for access, parking and storage only.",
+    "source_url": "https://oakislandnc.prod.govaccess.org/home/showpublisheddocument/710/638676972145200000",
+    "section": "Town flood presentation (BFE plus 1 ft); V-zone wording from oakislandnc.gov/home/showpublisheddocument/400/637204984257400000 and oakislandnc.gov/Government/Development-Services/Flood-Information"
+   },
+   "notes": "Height is 35 ft outside a VE flood zone and 41 ft inside one. The table's footnote F on height was not in the copy read. Oceanfront lots in R-9, R-7, R-6 and R-6MF have a 15 ft front setback (Sec. 8.1.1.2, with exceptions). Corner lots next to major water bodies have an 8 ft corner side setback (Sec. 8.1.1.5). Built-upon area counts the house, accessory buildings, driveways and other hard surfaces; slatted decks and pool water are left out.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, built-upon area, accessory rules",
+     "url": "https://www.zoneomics.com/code/oak-island-NC/chapter_8",
+     "section": "Sec. 8.1 table, 8.1.1.1, 8.1.1.2, 8.1.1.5, 8.1.1.10",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-15",
+     "amended_through": "1-20-2026"
+    },
+    {
+     "what": "How height is measured; built-upon area definition",
+     "url": "https://www.zoneomics.com/code/oak-island-NC/chapter_11",
+     "section": "Appendix A, Section A.3",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "Freeboard",
+     "url": "https://oakislandnc.prod.govaccess.org/home/showpublisheddocument/710/638676972145200000",
+     "section": "Town flood presentation",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "V-zone certificate",
+     "url": "https://oakislandnc.gov/home/showpublisheddocument/400/637204984257400000",
+     "section": "Town flood notice",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    },
+    {
+     "what": "V-zone design professional",
+     "url": "https://www.oakislandnc.gov/Government/Development-Services/Flood-Information",
+     "section": "Flood Information page",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    }
+   ],
+   "buyer_note": "Oceanfront lots have a 15 ft front setback."
+  },
+  {
+   "id": "carolina-beach-nc.r-1",
+   "town": "Carolina Beach",
+   "state": "NC",
+   "county": "New Hanover",
+   "district": "R-1",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_3",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the Unified Development Ordinance, Section 3.13, Table 3.3. Amended through 4-14-2026 (Ord. 26-1285 and 26-1286). Stored copy dated 2026-10-15. The town's own UDO file (carolinabeach.org/home/showpublisheddocument/3581/638574133234700000) did not open on Dec 25.",
+   "main_house": {
+    "front_ft": 20,
+    "side_ft": 7.5,
+    "rear_ft": 10,
+    "corner_side_ft": 12.5,
+    "max_height_ft": 50,
+    "height_measured_from": null,
+    "max_coverage_pct": 40,
+    "coverage_basis": "lot coverage",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "max_impervious_pct": 65,
+    "height_basis": null
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": 5,
+    "max_height_ft": 15,
+    "max_size": "Counts toward lot coverage and may be no more than 25% of the house's lot coverage. One accessory building per lot. No more than three plumbing fixtures inside (water heater not counted).",
+    "placement": "Not in a required front or side yard. At least 5 ft from the rear lot line. Not a dwelling. (Sec. 3.6.C)"
+   },
+   "flood": {
+    "freeboard_ft": 2,
+    "v_zone_notes": "VE zones: the bottom of the lowest horizontal structural member must be at or above the base flood elevation plus 2 ft; open below except lattice, screening or breakaway walls; on pilings or columns; a registered professional engineer or architect certifies the plans on the V-Zone Certification form before the permit. Coastal A zones follow the V-zone rules.",
+    "source_url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_5",
+    "section": "Sec. 5.25, 5.92(C)(6), 5.130, 5.131"
+   },
+   "notes": "Corner lots need 12.5 ft on the side street (Sec. 3.13.B.1.a, footnote 3). Lots in the Height Overlay District are capped at 45 ft (Sec. 3.13.E.3). Impervious coverage is capped at 65% as well as the 40% lot coverage. How building height is measured was not in the part read. Landscape buffers can be deeper than the side or rear setback.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, corner lots, accessory rules",
+     "url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_3",
+     "section": "Sec. 3.13 Table 3.3 and footnotes; Sec. 3.6",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-15",
+     "amended_through": "4-14-2026"
+    },
+    {
+     "what": "Freeboard and V-zone rules",
+     "url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_5",
+     "section": "Sec. 5.25, 5.92, 5.130, 5.131",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-04",
+     "amended_through": null
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "carolina-beach-nc.r-1b",
+   "town": "Carolina Beach",
+   "state": "NC",
+   "county": "New Hanover",
+   "district": "R-1B",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_3",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the Unified Development Ordinance, Section 3.13, Table 3.3. Amended through 4-14-2026 (Ord. 26-1285 and 26-1286). Stored copy dated 2026-10-15. The town's own UDO file (carolinabeach.org/home/showpublisheddocument/3581/638574133234700000) did not open on Dec 25.",
+   "main_house": {
+    "front_ft": 20,
+    "side_ft": 7.5,
+    "rear_ft": 10,
+    "corner_side_ft": 12.5,
+    "max_height_ft": 50,
+    "height_measured_from": null,
+    "max_coverage_pct": 40,
+    "coverage_basis": "lot coverage",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "max_impervious_pct": 65,
+    "height_basis": null
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": 5,
+    "max_height_ft": 15,
+    "max_size": "Counts toward lot coverage and may be no more than 25% of the house's lot coverage. One accessory building per lot. No more than three plumbing fixtures inside (water heater not counted).",
+    "placement": "Not in a required front or side yard. At least 5 ft from the rear lot line. Not a dwelling. (Sec. 3.6.C)"
+   },
+   "flood": {
+    "freeboard_ft": 2,
+    "v_zone_notes": "VE zones: the bottom of the lowest horizontal structural member must be at or above the base flood elevation plus 2 ft; open below except lattice, screening or breakaway walls; on pilings or columns; a registered professional engineer or architect certifies the plans on the V-Zone Certification form before the permit. Coastal A zones follow the V-zone rules.",
+    "source_url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_5",
+    "section": "Sec. 5.25, 5.92(C)(6), 5.130, 5.131"
+   },
+   "notes": "Corner lots need 12.5 ft on the side street (Sec. 3.13.B.1.a, footnote 3). Lots in the Height Overlay District are capped at 45 ft (Sec. 3.13.E.3). Impervious coverage is capped at 65% as well as the 40% lot coverage. How building height is measured was not in the part read. Landscape buffers can be deeper than the side or rear setback.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, corner lots, accessory rules",
+     "url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_3",
+     "section": "Sec. 3.13 Table 3.3 and footnotes; Sec. 3.6",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-15",
+     "amended_through": "4-14-2026"
+    },
+    {
+     "what": "Freeboard and V-zone rules",
+     "url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_5",
+     "section": "Sec. 5.25, 5.92, 5.130, 5.131",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-04",
+     "amended_through": null
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "carolina-beach-nc.r-2",
+   "town": "Carolina Beach",
+   "state": "NC",
+   "county": "New Hanover",
+   "district": "R-2",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_3",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the Unified Development Ordinance, Section 3.13, Table 3.3. Amended through 4-14-2026 (Ord. 26-1285 and 26-1286). Stored copy dated 2026-10-15. The town's own UDO file (carolinabeach.org/home/showpublisheddocument/3581/638574133234700000) did not open on Dec 25.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 7.5,
+    "rear_ft": 10,
+    "corner_side_ft": 12.5,
+    "max_height_ft": 45,
+    "height_measured_from": null,
+    "max_coverage_pct": 40,
+    "coverage_basis": "lot coverage",
+    "min_lot_width_ft": 70,
+    "min_lot_sqft": 7000,
+    "max_impervious_pct": 65,
+    "height_basis": null
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": 5,
+    "max_height_ft": 15,
+    "max_size": "Counts toward lot coverage and may be no more than 25% of the house's lot coverage. One accessory building per lot. No more than three plumbing fixtures inside (water heater not counted).",
+    "placement": "Not in a required front or side yard. At least 5 ft from the rear lot line. Not a dwelling. (Sec. 3.6.C)"
+   },
+   "flood": {
+    "freeboard_ft": 2,
+    "v_zone_notes": "VE zones: the bottom of the lowest horizontal structural member must be at or above the base flood elevation plus 2 ft; open below except lattice, screening or breakaway walls; on pilings or columns; a registered professional engineer or architect certifies the plans on the V-Zone Certification form before the permit. Coastal A zones follow the V-zone rules.",
+    "source_url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_5",
+    "section": "Sec. 5.25, 5.92(C)(6), 5.130, 5.131"
+   },
+   "notes": "Corner lots need 12.5 ft on the side street (Sec. 3.13.B.1.a, footnote 3). Lots in the Height Overlay District are capped at 45 ft (Sec. 3.13.E.3). Impervious coverage is capped at 65% as well as the 40% lot coverage. How building height is measured was not in the part read. Landscape buffers can be deeper than the side or rear setback.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, corner lots, accessory rules",
+     "url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_3",
+     "section": "Sec. 3.13 Table 3.3 and footnotes; Sec. 3.6",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-15",
+     "amended_through": "4-14-2026"
+    },
+    {
+     "what": "Freeboard and V-zone rules",
+     "url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_5",
+     "section": "Sec. 5.25, 5.92, 5.130, 5.131",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-04",
+     "amended_through": null
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "carolina-beach-nc.r-3",
+   "town": "Carolina Beach",
+   "state": "NC",
+   "county": "New Hanover",
+   "district": "R-3",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_3",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the Unified Development Ordinance, Section 3.13, Table 3.3. Amended through 4-14-2026 (Ord. 26-1285 and 26-1286). Stored copy dated 2026-10-15. The town's own UDO file (carolinabeach.org/home/showpublisheddocument/3581/638574133234700000) did not open on Dec 25.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 7.5,
+    "rear_ft": 10,
+    "corner_side_ft": 12.5,
+    "max_height_ft": 40,
+    "height_measured_from": null,
+    "max_coverage_pct": 40,
+    "coverage_basis": "lot coverage",
+    "min_lot_width_ft": 80,
+    "min_lot_sqft": 12000,
+    "max_impervious_pct": 65,
+    "height_basis": null
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": 5,
+    "max_height_ft": 15,
+    "max_size": "Counts toward lot coverage and may be no more than 25% of the house's lot coverage. One accessory building per lot. No more than three plumbing fixtures inside (water heater not counted).",
+    "placement": "Not in a required front or side yard. At least 5 ft from the rear lot line. Not a dwelling. (Sec. 3.6.C)"
+   },
+   "flood": {
+    "freeboard_ft": 2,
+    "v_zone_notes": "VE zones: the bottom of the lowest horizontal structural member must be at or above the base flood elevation plus 2 ft; open below except lattice, screening or breakaway walls; on pilings or columns; a registered professional engineer or architect certifies the plans on the V-Zone Certification form before the permit. Coastal A zones follow the V-zone rules.",
+    "source_url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_5",
+    "section": "Sec. 5.25, 5.92(C)(6), 5.130, 5.131"
+   },
+   "notes": "Corner lots need 12.5 ft on the side street (Sec. 3.13.B.1.a, footnote 3). Lots in the Height Overlay District are capped at 45 ft (Sec. 3.13.E.3). Impervious coverage is capped at 65% as well as the 40% lot coverage. How building height is measured was not in the part read. Landscape buffers can be deeper than the side or rear setback.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, corner lots, accessory rules",
+     "url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_3",
+     "section": "Sec. 3.13 Table 3.3 and footnotes; Sec. 3.6",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-15",
+     "amended_through": "4-14-2026"
+    },
+    {
+     "what": "Freeboard and V-zone rules",
+     "url": "https://www.zoneomics.com/code/carolina-beach-NC/chapter_5",
+     "section": "Sec. 5.25, 5.92, 5.130, 5.131",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-04",
+     "amended_through": null
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "surf-city-nc.r-5",
+   "town": "Surf City",
+   "state": "NC",
+   "county": "Pender",
+   "district": "R-5",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/surf-city-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Section 4.5 Table of Dimensional Standards and Section 4.4. Cites Ord. No. 2024-15, 11-5-24. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 15,
+    "side_ft": 7.5,
+    "rear_ft": 20,
+    "corner_side_ft": 10,
+    "max_height_ft": 48,
+    "height_measured_from": "Average finished ground level at the edge of the building pad, to the highest roof peak (Sec. 4.4(G)).",
+    "max_coverage_pct": 40,
+    "coverage_basis": "lot coverage",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": "10% of the lot area or 1,200 sq ft, whichever is greater, and no more floor area than the house. Pools are exempt.",
+    "placement": "Not between the road and the front of the house. 5 ft from other structures unless attached. No taller than the house. (Sec. 5.13.A)"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Oceanfront lots may have a 7.5 ft front setback. Side setbacks grow by 5 ft for each story above two (a third floor of 250 sq ft or less is exempt). Four stories at most. Lot coverage counts buildings, driveways, paved areas, uncovered porches or patios and solid decks; slatted decks do not count. All lots must also meet CAMA ocean hazard and estuarine shoreline rules. One accessory dwelling per lot, except on-island lots (Sec. 5.13.B). The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage",
+     "url": "https://www.zoneomics.com/code/surf-city-NC/chapter_4",
+     "section": "Sec. 4.4, 4.5",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "11-5-24"
+    },
+    {
+     "what": "Accessory rules",
+     "url": "https://www.zoneomics.com/code/surf-city-NC/chapter_5",
+     "section": "Sec. 5.13",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-20",
+     "amended_through": "6-3-25"
+    }
+   ],
+   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. A third story adds 5 ft to each side."
+  },
+  {
+   "id": "surf-city-nc.r-10",
+   "town": "Surf City",
+   "state": "NC",
+   "county": "Pender",
+   "district": "R-10",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/surf-city-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Section 4.5 Table of Dimensional Standards and Section 4.4. Cites Ord. No. 2024-15, 11-5-24. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 7.5,
+    "rear_ft": 20,
+    "corner_side_ft": 15,
+    "max_height_ft": 48,
+    "height_measured_from": "Average finished ground level at the edge of the building pad, to the highest roof peak (Sec. 4.4(G)).",
+    "max_coverage_pct": 40,
+    "coverage_basis": "lot coverage",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 10000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": "10% of the lot area or 1,200 sq ft, whichever is greater, and no more floor area than the house. Pools are exempt.",
+    "placement": "Not between the road and the front of the house. 5 ft from other structures unless attached. No taller than the house. (Sec. 5.13.A)"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Oceanfront lots may have a 7.5 ft front setback. Side setbacks grow by 5 ft for each story above two (a third floor of 250 sq ft or less is exempt). Four stories at most. Lot coverage counts buildings, driveways, paved areas, uncovered porches or patios and solid decks; slatted decks do not count. All lots must also meet CAMA ocean hazard and estuarine shoreline rules. One accessory dwelling per lot, except on-island lots (Sec. 5.13.B). The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage",
+     "url": "https://www.zoneomics.com/code/surf-city-NC/chapter_4",
+     "section": "Sec. 4.4, 4.5",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "11-5-24"
+    },
+    {
+     "what": "Accessory rules",
+     "url": "https://www.zoneomics.com/code/surf-city-NC/chapter_5",
+     "section": "Sec. 5.13",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-20",
+     "amended_through": "6-3-25"
+    }
+   ],
+   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. A third story adds 5 ft to each side."
+  },
+  {
+   "id": "surf-city-nc.r-15",
+   "town": "Surf City",
+   "state": "NC",
+   "county": "Pender",
+   "district": "R-15",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/surf-city-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Section 4.5 Table of Dimensional Standards and Section 4.4. Cites Ord. No. 2024-15, 11-5-24. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 20,
+    "side_ft": 10,
+    "rear_ft": 20,
+    "corner_side_ft": 15,
+    "max_height_ft": 48,
+    "height_measured_from": "Average finished ground level at the edge of the building pad, to the highest roof peak (Sec. 4.4(G)).",
+    "max_coverage_pct": 40,
+    "coverage_basis": "lot coverage",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 15000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": "10% of the lot area or 1,200 sq ft, whichever is greater, and no more floor area than the house. Pools are exempt.",
+    "placement": "Not between the road and the front of the house. 5 ft from other structures unless attached. No taller than the house. (Sec. 5.13.A)"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Oceanfront lots may have a 7.5 ft front setback. Side setbacks grow by 5 ft for each story above two (a third floor of 250 sq ft or less is exempt). Four stories at most. Lot coverage counts buildings, driveways, paved areas, uncovered porches or patios and solid decks; slatted decks do not count. All lots must also meet CAMA ocean hazard and estuarine shoreline rules. One accessory dwelling per lot, except on-island lots (Sec. 5.13.B). The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage",
+     "url": "https://www.zoneomics.com/code/surf-city-NC/chapter_4",
+     "section": "Sec. 4.4, 4.5",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "11-5-24"
+    },
+    {
+     "what": "Accessory rules",
+     "url": "https://www.zoneomics.com/code/surf-city-NC/chapter_5",
+     "section": "Sec. 5.13",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-20",
+     "amended_through": "6-3-25"
+    }
+   ],
+   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. A third story adds 5 ft to each side."
+  },
+  {
+   "id": "folly-beach-sc.rsf",
+   "town": "Folly Beach",
+   "state": "SC",
+   "county": "Charleston",
+   "district": "RSF",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/folly-beach-SC/chapter_11",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the city code, Chapter 165, Table 165.01. Latest amendment listed is Ord. 001-25, 2-11-25. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 10,
+    "side_ft": null,
+    "rear_ft": 10,
+    "corner_side_ft": null,
+    "max_height_ft": 34,
+    "height_measured_from": "The top of the first living floor surface, not the ground (Sec. 165.02-03(A)(2)).",
+    "max_coverage_pct": 35,
+    "coverage_basis": "lot coverage, of high ground",
+    "min_lot_width_ft": 70,
+    "min_lot_sqft": 10500,
+    "side_rule": {
+     "pct_of_lot_width": 14.3,
+     "min_ft": 5,
+     "max_ft": 10
+    },
+    "height_basis": "above_ground"
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": null,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "The district table applies to principal and accessory structures. No separate accessory setbacks, height or size were on the page."
+   },
+   "flood": {
+    "freeboard_ft": 4,
+    "v_zone_notes": "Design flood elevation is the base flood elevation plus 4 ft. The bottom of the lowest supporting horizontal member must be at or above it. Everything in a flood hazard area outside the V zone is a Coastal A zone. A registered professional engineer or architect certifies the elevated building design, and breakaway walls are certified by a South Carolina architect or engineer.",
+    "source_url": "https://www.zoneomics.com/code/folly-beach-SC/chapter_3",
+    "section": "Sec. 152.05, 152.25(N), 152.41"
+   },
+   "notes": "Each side setback is 14.3% of the lot width, no less than 5 ft and no more than 10 ft. On a corner lot the other street frontage gets a yard half the depth of the required front yard (Sec. 165.02-02(A)(4)(c)); the page gives no figure. Height must also stay within Sec. 90.05, which was not read. Pools and covered decks count as coverage.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage",
+     "url": "https://www.zoneomics.com/code/folly-beach-SC/chapter_11",
+     "section": "Table 165.01, Sec. 165.02",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "2-11-25"
+    },
+    {
+     "what": "Freeboard and coastal rules",
+     "url": "https://www.zoneomics.com/code/folly-beach-SC/chapter_3",
+     "section": "Chapter 152",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "2-11-25"
+    }
+   ],
+   "buyer_note": "Each side is 14.3% of the lot width, between 5 and 10 ft, so the side setback is worked out from the width you enter."
+  },
+  {
+   "id": "isle-of-palms-sc.sr-1",
+   "town": "Isle of Palms",
+   "state": "SC",
+   "county": "Charleston",
+   "district": "SR-1",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_2",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the city code, Title 5 Chapter 4. District sections last amended 12-8-2020 (SR-1), 4-23-2019 (SR-2), 2-23-2016 (SR-3); Sec. 5-4-12 and 5-4-13 amended 7-23-2024. The city's own summary page is isleofpalms.gov/node/1410 (marked Revised 4/26/06).",
+   "main_house": {
+    "front_ft": 30,
+    "side_ft": 10,
+    "rear_ft": 30,
+    "corner_side_ft": 30,
+    "max_height_ft": 40,
+    "height_measured_from": "The higher of the road centerline next to the lot or the lowest ground inside the building footprint of an unaltered lot, to the highest point of the structure (Sec. 5-4-2(22)).",
+    "max_coverage_pct": 35,
+    "coverage_basis": "impervious coverage, lot on sewer",
+    "min_lot_width_ft": 70,
+    "min_lot_sqft": 35000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 6,
+    "rear_ft": 6,
+    "max_height_ft": 30,
+    "max_size": null,
+    "placement": "Rear yard only, not in a front or side yard, 6 ft from side and rear lines. A one or two car garage may sit in the front or side yard if it meets the district yards. Closer than 3 ft to the house, it must meet the house's yards. (Sec. 5-4-14)"
+   },
+   "flood": {
+    "freeboard_ft": 1,
+    "v_zone_notes": "Lowest floor at least 1 ft above the base flood elevation or 13 ft NAVD 88, whichever is higher. In V zones that height is measured to the lowest horizontal structural member, the space below stays open, the building is anchored on pilings or columns, and a licensed professional engineer or architect certifies it.",
+    "source_url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_8",
+    "section": "Sec. 5-4-171(a), (h)"
+   },
+   "notes": "Lots under 17,500 sq ft: front 24 ft, rear 24 ft, sides 10 ft. On a corner lot the front setback applies on both streets (Sec. 5-4-12(h)). Impervious coverage is 35% on sewer (30% on septic), with a 3,200 sq ft floor and a 7,000 sq ft cap. Floor area ratio 40% of the lot. On lots over 8,000 sq ft, the parts of the house at or above 25 ft need combined side setbacks of 30 ft (lot 70 ft or wider) or 25 ft (lot 60 to 70 ft). Minimum lot sizes are for new lots.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_2",
+     "section": "Sec. 5-4-32, 5-4-33, 5-4-34",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "12-8-2020"
+    },
+    {
+     "what": "Height definition, coverage, corner lots, accessory rules",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_1",
+     "section": "Sec. 5-4-2(22), 5-4-12, 5-4-13, 5-4-14",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "7-23-2024"
+    },
+    {
+     "what": "Freeboard and V-zone rules",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_8",
+     "section": "Sec. 5-4-171",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "6-22-2021"
+    }
+   ],
+   "buyer_note": "Lots under 17,500 sq ft use 24 ft front and rear."
+  },
+  {
+   "id": "isle-of-palms-sc.sr-2",
+   "town": "Isle of Palms",
+   "state": "SC",
+   "county": "Charleston",
+   "district": "SR-2",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_2",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the city code, Title 5 Chapter 4. District sections last amended 12-8-2020 (SR-1), 4-23-2019 (SR-2), 2-23-2016 (SR-3); Sec. 5-4-12 and 5-4-13 amended 7-23-2024. The city's own summary page is isleofpalms.gov/node/1410 (marked Revised 4/26/06).",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 10,
+    "rear_ft": 25,
+    "corner_side_ft": 25,
+    "max_height_ft": 40,
+    "height_measured_from": "The higher of the road centerline next to the lot or the lowest ground inside the building footprint of an unaltered lot, to the highest point of the structure (Sec. 5-4-2(22)).",
+    "max_coverage_pct": 35,
+    "coverage_basis": "impervious coverage, lot on sewer",
+    "min_lot_width_ft": 60,
+    "min_lot_sqft": 16000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 6,
+    "rear_ft": 6,
+    "max_height_ft": 30,
+    "max_size": null,
+    "placement": "Rear yard only, not in a front or side yard, 6 ft from side and rear lines. A one or two car garage may sit in the front or side yard if it meets the district yards. Closer than 3 ft to the house, it must meet the house's yards. (Sec. 5-4-14)"
+   },
+   "flood": {
+    "freeboard_ft": 1,
+    "v_zone_notes": "Lowest floor at least 1 ft above the base flood elevation or 13 ft NAVD 88, whichever is higher. In V zones that height is measured to the lowest horizontal structural member, the space below stays open, the building is anchored on pilings or columns, and a licensed professional engineer or architect certifies it.",
+    "source_url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_8",
+    "section": "Sec. 5-4-171(a), (h)"
+   },
+   "notes": "Lots under 8,000 sq ft: front 20 ft, rear 20 ft, sides 10 ft. On a corner lot the front setback applies on both streets (Sec. 5-4-12(h)). Impervious coverage is 35% on sewer (30% on septic), with a 3,200 sq ft floor and a 7,000 sq ft cap. Floor area ratio 40% of the lot. On lots over 8,000 sq ft, the parts of the house at or above 25 ft need combined side setbacks of 30 ft (lot 70 ft or wider) or 25 ft (lot 60 to 70 ft). Minimum lot sizes are for new lots.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_2",
+     "section": "Sec. 5-4-32, 5-4-33, 5-4-34",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "12-8-2020"
+    },
+    {
+     "what": "Height definition, coverage, corner lots, accessory rules",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_1",
+     "section": "Sec. 5-4-2(22), 5-4-12, 5-4-13, 5-4-14",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "7-23-2024"
+    },
+    {
+     "what": "Freeboard and V-zone rules",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_8",
+     "section": "Sec. 5-4-171",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "6-22-2021"
+    }
+   ],
+   "buyer_note": "Lots under 8,000 sq ft use 20 ft front and rear."
+  },
+  {
+   "id": "isle-of-palms-sc.sr-3",
+   "town": "Isle of Palms",
+   "state": "SC",
+   "county": "Charleston",
+   "district": "SR-3",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_2",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the city code, Title 5 Chapter 4. District sections last amended 12-8-2020 (SR-1), 4-23-2019 (SR-2), 2-23-2016 (SR-3); Sec. 5-4-12 and 5-4-13 amended 7-23-2024. The city's own summary page is isleofpalms.gov/node/1410 (marked Revised 4/26/06).",
+   "main_house": {
+    "front_ft": 20,
+    "side_ft": 10,
+    "rear_ft": 30,
+    "corner_side_ft": 20,
+    "max_height_ft": 40,
+    "height_measured_from": "The higher of the road centerline next to the lot or the lowest ground inside the building footprint of an unaltered lot, to the highest point of the structure (Sec. 5-4-2(22)).",
+    "max_coverage_pct": 35,
+    "coverage_basis": "impervious coverage, lot on sewer",
+    "min_lot_width_ft": 70,
+    "min_lot_sqft": 10000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 6,
+    "rear_ft": 6,
+    "max_height_ft": 30,
+    "max_size": null,
+    "placement": "Rear yard only, not in a front or side yard, 6 ft from side and rear lines. A one or two car garage may sit in the front or side yard if it meets the district yards. Closer than 3 ft to the house, it must meet the house's yards. (Sec. 5-4-14)"
+   },
+   "flood": {
+    "freeboard_ft": 1,
+    "v_zone_notes": "Lowest floor at least 1 ft above the base flood elevation or 13 ft NAVD 88, whichever is higher. In V zones that height is measured to the lowest horizontal structural member, the space below stays open, the building is anchored on pilings or columns, and a licensed professional engineer or architect certifies it.",
+    "source_url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_8",
+    "section": "Sec. 5-4-171(a), (h)"
+   },
+   "notes": "On a corner lot the front setback applies on both streets (Sec. 5-4-12(h)). Impervious coverage is 35% on sewer (30% on septic), with a 3,200 sq ft floor and a 7,000 sq ft cap. Floor area ratio 40% of the lot. On lots over 8,000 sq ft, the parts of the house at or above 25 ft need combined side setbacks of 30 ft (lot 70 ft or wider) or 25 ft (lot 60 to 70 ft). Minimum lot sizes are for new lots.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_2",
+     "section": "Sec. 5-4-32, 5-4-33, 5-4-34",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "12-8-2020"
+    },
+    {
+     "what": "Height definition, coverage, corner lots, accessory rules",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_1",
+     "section": "Sec. 5-4-2(22), 5-4-12, 5-4-13, 5-4-14",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "7-23-2024"
+    },
+    {
+     "what": "Freeboard and V-zone rules",
+     "url": "https://www.zoneomics.com/code/isle-of-palms-SC/chapter_8",
+     "section": "Sec. 5-4-171",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "6-22-2021"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "holden-beach-nc.r-1",
+   "town": "Holden Beach",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-1",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/holden-beach-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 157.060 and 157.061. Amended through Ord. 24-10, 6-18-24. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 5,
+    "rear_ft": 20,
+    "corner_side_ft": null,
+    "max_height_ft": 31,
+    "height_measured_from": "The design flood elevation, to the highest point of the structure. In an X zone the R-1 limit is 35 ft from finished grade.",
+    "max_coverage_pct": 30,
+    "coverage_basis": "main structure, of the platted lot",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "max_height_x_zone_ft": 35,
+    "height_basis": "above_ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "At least 5 ft from the property line. No pools in the front setback."
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Setbacks grow with house size. Under 4,000 sq ft gross floor area: front 25, side 5, rear 20. 4,000 to 5,000 sq ft: front 30, side 7, rear 25. 5,000 to 6,000 sq ft: front 35, side 10, rear 30. Largest house 6,000 sq ft. Main structure coverage drops to 25% at 4,000 sq ft and 20% at 5,000 sq ft. Open porches, decks and overhangs may not reach into the setbacks. No corner side setback was on the page, only a sight triangle. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, accessory",
+     "url": "https://www.zoneomics.com/code/holden-beach-NC/chapter_4",
+     "section": "Sec. 157.060",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "6-18-24"
+    }
+   ],
+   "buyer_note": "These are the setbacks for a house under 4,000 sq ft. Larger houses need more."
+  },
+  {
+   "id": "holden-beach-nc.r-2",
+   "town": "Holden Beach",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-2",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/holden-beach-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 157.060 and 157.061. Amended through Ord. 24-10, 6-18-24. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 5,
+    "rear_ft": 20,
+    "corner_side_ft": null,
+    "max_height_ft": 31,
+    "height_measured_from": "The design flood elevation, to the highest point of the structure.",
+    "max_coverage_pct": 40,
+    "coverage_basis": "main structure, of the platted lot",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "above_ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "At least 5 ft from the property line. No pools in the front setback."
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "The 5 ft side setback covers overhangs, steps and decks, for one and two story buildings. No corner side setback was on the page, only a sight triangle. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, accessory",
+     "url": "https://www.zoneomics.com/code/holden-beach-NC/chapter_4",
+     "section": "Sec. 157.061",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "6-18-24"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "ocean-isle-beach-nc.r-1",
+   "town": "Ocean Isle Beach",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-1",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/ocean-isle-beach-NC/chapter_2",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 66-45 to 66-47. Residential sections cite Res. No. 2020-8, 9-8-2020. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 7,
+    "rear_ft": 25,
+    "corner_side_ft": null,
+    "max_height_ft": 31,
+    "height_measured_from": "The bottom of the lowest horizontal structural member, to the highest point of the structure.",
+    "max_coverage_pct": 50,
+    "coverage_basis": "impervious surfaces, of the deeded lot area",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "above_ground"
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": null,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "Accessory structures are allowed. No setbacks, height or size were on the page for R-1."
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Two stories of living area at most. Gross floor area above flood level may be no more than 50% of the deeded lot area. No corner side setback was on the page. Exterior walls must be at least 7 ft from side lot lines. Waterfront lots also follow CAMA rear setbacks. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage",
+     "url": "https://www.zoneomics.com/code/ocean-isle-beach-NC/chapter_2",
+     "section": "Sec. 66-45",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "9-8-2020"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "ocean-isle-beach-nc.r-1m",
+   "town": "Ocean Isle Beach",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-1M",
+   "district_name": "Single-family, mainland",
+   "source_url": "https://www.zoneomics.com/code/ocean-isle-beach-NC/chapter_2",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 66-45 to 66-47. Residential sections cite Res. No. 2020-8, 9-8-2020. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 7,
+    "rear_ft": 25,
+    "corner_side_ft": null,
+    "max_height_ft": 36,
+    "height_measured_from": "Grade.",
+    "max_coverage_pct": null,
+    "coverage_basis": null,
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "Rear setback of 5 ft for accessory structures. Height and size were not on the page."
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Two stories of living area at most. Gross floor area above flood level may be no more than 50% of the deeded lot area. No impervious limit was on the page for R-1M. No corner side setback was on the page. Exterior walls must be at least 7 ft from side lot lines. Waterfront lots also follow CAMA rear setbacks. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height",
+     "url": "https://www.zoneomics.com/code/ocean-isle-beach-NC/chapter_2",
+     "section": "Sec. 66-46",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "9-8-2020"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "ocean-isle-beach-nc.r-2",
+   "town": "Ocean Isle Beach",
+   "state": "NC",
+   "county": "Brunswick",
+   "district": "R-2",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/ocean-isle-beach-NC/chapter_2",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 66-45 to 66-47. Residential sections cite Res. No. 2020-8, 9-8-2020. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 7,
+    "rear_ft": 25,
+    "corner_side_ft": null,
+    "max_height_ft": 31,
+    "height_measured_from": "The bottom of the lowest horizontal structural member, to the highest point of the structure.",
+    "max_coverage_pct": null,
+    "coverage_basis": null,
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "above_ground"
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": null,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "Not on the page for R-2."
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "No coverage limit was on the page for R-2. No corner side setback was on the page. Exterior walls must be at least 7 ft from side lot lines. Waterfront lots also follow CAMA rear setbacks. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height",
+     "url": "https://www.zoneomics.com/code/ocean-isle-beach-NC/chapter_2",
+     "section": "Sec. 66-47",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "9-8-2020"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "topsail-beach-nc.r-1",
+   "town": "Topsail Beach",
+   "state": "NC",
+   "county": "Pender",
+   "district": "R-1",
+   "district_name": "Oceanfront",
+   "source_url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 16-90, Table 16.4.3. Cites Ord. No. 2024-008, 8-14-2024. Stored copy dated 2026-10-08.",
+   "main_house": {
+    "front_ft": 7.5,
+    "side_ft": 5,
+    "rear_ft": 20,
+    "corner_side_ft": null,
+    "max_height_ft": 38,
+    "height_measured_from": "The mean adjacent elevation at the building site, set after filling and leveling and before the permit, to the highest roof peak (Sec. 16-90(a)).",
+    "max_coverage_pct": 35,
+    "coverage_basis": "gross lot area, hardened surfaces included",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "At least 5 ft from any lot line. One accessory building plus one detached garage per lot. Oceanfront and waterfront accessory buildings must also meet CAMA setbacks. (Sec. 16-87(b))"
+   },
+   "flood": {
+    "freeboard_ft": 3,
+    "v_zone_notes": null,
+    "source_url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+    "section": "Sec. 16-90(a): the height limit is 38 ft plus a 3 ft freeboard where applicable. The flood ordinance itself was not read."
+   },
+   "notes": "Height is 38 ft, plus a 3 ft freeboard where it applies. Coverage counts hardened surfaces. Smallest single-family house 1,200 sq ft. No corner side setback was on the page. Oceanfront, canal and sound lots must also meet CAMA setbacks, which can be stricter. Pools are not allowed in the front or side yard.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, accessory",
+     "url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+     "section": "Sec. 16-87, 16-90",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-08",
+     "amended_through": "8-14-2024"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "topsail-beach-nc.r-2",
+   "town": "Topsail Beach",
+   "state": "NC",
+   "county": "Pender",
+   "district": "R-2",
+   "district_name": "Sound front",
+   "source_url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 16-90, Table 16.4.3. Cites Ord. No. 2024-008, 8-14-2024. Stored copy dated 2026-10-08.",
+   "main_house": {
+    "front_ft": 7.5,
+    "side_ft": 5,
+    "rear_ft": null,
+    "corner_side_ft": null,
+    "max_height_ft": 38,
+    "height_measured_from": "The mean adjacent elevation at the building site, set after filling and leveling and before the permit, to the highest roof peak (Sec. 16-90(a)).",
+    "max_coverage_pct": 35,
+    "coverage_basis": "gross lot area, hardened surfaces included",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "At least 5 ft from any lot line. One accessory building plus one detached garage per lot. Oceanfront and waterfront accessory buildings must also meet CAMA setbacks. (Sec. 16-87(b))"
+   },
+   "flood": {
+    "freeboard_ft": 3,
+    "v_zone_notes": null,
+    "source_url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+    "section": "Sec. 16-90(a): the height limit is 38 ft plus a 3 ft freeboard where applicable. The flood ordinance itself was not read."
+   },
+   "notes": "R-2 rear setback is one third of the lot depth, up to 33 ft; interior lots 15 ft. Height is 38 ft, plus a 3 ft freeboard where it applies. Coverage counts hardened surfaces. Smallest single-family house 1,200 sq ft. No corner side setback was on the page. Oceanfront, canal and sound lots must also meet CAMA setbacks, which can be stricter. Pools are not allowed in the front or side yard.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, accessory",
+     "url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+     "section": "Sec. 16-87, 16-90",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-08",
+     "amended_through": "8-14-2024"
+    }
+   ],
+   "buyer_note": "The rear setback here is one third of the lot depth, up to 33 ft, or 15 ft on interior lots. It is left for you to enter."
+  },
+  {
+   "id": "topsail-beach-nc.r-3",
+   "town": "Topsail Beach",
+   "state": "NC",
+   "county": "Pender",
+   "district": "R-3",
+   "district_name": "Canal lots",
+   "source_url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 16-90, Table 16.4.3. Cites Ord. No. 2024-008, 8-14-2024. Stored copy dated 2026-10-08.",
+   "main_house": {
+    "front_ft": 7.5,
+    "side_ft": 5,
+    "rear_ft": 20,
+    "corner_side_ft": null,
+    "max_height_ft": 38,
+    "height_measured_from": "The mean adjacent elevation at the building site, set after filling and leveling and before the permit, to the highest roof peak (Sec. 16-90(a)).",
+    "max_coverage_pct": 35,
+    "coverage_basis": "gross lot area, hardened surfaces included",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "At least 5 ft from any lot line. One accessory building plus one detached garage per lot. Oceanfront and waterfront accessory buildings must also meet CAMA setbacks. (Sec. 16-87(b))"
+   },
+   "flood": {
+    "freeboard_ft": 3,
+    "v_zone_notes": null,
+    "source_url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+    "section": "Sec. 16-90(a): the height limit is 38 ft plus a 3 ft freeboard where applicable. The flood ordinance itself was not read."
+   },
+   "notes": "Height is 38 ft, plus a 3 ft freeboard where it applies. Coverage counts hardened surfaces. Smallest single-family house 1,200 sq ft. No corner side setback was on the page. Oceanfront, canal and sound lots must also meet CAMA setbacks, which can be stricter. Pools are not allowed in the front or side yard.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, accessory",
+     "url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+     "section": "Sec. 16-87, 16-90",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-08",
+     "amended_through": "8-14-2024"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "topsail-beach-nc.r-4",
+   "town": "Topsail Beach",
+   "state": "NC",
+   "county": "Pender",
+   "district": "R-4",
+   "district_name": "Interior lots",
+   "source_url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 16-90, Table 16.4.3. Cites Ord. No. 2024-008, 8-14-2024. Stored copy dated 2026-10-08.",
+   "main_house": {
+    "front_ft": 7.5,
+    "side_ft": 5,
+    "rear_ft": 15,
+    "corner_side_ft": null,
+    "max_height_ft": 38,
+    "height_measured_from": "The mean adjacent elevation at the building site, set after filling and leveling and before the permit, to the highest roof peak (Sec. 16-90(a)).",
+    "max_coverage_pct": 35,
+    "coverage_basis": "gross lot area, hardened surfaces included",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 5,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "At least 5 ft from any lot line. One accessory building plus one detached garage per lot. Oceanfront and waterfront accessory buildings must also meet CAMA setbacks. (Sec. 16-87(b))"
+   },
+   "flood": {
+    "freeboard_ft": 3,
+    "v_zone_notes": null,
+    "source_url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+    "section": "Sec. 16-90(a): the height limit is 38 ft plus a 3 ft freeboard where applicable. The flood ordinance itself was not read."
+   },
+   "notes": "Height is 38 ft, plus a 3 ft freeboard where it applies. Coverage counts hardened surfaces. Smallest single-family house 1,200 sq ft. No corner side setback was on the page. Oceanfront, canal and sound lots must also meet CAMA setbacks, which can be stricter. Pools are not allowed in the front or side yard.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, accessory",
+     "url": "https://www.zoneomics.com/code/topsail-beach-NC/chapter_4",
+     "section": "Sec. 16-87, 16-90",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-08",
+     "amended_through": "8-14-2024"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "wrightsville-beach-nc.r-1",
+   "town": "Wrightsville Beach",
+   "state": "NC",
+   "county": "New Hanover",
+   "district": "R-1",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/wrightsville-beach-NC/chapter_7",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the Unified Development Ordinance, Sec. 155.6.5. Latest ordinance cited is Ord. 1867, 9-11-25. Stored copy dated 2026-10-12.",
+   "main_house": {
+    "front_ft": 15,
+    "side_ft": 15,
+    "rear_ft": 15,
+    "corner_side_ft": null,
+    "max_height_ft": 40,
+    "height_measured_from": null,
+    "max_coverage_pct": null,
+    "coverage_basis": null,
+    "min_lot_width_ft": 70,
+    "min_lot_sqft": 8000,
+    "height_basis": null
+   },
+   "accessory": {
+    "side_ft": 15,
+    "rear_ft": 15,
+    "max_height_ft": 12.5,
+    "max_size": "10 by 10 ft and 12.5 ft tall. A detached garage may be 10 by 20 ft and 14 ft tall.",
+    "placement": "Behind the rear building line and at least 15 ft from any lot line. (Sec. 155.6.5.1(H))"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "The page gives no corner side setback, no coverage limit and no height measuring rule for this district; it points to a floor area ratio rule (Sec. 155.7.17) that was not read. Spires, antennas and chimneys are exempt from the height limit. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, accessory",
+     "url": "https://www.zoneomics.com/code/wrightsville-beach-NC/chapter_7",
+     "section": "Sec. 155.6.5.1, 155.6.5.2",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-12",
+     "amended_through": "9-11-25"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "wrightsville-beach-nc.r-2",
+   "town": "Wrightsville Beach",
+   "state": "NC",
+   "county": "New Hanover",
+   "district": "R-2",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/wrightsville-beach-NC/chapter_7",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the Unified Development Ordinance, Sec. 155.6.5. Latest ordinance cited is Ord. 1867, 9-11-25. Stored copy dated 2026-10-12.",
+   "main_house": {
+    "front_ft": 15,
+    "side_ft": 15,
+    "rear_ft": 15,
+    "corner_side_ft": null,
+    "max_height_ft": 40,
+    "height_measured_from": null,
+    "max_coverage_pct": null,
+    "coverage_basis": null,
+    "min_lot_width_ft": 70,
+    "min_lot_sqft": 8000,
+    "height_basis": null
+   },
+   "accessory": {
+    "side_ft": 15,
+    "rear_ft": 15,
+    "max_height_ft": 12.5,
+    "max_size": "10 by 10 ft and 12.5 ft tall. A detached garage may be 10 by 20 ft and 14 ft tall.",
+    "placement": "Behind the rear building line and at least 15 ft from any lot line. (Sec. 155.6.5.1(H))"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "In R-2 the side setback grows by 15 ft for each additional 50 ft of frontage. The page gives no corner side setback, no coverage limit and no height measuring rule for this district; it points to a floor area ratio rule (Sec. 155.7.17) that was not read. Spires, antennas and chimneys are exempt from the height limit. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, accessory",
+     "url": "https://www.zoneomics.com/code/wrightsville-beach-NC/chapter_7",
+     "section": "Sec. 155.6.5.1, 155.6.5.2",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-10-12",
+     "amended_through": "9-11-25"
+    }
+   ],
+   "buyer_note": "The side setback grows by 15 ft for each additional 50 ft of frontage."
+  },
+  {
+   "id": "kure-beach-nc.ra-1",
+   "town": "Kure Beach",
+   "state": "NC",
+   "county": "New Hanover",
+   "district": "RA-1",
+   "district_name": "Residential",
+   "source_url": "https://www.zoneomics.com/code/kure-beach-NC/chapter_5",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, 15.10.030 (Ord. of 2-20-18) and Chapter 15.36 (amended through 10/20/2025). Chapter 15.36 stored copy dated 2026-09-30.",
+   "main_house": {
+    "front_ft": 20,
+    "side_ft": 5,
+    "rear_ft": 10,
+    "corner_side_ft": 20,
+    "max_height_ft": 35,
+    "height_measured_from": "For new construction or renovations, height may be measured from the top of the slab at the front entry (15.36.150(1)). The general definition in 15.02.010 was not read.",
+    "max_coverage_pct": 65,
+    "coverage_basis": "buildings, structures and impervious surfaces together",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 5000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 5,
+    "rear_ft": 10,
+    "max_height_ft": 15,
+    "max_size": null,
+    "placement": "Rear yard only. One story. Must meet the setbacks of a residence. May not be rented or lived in. (15.36.070, 15.10.020)"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Front and corner side setbacks are both 20 ft (15.10.030). Chapter 15.36 also says residential corner lots need at least 10 ft along the intersecting street in all zones. Impervious surface in a residential side yard is capped at 15% of that yard. Chimneys, elevators and cupolas have height exceptions. Lot width is the mean width. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot and setbacks",
+     "url": "https://www.zoneomics.com/code/kure-beach-NC/chapter_5",
+     "section": "15.10.030",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "2-20-18"
+    },
+    {
+     "what": "Height, coverage, accessory, corner lots",
+     "url": "https://www.zoneomics.com/code/kure-beach-NC/chapter_18",
+     "section": "15.36.030, 15.36.070, 15.36.100, 15.36.130, 15.36.150",
+     "read_date": "2026-12-25",
+     "copy_date": "2026-09-30",
+     "amended_through": "10/20/2025"
+    }
+   ],
+   "buyer_note": null
+  },
+  {
+   "id": "sullivans-island-sc.rs",
+   "town": "Sullivan's Island",
+   "state": "SC",
+   "county": "Charleston",
+   "district": "RS",
+   "district_name": "Single-family",
+   "source_url": "https://www.zoneomics.com/code/sullivans-island-SC/chapter_3",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Article III, Sec. 21-21 to 21-27. Latest ordinance cited is Ord. 2024-04, 6-18-2024. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": null,
+    "rear_ft": 25,
+    "corner_side_ft": 15,
+    "max_height_ft": 38,
+    "height_measured_from": "The natural ground elevation at the center point of the building, to the highest point of the building, chimneys excluded (Sec. 21-24B). On elevated lots the top may not be more than 40 ft above the crown of the nearest street.",
+    "max_coverage_pct": 15,
+    "coverage_basis": "principal building, of lot area, lots of 15,000 sq ft or more",
+    "min_lot_width_ft": 105,
+    "min_lot_sqft": 21780,
+    "max_impervious_pct": 30,
+    "side_rule_text": "Lots 105 ft or wider: the two sides together at least 40 ft, no side under 10 ft. Narrower lots: reduced by one third of a foot for each foot under 105, never under 10 ft.",
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": null,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "Article XV, Accessory Uses and Structures, was not read."
+   },
+   "flood": {
+    "freeboard_ft": 1,
+    "v_zone_notes": null,
+    "source_url": "https://sullivansisland.sc.gov/sites/sullivansisland/files/Documents/Boards%20%26%20Commissions/HDG%20Chapters/Chapter%207-%20Guidelines%20for%20Climate%20Adaptations.pdf",
+    "section": "Town design guidelines, Chapter 7: design flood elevation is 1 ft above the base flood elevation. The flood ordinance itself was not read."
+   },
+   "notes": "Side setbacks are a combined rule, so the tool cannot fill one number. Corner lots: 15 ft from the side street that runs parallel to the house; 25 ft from both if neither does. Front and rear setbacks shrink on lots under 80 ft deep, never below 15 ft front and 10 ft rear. Lots under 15,000 sq ft get a little more coverage (15% plus 5% of the difference). House size: 2,400 sq ft on lots of 5,000 sq ft or less, plus 10 sq ft for each 100 sq ft of lot over that, and no new house over 5,600 sq ft. At least half the lot stays planted. Minimum lot is half an acre.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, house size",
+     "url": "https://www.zoneomics.com/code/sullivans-island-SC/chapter_3",
+     "section": "Sec. 21-21 to 21-27",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "6-18-2024"
+    },
+    {
+     "what": "Design flood elevation",
+     "url": "https://sullivansisland.sc.gov/sites/sullivansisland/files/Documents/Boards%20%26%20Commissions/HDG%20Chapters/Chapter%207-%20Guidelines%20for%20Climate%20Adaptations.pdf",
+     "section": "Historic design guidelines, Chapter 7",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": null
+    }
+   ],
+   "buyer_note": "Side setbacks here are a combined rule: the two sides together at least 40 ft on lots 105 ft or wider. The side setback is left for you to enter."
+  },
+  {
+   "id": "edisto-beach-sc.r-1",
+   "town": "Edisto Beach",
+   "state": "SC",
+   "county": "Colleton",
+   "district": "R-1",
+   "district_name": "Low density residential",
+   "source_url": "https://www.zoneomics.com/code/edisto-beach-SC/chapter_4",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Sec. 86-135 and 86-182 (Ord. No. 2015-09, 5-14-15). The page shows no copy date.",
+   "main_house": {
+    "front_ft": 20,
+    "side_ft": 10,
+    "rear_ft": 10,
+    "corner_side_ft": null,
+    "max_height_ft": 40,
+    "height_measured_from": "The highest of: the average grade of the four most distant corners at stake inspection, one foot above the road crown in front, or the average grade of the lot corners. Measured to the highest part of the structure, chimneys and roof decks included. Fill does not raise the starting point. (Sec. 86-182)",
+    "max_coverage_pct": null,
+    "coverage_basis": null,
+    "min_lot_width_ft": 75,
+    "min_lot_sqft": 11000,
+    "height_basis": "ground"
+   },
+   "accessory": {
+    "side_ft": 10,
+    "rear_ft": 10,
+    "max_height_ft": null,
+    "max_size": "Private garages hold up to four cars for a one or two family house. No square foot limit was on the page.",
+    "placement": "Accessory structures above ground must meet the district setbacks. Docks and boathouses are excepted. (Sec. 86-173, 86-174)"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Front setback is 10 ft on Palmetto Boulevard oceanfront lots from Highway 174 to Portia Street, 20 ft elsewhere. The 40 ft height limit is adjusted for changes in base flood elevation since September 30, 2007. No coverage limit was on the page for R-1. The corner lot rule (Sec. 86-169) was not read. Lot width is at the building line. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, accessory",
+     "url": "https://www.zoneomics.com/code/edisto-beach-SC/chapter_4",
+     "section": "Sec. 86-135, 86-173, 86-174, 86-182",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "5-14-15"
+    }
+   ],
+   "buyer_note": "Oceanfront lots on Palmetto Boulevard from Highway 174 to Portia Street have a 10 ft front setback."
+  },
+  {
+   "id": "pawleys-island-sc.r-1",
+   "town": "Pawleys Island",
+   "state": "SC",
+   "county": "Georgetown",
+   "district": "R-1",
+   "district_name": "Low density residential",
+   "source_url": "https://www.zoneomics.com/code/pawleys-island-SC/chapter_3",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Article 3. Latest ordinance cited is Ord. No. 2022-02, 5-9-2022. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 20,
+    "side_ft": 10,
+    "rear_ft": 15,
+    "corner_side_ft": null,
+    "max_height_ft": 35,
+    "height_measured_from": "The design flood elevation (Sec. 3-2.2(F)).",
+    "max_coverage_pct": 40,
+    "coverage_basis": "impervious coverage",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 7500,
+    "height_basis": "above_ground"
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": null,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "Not in a required yard. At least 6 ft from other buildings. (Sec. 3-4.10)"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "On lots wider than 60 ft at the building line, each side setback grows by 0.2 ft for each extra foot of width, up to 20 ft. Height is 35 ft above the design flood elevation, with no more than two habitable floors. Impervious coverage 40% of the lot, no less than 1,000 and no more than 4,000 sq ft. Floor area ratio 40%, heated space between 2,000 and 4,000 sq ft. Main roofs at least 7:12. On a corner lot the side yard along the street is 50% deeper than the district minimum (Sec. 3-4.3). 10 ft from the salt marsh critical line. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, accessory",
+     "url": "https://www.zoneomics.com/code/pawleys-island-SC/chapter_3",
+     "section": "Sec. 3-2.2, 3-4.3, 3-4.10, 3-5.8",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "5-9-2022"
+    }
+   ],
+   "buyer_note": "On lots wider than 60 ft each side grows by 0.2 ft per extra foot of width, up to 20 ft."
+  },
+  {
+   "id": "pawleys-island-sc.r-2",
+   "town": "Pawleys Island",
+   "state": "SC",
+   "county": "Georgetown",
+   "district": "R-2",
+   "district_name": "Medium density residential",
+   "source_url": "https://www.zoneomics.com/code/pawleys-island-SC/chapter_3",
+   "read_date": "2026-12-25",
+   "source_note": "Zoneomics copy of the town code, Article 3. Latest ordinance cited is Ord. No. 2022-02, 5-9-2022. The page shows no copy date.",
+   "main_house": {
+    "front_ft": 25,
+    "side_ft": 10,
+    "rear_ft": 20,
+    "corner_side_ft": null,
+    "max_height_ft": 35,
+    "height_measured_from": "The design flood elevation (Sec. 3-2.3(F)).",
+    "max_coverage_pct": 40,
+    "coverage_basis": "impervious coverage",
+    "min_lot_width_ft": 50,
+    "min_lot_sqft": 7500,
+    "height_basis": "above_ground"
+   },
+   "accessory": {
+    "side_ft": null,
+    "rear_ft": null,
+    "max_height_ft": null,
+    "max_size": null,
+    "placement": "Not in a required yard. At least 6 ft from other buildings. (Sec. 3-4.10)"
+   },
+   "flood": {
+    "freeboard_ft": null,
+    "v_zone_notes": null,
+    "source_url": null,
+    "section": null
+   },
+   "notes": "Height is 35 ft above the design flood elevation, with no more than two habitable floors. Impervious coverage 40% of the lot, no less than 1,000 and no more than 4,000 sq ft. Floor area ratio 40%, heated space between 2,000 and 4,000 sq ft. Main roofs at least 7:12. On a corner lot the side yard along the street is 50% deeper than the district minimum (Sec. 3-4.3). 10 ft from the salt marsh critical line. The town's freeboard was not found on Dec 25.",
+   "sources": [
+    {
+     "what": "Lot, setbacks, height, coverage, accessory",
+     "url": "https://www.zoneomics.com/code/pawleys-island-SC/chapter_3",
+     "section": "Sec. 3-2.3, 3-4.3, 3-4.10, 3-5.8",
+     "read_date": "2026-12-25",
+     "copy_date": null,
+     "amended_through": "5-9-2022"
+    }
+   ],
+   "buyer_note": null
+  }
+ ]
+}
