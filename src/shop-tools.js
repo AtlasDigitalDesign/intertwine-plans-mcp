@@ -3,7 +3,7 @@
 // it hands back the store's own form with the plan and the buyer's list filled in.
 import { plain } from "./search-vocab.js";
 import { CONTACT } from "./site-search.js";
-import { readTextFilter, textHit, hasText, otherVersions, lookUpPlan, FLAGS, ft } from "./match.js";
+import { readTextFilter, textHit, hasText, otherVersions, lookUpPlan, FLAGS, ft, topBaths } from "./match.js";
 
 const MAX_CHANGES = 12, MAX_EACH = 300, MAX_DETAILS = 1400; // the form keeps the first 1,500 characters
 const REMOVES = /^(?:please\s+)?(?:remove|delete|drop|lose|take out|get rid of|eliminate|omit|skip|no|without)\b/i;
@@ -114,7 +114,7 @@ export function comparePlans(names, plans, live, h) {
     ["Heated square feet", (p) => (p.heatedSqFt ? commas(p.heatedSqFt) : null)],
     ["Total square feet", (p) => (p.totalSqFt ? commas(p.totalSqFt) : null)],
     ["Bedrooms", (p) => (p.bedrooms == null ? null : `${p.bedrooms === 0 ? "studio" : p.bedrooms}${p.optionalBedrooms ? ` plus ${p.optionalBedrooms} optional` : ""}`)],
-    ["Bathrooms", (p) => (p.bathrooms == null ? null : String(p.bathrooms))],
+    ["Bathrooms", (p) => (p.bathrooms == null ? null : p.optionalBathrooms ? `${p.bathrooms} to ${topBaths(p)}` : String(p.bathrooms))],
     ["Stories", (p) => (p.stories == null ? null : String(p.stories))],
     ["Width", (p) => ft(p.widthFt) || null], ["Depth", (p) => ft(p.depthFt) || null],
     ["Height to the ridge", (p) => p.maxRidgeHeight ?? null],

@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Intertwine House Plans: Plan Finder",
-    "version": "1.8.3",
+    "version": "1.8.9",
     "description": "Read-only search of residential designer Angela Kamer's coastal and Southern house plans, sold direct at intertwinehouseplans.com. Specs, photos, packages and current prices for 70 plan sets. Also an MCP server (Streamable HTTP) at /mcp.",
     "contact": {
       "name": "Atlas Digital Design",

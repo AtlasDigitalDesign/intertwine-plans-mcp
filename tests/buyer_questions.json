@@ -33,6 +33,7 @@
      "Haddie's Hideaway",
      "Haddie's Hideaway 2700R",
      "Haddie's Hideaway 2700R FLG",
+     "Haddie's Hideaway 3000",
      "Outer Banks Beach House"
     ],
     "excludes": [
@@ -50,7 +51,7 @@
    },
    "right": {
     "includes": [
-     "Casa Azul",
+     "Haddie's Hideaway ASMU",
      "The Elsey",
      "The Maple"
     ],
@@ -110,7 +111,7 @@
    },
    "right": {
     "includes": [
-     "Islabella",
+     "Skipper's Den",
      "The Iris"
     ],
     "excludes": [
@@ -243,19 +244,31 @@
    "buyerAsks": "Which plans can I walk through online before I buy?",
    "tool": "search_plans",
    "args": {
-    "virtualTour": true
+    "virtualTour": true,
+    "limit": 25
    },
    "right": {
     "exactly": [
+     "Baileys Bay",
+     "Cliffwood Garage ADU",
+     "Haddie's Hideaway",
+     "Little Oak",
+     "Little Oak Enclosed Dining",
      "Magnolia Beach Hut",
+     "Magnolia Beach Hut II",
+     "Magnolia Cottage",
      "Palmetto Beach Hut",
      "The Macy",
      "The Macy II",
      "The Molly",
      "The Peach House",
+     "The Perry Garage ADU",
      "The Wave II",
-     "Cliffwood Garage ADU",
-     "Tilbury Lane"
+     "The Yellow House",
+     "Tilbury Lane",
+     "Wilbury 24x28",
+     "Winthrop",
+     "Winthrop 30"
     ]
    },
    "mustNotSay": [

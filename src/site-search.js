@@ -228,6 +228,9 @@ function whyFor(plan, reading) {
   const n = reading.bedroomTarget;
   const optional = n != null && plan.bedrooms < n && plan.bedrooms + (plan.optionalBedrooms || 0) >= n;
   if (optional) facts.push(`${ORDINAL(n)} bedroom optional`);
+  const mostBaths = plan.bathrooms + (plan.optionalBathrooms || 0);
+  const optionalBath = f.minBathrooms != null && plan.bathrooms < f.minBathrooms && mostBaths >= f.minBathrooms;
+  if (optionalBath) facts.push(`up to ${mostBaths} baths`);
   const width = feetInches(plan.widthFt);
   if ((f.lotWidthFt || f.maxWidthFt) && width) facts.push(`${width.text} wide`);
   // A plan read only from the store can lack a field; state only what the record holds.
@@ -235,7 +238,7 @@ function whyFor(plan, reading) {
   if (Number.isFinite(plan.bedrooms)) facts.push(`${plan.bedrooms} ${plan.bedrooms === 1 ? "bedroom" : "bedrooms"}`);
   const unique = [...new Set(facts)];
   const line = unique.slice(0, 5).join(", ") + ".";
-  const allowed = new Set([plan.heatedSqFt, plan.bedrooms, plan.optionalBedrooms, ...(width ? width.numbers : []), ...(optional ? [n] : [])].map(String));
+  const allowed = new Set([plan.heatedSqFt, plan.bedrooms, plan.optionalBedrooms, ...(width ? width.numbers : []), ...(optional ? [n] : []), ...(optionalBath ? [mostBaths] : [])].map(String));
   return (line.match(/\d+(?:\.\d+)?/g) || []).every((number) => allowed.has(number)) ? line : "";
 }
 // For a "Close, but" card: the plan's own value for the requirement it misses.
@@ -244,7 +247,7 @@ function differsFor(plan, group, filters = {}) {
     const side = filters.maxSqFt != null && plan.heatedSqFt > filters.maxSqFt ? "Larger than you asked" : "Smaller than you asked";
     return `${side}: ${commas(plan.heatedSqFt)} heated sq ft`;
   }
-  if (group.id === "baths") return `Fewer baths than you asked: ${plan.bathrooms}`;
+  if (group.id === "baths") return `Fewer baths than you asked: ${plan.bathrooms}${plan.optionalBathrooms ? ` to ${plan.bathrooms + plan.optionalBathrooms}` : ""}`;
   if (group.id === "beds" || group.id === "maxBeds") return `Different bedroom count: ${plan.bedrooms}${plan.optionalBedrooms ? ` plus ${plan.optionalBedrooms} optional` : ""}`;
   if (group.id === "stories") return `Different story count: ${plan.stories}`;
   if (group.style) return `Not ${group.style} style`;
@@ -279,7 +282,7 @@ async function card(plan, reading, live, fetcher) {
   url.search = "utm_source=site_search&utm_medium=onsite&utm_campaign=ai_search";
   const product = live?.byHandle?.[plan.handle];
   return { name: plan.name, url: url.href, image: product?.images?.[0]?.url ?? null, priceFrom: product?.priceFrom ?? null,
-    heatedSqFt: plan.heatedSqFt, bedrooms: plan.bedrooms, optionalBedrooms: plan.optionalBedrooms || 0, bathrooms: plan.bathrooms, widthFt: plan.widthFt,
+    heatedSqFt: plan.heatedSqFt, bedrooms: plan.bedrooms, optionalBedrooms: plan.optionalBedrooms || 0, bathrooms: plan.bathrooms, optionalBathrooms: plan.optionalBathrooms || 0, widthFt: plan.widthFt,
     hasWalkthrough: await hasWalkthrough(plan, fetcher), why: whyFor(plan, reading) };
 }
 

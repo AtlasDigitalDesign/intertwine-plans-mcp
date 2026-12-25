@@ -12,12 +12,13 @@ import { contentWords, stem, plain } from "./search-vocab.js";
 import { prepareChange, comparePlans } from "./shop-tools.js";
 import { SCHEMAS } from "./schemas.js";
 import { listPrompts, getPrompt } from "./prompts.js";
-import { findTownRule, sideFromRule, heightNote, townReport } from "./towns.js";
-import { readTextFilter, textHit, hasText, requirements, closestPlans, whatBlocks, whyPlan, lookUpPlan, otherVersions, wordsUnknown, ft } from "./match.js";
+import { SIDE_GARAGE, sideEntryOnly } from "./families.js";
+import { findTownRule, sideFromRule, rearFromRule, heightNote, coverageNote, setbackNote, sizeSetbacks, townReport, regionLabel, forArea, gv } from "./towns.js";
+import { readTextFilter, textHit, hasText, requirements, closestPlans, whatBlocks, whyPlan, lookUpPlan, otherVersions, wordsUnknown, ft, topBaths } from "./match.js";
 export { SearchBudget };
 
 const SITE = "https://intertwinehouseplans.com";
-const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.3",
+const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.9",
   icons: [{ src: "https://agents.intertwinehouseplans.com/icon.png", mimeType: "image/png", sizes: ["256x256"] }] };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
@@ -63,11 +64,11 @@ const HELP = {
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const TOOLS = [
   { name: "search_plans", title: "Search house plans",
-    description: "Find house plans in the Intertwine House Plans catalog (70 plan sets by residential designer Angela Kamer) that match a buyer's requirements. Use this first when someone describes the house they want: bedrooms, baths, size, width, an elevated or pilings foundation, an elevator, a drive-under garage, an in-law suite, a garage apartment, a virtual tour, a style or a budget. All filters are optional and combine with AND; leave out any the buyer didn't mention. Returns { count, plans[] } where count is the total number of matches and plans holds up to `limit` of them, plans with exactly the requested bedrooms first, each with name, why it matches, subtitle, bedrooms (and optional bedrooms), baths, heated sq ft, stories, footprint, foundation, features, starting price (plus the regular price when a sale is on), one photo URL and the plan's page URL. When nothing meets every requirement, count is 0 and closest[] holds up to three near plans, each with missesOn (what it misses, in plain words), and whatToLoosen names the requirements that rule plans out; present those as near matches, not matches. Use get_plan for everything about one plan, plans_for_lot when the buyer gives lot dimensions, and list_features to see which style and feature values exist. Read-only; it never buys or changes anything.",
+    description: "Find house plans in the Intertwine House Plans catalog (70 plan sets by residential designer Angela Kamer) that match a buyer's requirements. Use this first when someone describes the house they want: bedrooms, baths, size, width, an elevated or pilings foundation, an elevator, a drive-under garage, an in-law suite, a garage apartment, a virtual tour, a style or a budget. All filters are optional and combine with AND; leave out any the buyer didn't mention. Returns { count, plans[] } where count is the total number of matches and plans holds up to `limit` of them, plans with exactly the requested bedrooms first, each with name, why it matches, subtitle, bedrooms (and optional bedrooms), baths (and an optional bath), heated sq ft, stories, footprint, foundation, features, starting price (plus the regular price when a sale is on), one photo URL and the plan's page URL. When nothing meets every requirement, count is 0 and closest[] holds up to three near plans, each with missesOn (what it misses, in plain words), and whatToLoosen names the requirements that rule plans out; present those as near matches, not matches. Use get_plan for everything about one plan, plans_for_lot when the buyer gives lot dimensions, and list_features to see which style and feature values exist. Read-only; it never buys or changes anything.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
       minBedrooms: { type: "number", minimum: 0, description: "Fewest bedrooms. Counts optional bedrooms, so a 3-bedroom plan with an optional 4th matches minBedrooms 4." },
       maxBedrooms: { type: "number", minimum: 0, description: "Most bedrooms, counting only standard bedrooms." },
-      minBathrooms: { type: "number", minimum: 0, description: "Fewest bathrooms; half baths count as 0.5 (for example 2.5)." },
+      minBathrooms: { type: "number", minimum: 0, description: "Fewest bathrooms; half baths count as 0.5 (for example 2.5). Counts an optional bath, so a 3.5 to 4.5 bath plan matches minBathrooms 4." },
       minSqFt: { type: "number", minimum: 0, description: "Smallest heated (living) area in square feet. Garages, porches and ground-level storage aren't included." },
       maxSqFt: { type: "number", minimum: 0, description: "Largest heated (living) area in square feet." },
       stories: { type: "integer", minimum: 1, maximum: 3, description: "Exact number of stories as the plan lists them (the catalog has 1- and 2-story plans)." },
@@ -89,18 +90,21 @@ const TOOLS = [
     inputSchema: { type: "object", additionalProperties: false, properties: { plan: { type: "string", minLength: 1, description: "Plan name, other published name, or URL handle, for example \"The Heron\", \"Lambert's Cottage\" or \"the-heron\"." } }, required: ["plan"] },
     annotations: { title: "Get one plan", ...RO } },
   { name: "plans_for_lot", title: "Plans that fit a lot",
-    description: "Find the plans whose house footprint fits a specific lot. Use this when the buyer gives a lot width, with or without the depth; use search_plans when they only describe the house. Subtracts the setbacks from the lot (side setback from each side, plus front and rear), then returns { buildableArea, setbacksUsed, matches, plans[], nearMisses[], townRules, lotFitPage, note }: the buildable rectangle, the setbacks used with the assumed ones named, the number of plans that fit, up to `limit` of them largest first with the same fields as search_plans, plans over by 2 feet or less with how far over, and the store's lot fit page opened on the same lot. Give town, and district if the buyer knows it, for one of the NC and SC beach towns on file: the town's published setbacks then fill in wherever the buyer gave none, and townRules carries those setbacks, the height limit and how the town measures it, coverage, flood notes, the source link and the date the rules were read. A plan whose listed ridge height is over that limit as drawn gets a heightNote. Tell the buyer which setbacks were assumed and which came from the town. This is a first screen only. Setbacks, flood zone, height limits and local codes must be confirmed with the jurisdiction and the designer. Read-only.",
+    description: "Find the plans whose house footprint fits a specific lot. Use this when the buyer gives a lot width, with or without the depth; use search_plans when they only describe the house. Subtracts the setbacks from the lot (side setback from each side, plus front and rear), then returns { buildableArea, setbacksUsed, matches, plans[], nearMisses[], townRules, ifTheBuildableAreaChanges, lotFitPage, note }: the buildable rectangle, the setbacks used with the assumed ones named, the number of plans that fit, up to `limit` of them with the same fields as search_plans (plans with nothing to check first, then the largest), plans over by 2 feet or less with how far over, and the store's lot fit page opened on the same lot. Give town, state and district for one of the NC and SC beach towns on file: the town's published setbacks then fill in wherever the buyer gave none, and townRules carries those setbacks, the height limit and how the town measures it, coverage, the flood height rule, any foundation rule, a link to that section of the town's own code, the date it was read and how current the online code is. The district is always needed: without it, or if the state does not match the town on file or cannot be read, no town setbacks are applied and townRules says why and lists the districts on file so you can ask the buyer. A plan whose listed ridge height is over that limit as drawn gets a heightNote. With a lot depth, a plan whose width times depth is more ground than the town's coverage limit gives on that lot gets a coverageNote. A plan with garage doors on the side only gets a garageNote with the room the lot leaves beside the house. ifTheBuildableAreaChanges shows how many plans fit, and which are added or lost, with a foot or two more or less buildable width or depth; use it to compare two lots or to say which measurement to confirm, never to suggest a setback can be changed. Tell the buyer which setbacks were assumed and which came from the town. This is a first screen only. Setbacks, flood zone, height limits and local codes must be confirmed with the jurisdiction and the designer. Read-only.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
       lotWidthFt: { type: "number", exclusiveMinimum: 0, description: "Lot width along the street, in feet." },
       lotDepthFt: { type: "number", exclusiveMinimum: 0, description: "Lot depth from street to rear line, in feet. Leave it out if the buyer doesn't know; only the width is checked then." },
       sideSetbackFt: { type: "number", minimum: 0, default: 5, description: "Required setback on each side, in feet. Defaults to 5 if the buyer doesn't know." },
       frontSetbackFt: { type: "number", minimum: 0, default: 20, description: "Required front setback, in feet. Defaults to 20." },
       rearSetbackFt: { type: "number", minimum: 0, default: 15, description: "Required rear setback, in feet. Defaults to 15." },
-      town: { type: "string", maxLength: 80, description: "Town the lot is in, for example Oak Island, NC. Published zoning numbers are on file for 13 NC and SC beach towns. For any other town the answer says none are on file and uses the buyer's setbacks or the defaults." },
-      district: { type: "string", maxLength: 40, description: "Zoning district in that town, for example R-7. Leave it out if the buyer doesn't know; the town's first listed district is used and named in the answer." },
+      town: { type: "string", maxLength: 80, description: "Town the lot is in, for example Oak Island, NC. Published zoning numbers are on file for 25 NC and SC beach towns, each read from the town's own code, and for the Outer Banks outside the towns: Dare County (Hatteras Island villages such as Avon, Buxton and Rodanthe, and Colington) and the Currituck Outer Banks (Corolla), read from each county's code. Give the town name; put the state in state. For any other town the answer says none are on file and uses the buyer's setbacks or the defaults." },
+      district: { type: "string", maxLength: 40, description: "Zoning district in that town, for example R-7. It is on the town's zoning map or the tax record. Always give it when a town is given: without it no town setbacks are applied and the answer lists the districts on file to ask about." },
+      state: { type: "string", maxLength: 20, description: "State the lot is in, for example NC. If it does not match the town on file, no town numbers are applied and the answer says so." },
+      cornerLot: { type: "boolean", description: "true if the lot is on a corner. The street side then uses the town's corner number where it has one, or streetSideSetbackFt." },
+      streetSideSetbackFt: { type: "number", minimum: 0, description: "Setback on the street side of a corner lot, in feet. Only used with cornerLot." },
       elevated: { type: "boolean", description: "true to return only raised-foundation plans (pilings, piers or elevated CMU)." },
       minBedrooms: { type: "number", minimum: 0, description: "Fewest bedrooms, counting optional bedrooms." },
-      limit: { type: "integer", minimum: 1, maximum: 25, default: 10, description: "How many fitting plans to return (1 to 25), largest heated area first." } },
+      limit: { type: "integer", minimum: 1, maximum: 25, default: 10, description: "How many fitting plans to return (1 to 25): plans with nothing to check first, then by heated area, largest first." } },
       required: ["lotWidthFt"] },
     annotations: { title: "Plans that fit a lot", ...RO } },
   { name: "compare_plans", title: "Compare plans side by side",
@@ -200,6 +204,9 @@ export function specsFromStore(r) {
   put("subtitle", specText(says));
   put("heatedSqFt", specNum(r.sq)); put("totalSqFt", specNum(r.tsq));
   put("bedrooms", specNum(r.bd)); put("optionalBedrooms", specNum(r.obd)); put("bathrooms", specNum(r.ba));
+  // 1.8.8: an optional bath, from its own field once the theme view sends one (oba), or from a bath range in the title ("3.5-4.5BA").
+  const bathRange = String(r.t ?? "").match(/(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)\s*BA\b/i);
+  put("optionalBathrooms", specNum(r.oba) ?? (bathRange && Number(bathRange[1]) === specNum(r.ba) && Number(bathRange[2]) > Number(bathRange[1]) ? Number(bathRange[2]) - Number(bathRange[1]) : undefined));
   put("stories", specNum(r.st)); put("widthFt", specNum(r.w)); put("depthFt", specNum(r.d));
   put("foundation", specText(r.fd)); put("groundLevel", specText(r.gl)); put("maxRidgeHeight", specText(r.rh));
   put("garage", specText(r.ga)); put("ceilings", specText(r.ce)); put("roofPitch", specText(r.rp)); put("framing", specText(r.fr));
@@ -307,6 +314,7 @@ export function buildLive(products = [], faq = [], studyMap = null) {
       packages: Object.values(packages),
       foundationOptions: [...foundations],
       description: writeUp(p.body_html),
+      sideGarage: p.body_html ? sideEntryOnly(p.body_html) : undefined,
       studySet,
       noStudySet,
     };
@@ -368,7 +376,12 @@ function price(live, p) {
   if (!l || l.priceFrom === undefined) return { priceFrom: p.priceFrom };
   return { priceFrom: l.priceFrom, regularPrice: l.onSale ? l.regularFrom : undefined, onSale: l.onSale || undefined };
 }
-const brief = (p, live, why) => ({ name: p.name, why: why || undefined, subtitle: p.subtitle, bedrooms: p.bedrooms, optionalBedrooms: p.optionalBedrooms || undefined, bathrooms: p.bathrooms, heatedSqFt: p.heatedSqFt,
+// 1.8.8: garage doors on the side only, from the plan page's own text, or from the list when that text is missing.
+// The 24 ft: three city codes read on Dec 25, 2026 set it for side garages: Murrieta CA 16.34.080(C)(1)(a), Danville CA 32-22.13(b),
+// University Park TX Article 7. No town on file was checked for a rule of its own.
+const TURN_IN_FT = 24, TURN_IN = `Where city codes set a number for this, ${TURN_IN_FT} ft is common.`;
+const sideGarage = (p, live) => live?.byHandle?.[p.handle]?.sideGarage ?? SIDE_GARAGE.has(p.handle);
+const brief = (p, live, why) => ({ name: p.name, why: why || undefined, subtitle: p.subtitle, bedrooms: p.bedrooms, optionalBedrooms: p.optionalBedrooms || undefined, bathrooms: p.bathrooms, optionalBathrooms: p.optionalBathrooms || undefined, heatedSqFt: p.heatedSqFt,
   stories: p.stories, footprint: `${p.widthFt} ft wide x ${p.depthFt} ft deep`, foundation: p.foundation, features: p.features, ...price(live, p), image: photo(live, p),
   virtualTourUrl: p.virtualTour ? `${link(p.url)}#tour-360` : undefined, url: link(p.url) });
 const full = (p, live) => {
@@ -376,7 +389,7 @@ const full = (p, live) => {
   const builtExample = HELP.built_homes.plans.includes(p.handle) ? link(HELP.built_homes.url) : undefined;
   return { ...brief(p, live), totalSqFt: p.totalSqFt, widthFt: p.widthFt, depthFt: p.depthFt, maxRidgeHeight: p.maxRidgeHeight,
     elevated: p.elevated, elevator: p.elevator, driveUnder: p.driveUnder, inLawSuite: p.inLawSuite, garageADU: p.garageADU, virtualTour: p.virtualTour,
-    garage: p.garage, groundLevel: p.groundLevel, ceilings: p.ceilings, roofPitch: p.roofPitch, framing: p.framing,
+    garage: p.garage, garageNote: sideGarage(p, live) ? `The garage doors are on the side, so allow extra width there for cars to turn in. ${TURN_IN}` : undefined, groundLevel: p.groundLevel, ceilings: p.ceilings, roofPitch: p.roofPitch, framing: p.framing,
     fitsLotsFromFt: p.fitsLotsFromFt, foundationOptions: l.foundationOptions?.length ? l.foundationOptions : undefined,
     packages: l.packages?.length ? l.packages : undefined,
     images: l.images?.length ? l.images : undefined,
@@ -398,7 +411,7 @@ export function search(a = {}, live = LIVE) {
   const f = (cond) => { r = r.filter(cond); };
   if (n(a.minBedrooms) !== undefined) f((p) => p.bedrooms + (p.optionalBedrooms || 0) >= n(a.minBedrooms));
   if (n(a.maxBedrooms) !== undefined) f((p) => p.bedrooms <= n(a.maxBedrooms));
-  if (n(a.minBathrooms) !== undefined) f((p) => p.bathrooms >= n(a.minBathrooms));
+  if (n(a.minBathrooms) !== undefined) f((p) => topBaths(p) >= n(a.minBathrooms));
   if (n(a.minSqFt) !== undefined) f((p) => p.heatedSqFt >= n(a.minSqFt));
   if (n(a.maxSqFt) !== undefined) f((p) => p.heatedSqFt <= n(a.maxSqFt));
   if (n(a.stories) !== undefined) f((p) => p.stories === n(a.stories));
@@ -421,7 +434,7 @@ function withText(a, t) {
   if (t.exactBedrooms && a.minBedrooms === undefined && a.maxBedrooms === undefined) add.maxBedrooms = f.minBedrooms;
   if (f.lotWidthFt !== undefined || f.lotDepthFt !== undefined) {
     const b = lotBounds(f);
-    for (const k of ["maxWidthFt", "maxDepthFt"]) if (a[k] === undefined && Number.isFinite(b[k]) && b[k] > 0) add[k] = b[k];
+    for (const k of ["maxWidthFt", "maxDepthFt"]) if (a[k] === undefined && Number.isFinite(b[k]) && b[k] > 0) add[k] = Math.round((b[k] + FIT_TOL) * 1000) / 1000;   // the same half inch plans_for_lot allows
   }
   return Object.keys(add).length ? { ...a, ...add } : a;
 }
@@ -479,51 +492,112 @@ function lotBounds(a) {
     maxDepthFt: a.lotDepthFt == null ? Infinity : a.lotDepthFt - (n(a.frontSetbackFt) ?? 20) - (n(a.rearSetbackFt) ?? 15),
   };
 }
-function matchSitePlans(filters, live) {
+export function matchSitePlans(filters, live) {
   const bounds = lotBounds(filters);
   const args = { ...filters };
   for (const key of ["maxWidthFt", "maxDepthFt"]) {
-    if (Number.isFinite(bounds[key])) args[key] = Math.min(args[key] ?? Infinity, bounds[key]);
+    if (Number.isFinite(bounds[key])) args[key] = Math.min(args[key] ?? Infinity, bounds[key] + FIT_TOL);
   }
   const matches = search(args, live);
   return filters.maxPrice == null ? matches : matches.filter((p) => live?.byHandle?.[p.handle]?.priceFrom != null);
 }
 
 const NEAR_MISS_FT = 2;
+// Listed plan dimensions are rounded, and buyers type 40 ft 5 in as 40.4, so a plan within half an inch of the buildable
+// width or depth fits. Half an inch is also what the feet-and-inches display rounds to.
+const FIT_TOL = 1 / 24;
 export function forLot(a, live) {
   const W = n(a.lotWidthFt), D = n(a.lotDepthFt);
   if (!(W > 0) || (D !== undefined && !(D > 0))) return { error: "Give lotWidthFt in feet as a positive number. lotDepthFt is optional; without it only the width is checked." };
   const deep = D !== undefined;
   // 1.8.3: a town on file fills the setbacks the buyer did not give. The buyer's own numbers always win.
-  const town = a.town ? findTownRule(a.town, a.district) : null;
-  const tm = town?.found ? town.entry.main_house : null;
-  const fromRules = tm ? { sideFt: sideFromRule(tm, W), frontFt: tm.front_ft ?? undefined, rearFt: tm.rear_ft ?? undefined } : {};
-  const given = { sideFt: n(a.sideSetbackFt), frontFt: n(a.frontSetbackFt), rearFt: n(a.rearSetbackFt) };
+  // 1.8.4: only with the district known. A town with several districts and none given applies nothing.
+  // 1.8.6: a setback must be a number of feet, zero or more.
+  const badSetback = ["sideSetbackFt", "frontSetbackFt", "rearSetbackFt", "streetSideSetbackFt"].find((k) => a[k] !== undefined && a[k] !== null && a[k] !== "" && !(Number.isFinite(n(a[k])) && n(a[k]) >= 0));
+  if (badSetback) return { error: `${badSetback} must be a number of feet, zero or more.` };
+  const town = a.town ? findTownRule(a.town, a.district, a.state, W) : null;
+  const applied = town?.found && town.entry ? town : null;
+  const tm = applied ? forArea(applied.entry.main_house, W, D) : null;   // 1.8.8: some districts give smaller lots their own setbacks
+  const fromRules = tm ? { sideFt: sideFromRule(tm, W), frontFt: tm.front_ft ?? undefined, rearFt: rearFromRule(tm, D) } : {};
+  // 1.8.7: a corner lot uses the town's street-side number on one side, or the buyer's own.
+  const corner = a.cornerLot === true || a.cornerLot === "true";
+  if (corner && tm) fromRules.streetSideFt = tm.corner_side_ft ?? undefined;
+  const given = { sideFt: n(a.sideSetbackFt), frontFt: n(a.frontSetbackFt), rearFt: n(a.rearSetbackFt), streetSideFt: corner ? n(a.streetSideSetbackFt) : undefined };
   const pick = (k, fallback) => given[k] ?? fromRules[k] ?? fallback;
   const used = { sideFt: pick("sideFt", 5), ...(deep ? { frontFt: pick("frontFt", 20), rearFt: pick("rearFt", 15) } : {}) };
-  const assumed = Object.keys(used).filter((k) => given[k] === undefined && fromRules[k] === undefined).map((k) => k.replace("Ft", ""));
-  const fromTown = Object.keys(used).filter((k) => given[k] === undefined && fromRules[k] !== undefined).map((k) => k.replace("Ft", ""));
+  // 1.8.9: in a town on file that gives no street-side number, 15 ft stands in, or the side setback where that is more. The lot fit page does the same.
+  if (corner) used.streetSideFt = pick("streetSideFt", tm ? Math.max(15, used.sideFt) : used.sideFt);   // with no number from the buyer or the town, the side setback stands in and is listed as assumed
+  const label = (k) => (k === "streetSideFt" ? "street side" : k.replace("Ft", ""));
+  const assumed = Object.keys(used).filter((k) => given[k] === undefined && fromRules[k] === undefined).map(label);
+  const fromTown = Object.keys(used).filter((k) => given[k] === undefined && fromRules[k] !== undefined).map(label);
   const setbacksUsed = { ...used, assumed, ...(fromTown.length ? { fromTown } : {}) };
-  const { maxWidthFt: bw, maxDepthFt: bd } = lotBounds({ lotWidthFt: W, lotDepthFt: D, sideSetbackFt: used.sideFt, frontSetbackFt: used.frontFt, rearSetbackFt: used.rearFt });
-  const page = new URLSearchParams({ w: String(W), ...(deep ? { d: String(D), f: String(used.frontFt), r: String(used.rearFt) } : {}), s: String(used.sideFt), ...(town?.found ? { tn: town.entry.id } : {}) });
+  const { maxDepthFt: bd } = lotBounds({ lotWidthFt: W, lotDepthFt: D, sideSetbackFt: used.sideFt, frontSetbackFt: used.frontFt, rearSetbackFt: used.rearFt });
+  const bw = W - used.sideFt - (corner ? used.streetSideFt : used.sideFt);
+  const page = new URLSearchParams({ w: String(W), ...(deep ? { d: String(D), f: String(used.frontFt), r: String(used.rearFt) } : {}), s: String(used.sideFt), ...(corner ? { c: "1", ss: String(used.streetSideFt) } : {}), ...(a.elevated === true ? { fz: "a" } : {}), ...(applied ? { tn: applied.entry.id } : town?.found ? { tn: town.all[0].id.split(".")[0] } : {}),
+    // 1.8.9: which setbacks the buyer gave, so the page can fill the others from the town picked there. The rest are the town's or assumed.
+    ty: [["f", "frontFt"], ["r", "rearFt"], ["s", "sideFt"], ["ss", "streetSideFt"]].filter(([k, u]) => given[u] !== undefined && used[u] !== undefined && (deep || k === "s" || k === "ss")).map(([k]) => k).join(".") || "0" });
   const lotFitPage = link(`${SITE}/pages/lot-fit?${page}`);
   if (bw <= 0 || bd <= 0) return { error: `The setbacks (side ${used.sideFt} ft each${deep ? `, front ${used.frontFt} ft, rear ${used.rearFt} ft` : ""}) leave nothing to build on for that lot. Check the lot size and setbacks. ${lotFitPage}` };
   const site = { elevated: a.elevated === true ? true : undefined, minBedrooms: a.minBedrooms };
   const bySize = (x, y) => y.heatedSqFt - x.heatedSqFt;
-  const r = search({ maxWidthFt: bw, maxDepthFt: deep ? bd : undefined, ...site }, live).sort(bySize);
+  // 1.8.9: some towns ask for more setback on a larger house. need(p) has the setbacks a plan is checked with, never less than the lot's,
+  // and never in place of one the buyer gave; bwOf and bdOf are the buildable width and depth that leaves.
+  const more = (p) => (tm ? Object.fromEntries(Object.entries(sizeSetbacks(tm, p, W)).filter(([k, v]) => given[k] === undefined && used[k] !== undefined && v > used[k])) : {});
+  const need = (p) => { const x = more(p); return { ...used, ...x, ...(corner && x.sideFt !== undefined && given.streetSideFt === undefined ? { streetSideFt: Math.max(used.streetSideFt, x.sideFt) } : {}) }; };
+  const bwOf = (p) => { const x = need(p); return W - x.sideFt - (corner ? x.streetSideFt : x.sideFt); };
+  const bdOf = (p) => { const x = need(p); return deep ? D - x.frontFt - x.rearFt : bd; };
+  const fit = (w, d) => search({ maxWidthFt: w + FIT_TOL, maxDepthFt: deep ? d + FIT_TOL : undefined, ...site }, live).filter((p) => p.widthFt <= bwOf(p) + (w - bw) + FIT_TOL && (!deep || p.depthFt <= bdOf(p) + (d - bd) + FIT_TOL));
+  const lacks = (p) => (tm ? Object.fromEntries(Object.entries(sizeSetbacks(tm, p, W)).filter(([k, v]) => given[k] !== undefined && used[k] !== undefined && v > given[k] + 0.01).map(([k, v]) => [k, { asks: v, gave: given[k] }])) : {});
+  const size = (p) => { const x = applied ? setbackNote(p, applied.entry, more(p), lacks(p)) : undefined; return x ? { setbackNote: x } : {}; };
+  const r = fit(bw, bd).sort(bySize);
   const spare = (x) => (x < 1 / 24 ? "no" : `${ft(x)} of`);
-  const why = (p) => `${ft(p.widthFt)} wide${deep ? ` x ${ft(p.depthFt)} deep` : ""}, with ${spare(bw - p.widthFt)} width${deep ? ` and ${spare(bd - p.depthFt)} depth` : ""} to spare inside the setbacks.`;
-  const misses = (p) => [p.widthFt > bw ? `${ft(p.widthFt)} wide, ${ft(p.widthFt - bw)} over the buildable width` : null, deep && p.depthFt > bd ? `${ft(p.depthFt)} deep, ${ft(p.depthFt - bd)} over the buildable depth` : null].filter(Boolean);
-  const near = search({ maxWidthFt: bw + NEAR_MISS_FT, maxDepthFt: deep ? bd + NEAR_MISS_FT : undefined, ...site }, live).filter((p) => misses(p).length).sort(bySize);
-  const out = { buildableArea: deep ? `${ft(bw)} wide x ${ft(bd)} deep` : `${ft(bw)} wide (depth not checked)`, setbacksUsed, matches: r.length, plans: r.slice(0, lim(a.limit)).map((p) => { const tall = town?.found ? heightNote(p, town.entry) : undefined; return { ...brief(p, live, why(p)), ...(tall ? { heightNote: tall } : {}) }; }) };
-  if (near.length) { out.nearMisses = near.slice(0, 5).map((p) => ({ ...brief(p, live), missesOn: misses(p), requestChanges: changeLink(p, live) })); out.nearMissCount = near.length; }
+  const why = (p) => `${ft(p.widthFt)} wide${deep ? ` x ${ft(p.depthFt)} deep` : ""}, with ${spare(bwOf(p) - p.widthFt)} width${deep ? ` and ${spare(bdOf(p) - p.depthFt)} depth` : ""} to spare inside the setbacks.`;
+  const over = (x) => (x < 1 ? `${Math.max(1, Math.round(x * 12))} in` : ft(x));
+  const misses = (p) => [p.widthFt > bwOf(p) + FIT_TOL ? `${ft(p.widthFt)} wide, ${over(p.widthFt - bwOf(p))} over the buildable width` : null, deep && p.depthFt > bdOf(p) + FIT_TOL ? `${ft(p.depthFt)} deep, ${over(p.depthFt - bdOf(p))} over the buildable depth` : null].filter(Boolean);
+  const near = fit(bw + NEAR_MISS_FT, bd + NEAR_MISS_FT).filter((p) => misses(p).length).sort(bySize);
+  // 1.8.8: the fit is the footprint only. With side garage doors the buyer also needs room to drive in, so say what the lot leaves.
+  // On a corner lot the doors can face the side street, so the room is worked out for the neighbor's side, with the house at the street-side setback.
+  const beside = (p) => { const x = need(p); return W - p.widthFt - (corner ? x.streetSideFt : x.sideFt); };
+  const garage = (p) => (sideGarage(p, live) ? { garageNote: `The garage doors are on the side. ${corner ? "On a corner lot they can face the side street. If they face the neighbor instead, this lot leaves" : "With the house at the setback on the other side, this lot leaves"} ${ft(Math.max(0, beside(p)))} there for cars to turn in. ${TURN_IN}` } : {});
+  // 1.8.8: on small lots the coverage limit is often tighter than the setbacks, so each plan is compared with it too.
+  const cover = (p) => { const x = applied && deep ? coverageNote(p, applied.entry, W, D) : undefined; return x ? { coverageNote: x } : {}; };
+  const covers = applied && deep ? r.filter((p) => cover(p).coverageNote).length : 0;
+  const tight = corner ? [] : r.filter((p) => sideGarage(p, live) && beside(p) < TURN_IN_FT);
+  // 1.8.8: plans with nothing to check come first, so a short list is not all plans with a height, coverage or garage question.
+  const marked = (p) => ((applied && heightNote(p, applied.entry)) || cover(p).coverageNote || size(p).setbackNote || (!corner && sideGarage(p, live) && beside(p) < TURN_IN_FT) ? 1 : 0);
+  const clear = r.filter((p) => !marked(p)).length;
+  const listed = [...r].sort((x, y) => marked(x) - marked(y) || bySize(x, y));
+  const out = { buildableArea: deep ? `${ft(bw)} wide x ${ft(bd)} deep` : `${ft(bw)} wide (depth not checked)`, setbacksUsed, matches: r.length, plans: listed.slice(0, lim(a.limit)).map((p) => { const tall = applied ? heightNote(p, applied.entry) : undefined; return { ...brief(p, live, why(p)), ...size(p), ...(tall ? { heightNote: tall } : {}), ...cover(p), ...garage(p) }; }) };
+  if (near.length) { out.nearMisses = near.slice(0, 5).map((p) => { const tall = applied ? heightNote(p, applied.entry) : undefined; return { ...brief(p, live), missesOn: misses(p), ...size(p), ...(tall ? { heightNote: tall } : {}), ...cover(p), ...garage(p), requestChanges: changeLink(p, live) }; }); out.nearMissCount = near.length; }
   else if (!r.length) out.closest = closestPlans(PLANS, requirements({ maxWidthFt: bw, maxDepthFt: deep ? bd : undefined, ...site }, null, live)).map(({ plan }) => ({ ...brief(plan, live), missesOn: [...misses(plan), ...(site.elevated && !plan.elevated ? ["not on a raised foundation"] : []), ...(n(a.minBedrooms) > plan.bedrooms + (plan.optionalBedrooms || 0) ? [`${plan.bedrooms} bedrooms, you asked for at least ${a.minBedrooms}`] : [])] }));
-  if (town) out.townRules = townReport(town, W);
+  if (town) out.townRules = townReport(town, W, D);
+  // 1.8.5: what a little more or less buildable room changes, so the buyer knows which measurement to pin down.
+  const have = new Set(r.map((p) => p.name)), steps = [["1 ft more width", 1, 0], ["2 ft more width", 2, 0], ["5 ft more width", 5, 0], ...(deep ? [["1 ft more depth", 0, 1], ["2 ft more depth", 0, 2], ["5 ft more depth", 0, 5]] : []), ["1 ft less width", -1, 0], ["2 ft less width", -2, 0], ...(deep ? [["1 ft less depth", 0, -1], ["2 ft less depth", 0, -2]] : [])];
+  const lifts = (list) => list.filter((p) => p.elevator).length;
+  out.ifTheBuildableAreaChanges = { now: { plansThatFit: r.length, withElevator: lifts(r) },
+    changes: steps.filter(([, dw, dd]) => bw + dw > 0 && (!deep || bd + dd > 0)).map(([change, dw, dd]) => { const got = fit(bw + dw, bd + dd), names = new Set(got.map((p) => p.name)), adds = got.filter((p) => !have.has(p.name)).map((p) => p.name), loses = r.filter((p) => !names.has(p.name)).map((p) => p.name);
+      return { change, plansThatFit: got.length, withElevator: lifts(got), ...(adds.length ? { adds: adds.slice(0, 10), ...(adds.length > 10 ? { addsNotListed: adds.length - 10 } : {}) } : {}), ...(loses.length ? { loses: loses.slice(0, 10), ...(loses.length > 10 ? { losesNotListed: loses.length - 10 } : {}) } : {}) }; }),
+    note: "How the answer moves if the buildable width or depth turns out a little different, with the same filters. Use it to see which measurement to confirm with a survey. It does not mean a setback can be changed." };
   out.lotFitPage = lotFitPage;
-  out.note = [fromTown.length ? `The ${fromTown.join(", ").replace(/, (?=[^,]*$)/, " and ")} setback${fromTown.length > 1 ? "s are" : " is"} ${town.entry.town}'s published number${fromTown.length > 1 ? "s" : ""} for the ${town.entry.district} district, read ${town.entry.read_date}; confirm with the town.` : null,
-    town?.found && town.districtAssumed ? `No district was given, so ${town.entry.district} was used; ${town.entry.town} also has ${town.districts.filter((x) => x !== town.entry.district).join(", ")}.` : null,
-    town && !town.found ? `No rules are on file for ${town.asked}.` : null,
+  if (n(a.minBedrooms) !== undefined) out.lotFitPageNote = "The lot fit page link carries the lot, the setbacks, the town" + (a.elevated === true ? " and the raised-foundation filter" : "") + ", but not the bedroom filter, so the page can show more plans than this answer.";
+  // 1.8.8: a county entry says county in these lines too.
+  const on = applied ? town.entry : town?.found ? town.all[0] : null;
+  out.note = [fromTown.length ? gv(`The ${fromTown.join(", ").replace(/, (?=[^,]*$)/, " and ")} setback${fromTown.length > 1 ? "s are" : " is"} ${town.entry.town}'s published number${fromTown.length > 1 ? "s" : ""} for the ${town.entry.district} district, read in the town's code on ${town.entry.read_date}; confirm with the town.`, on) : null,
+    town?.found && !town.entry ? gv(town.widthMismatch ? out.townRules.note : town.districtNotOnFile ? `${town.all[0].town} is on file, but not the ${town.districtNotOnFile} district, so no town setbacks were applied; districts on file: ${town.districts.join(", ")}.` : (town.all.length === 1 ? `Only the ${town.districts[0]} district is on file for ${town.all[0].town}, and the town may have others, so no town setbacks were applied. Ask the buyer to confirm the lot is in ${town.districts[0]}.` : `${town.all[0].town} has ${town.all.length} districts on file (${town.districts.join(", ")}) with different setbacks, so no town setbacks were applied. Ask the buyer which district the lot is in.`), on) : null,
+    town && !town.found && town.stateMismatch ? `${town.townName} is on file for ${town.onFileIn.join(" and ")}, not ${town.askedState}, so no town numbers were applied.` : null,
+    town && !town.found && (town.stateUnread || town.stateConflict) ? out.townRules.note : null,
+    town && !town.found && !town.stateMismatch && !town.stateUnread && !town.stateConflict ? `No rules are on file for ${town.asked}.` : null,
+    applied && town.stateAssumed ? `No state was given; these are the numbers for ${town.entry.town}, ${town.stateAssumed}.` : null,
+    applied && out.townRules.lotAreaRule ? out.townRules.lotAreaRule : null,
+    applied && tm.size_rule ? gv(`In ${town.entry.town} ${town.entry.district} the setbacks grow with the size of the house, and the town's numbers above are for the smallest size. ${["sideFt", "frontFt", "rearFt"].some((k) => given[k] !== undefined) ? "The setbacks the buyer gave were used for every plan as given, and setbackNote marks each plan whose size asks for more" : "Each larger plan was checked at the ones for its size, and setbackNote has them"}. Tell the buyer.`, on) : null,
+    applied && tm.side_step_rule && W >= tm.side_step_rule.from_width_ft + tm.side_step_rule.every_ft && given.sideFt === undefined ? `${town.entry.town} adds ${tm.side_step_rule.add_ft} ft to each side for each additional ${tm.side_step_rule.every_ft} ft of frontage and does not say where the count starts; this check counted from the ${tm.side_step_rule.from_width_ft} ft minimum lot width. Ask the town.` : null,
+    applied && tm.side_total_rule && given.sideFt === undefined ? `${town.entry.town} sets a combined total for the two side setbacks; this check split it evenly, ${used.sideFt} ft each side.` : null,
+    applied && !corner && tm.corner_side_ft != null ? `On a corner lot ${town.entry.town} asks for ${tm.corner_side_ft} ft on the street side; this check used ${used.sideFt} ft on both sides. Set cornerLot if this is a corner lot.` : null,
+    corner ? `Corner lot: ${used.streetSideFt} ft on the street side and ${used.sideFt} ft on the other side.` : null,
     assumed.length ? `The ${assumed.join(", ").replace(/, (?=[^,]*$)/, " and ")} setback${assumed.length > 1 ? "s are" : " is"} assumed, not the buyer's; ask for the real ones from the zoning office.` : null,
+    covers ? gv(`${covers} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit the setbacks could cover more of this lot than the town allows, by width times depth (coverageNote has the numbers). Tell the buyer to check coverage before choosing one.`, on) : null,
+    tight.length ? `${tight.length} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit ${tight.length === 1 ? "has" : "have"} garage doors on the side and less than ${TURN_IN_FT} ft beside the house on this lot for cars to turn in; tell the buyer (garageNote has the room for each).` : null,
+    clear < r.length ? (clear ? `${clear} of the ${r.length} ha${clear === 1 ? "s" : "ve"} no setback, height, coverage or garage note and come${clear === 1 ? "s" : ""} first in the list; that is not a pass.` : "Every plan that fits has at least one of these notes.") : null,
     "Footprint check only. Porches and stairs can extend past the footprint; confirm setbacks, flood zone, height limits and local rules before buying.",
     near.length ? `nearMisses are over by ${NEAR_MISS_FT} ft or less. The designer quotes footprint changes free and decides whether each one works.` : null].filter(Boolean).join(" ");
   return out;
@@ -679,7 +753,7 @@ const PRIVACY = (origin) => page("Plan Finder privacy policy | Intertwine House 
 <h2>What we collect</h2>
 <p>The service does not ask for your name, email, address or payment details. The server receives a request from your AI assistant or a house description from the storefront search box. Please leave contact information and addresses out of the search box. The storefront uses Cloudflare Turnstile to verify each search.</p>
 <h2>How it is used and stored</h2>
-<p>For each MCP tool call the server records an anonymous count: which tool was used, the structured filters it was given (for example bedrooms, lot width or a feature such as elevator), which plans came back, and the general kind of assistant that asked (for example ChatGPT or Claude, read from the user agent of the request). MCP analytics omit free-text search terms, the changes a buyer lists for a change request, and IP addresses. The change request tool puts that list into a link to the store's form and returns it to your assistant; the server doesn't keep it or send it to anyone. The counts show which plans and features assistants ask about, and are kept for up to three months. Storefront search analytics record catalog-related search terms after privacy filtering, validated non-text filters, match counts and whether keyword fallback was used. Rejected and unrelated searches are counted without the query text. The rate limiter uses a temporary salted hash of the connection IP and a minute-based count. The server builds no profile of anyone. To answer, it reads the store's public product and FAQ pages and keeps a copy of that public catalog data for about 30 minutes.</p>
+<p>For each MCP tool call the server records an anonymous count: which tool was used, the structured filters it was given (for example bedrooms, lot width or a feature such as elevator), which plans came back, and the general kind of assistant that asked (for example ChatGPT or Claude, read from the user agent of the request). For a lot search it also records the town when the town is on a fixed list of coastal towns, and otherwise only the state; the town, district and state are never kept as typed. MCP analytics omit free-text search terms, the changes a buyer lists for a change request, and IP addresses. The change request tool puts that list into a link to the store's form and returns it to your assistant; the server doesn't keep it or send it to anyone. The counts show which plans and features assistants ask about, and are kept for up to three months. Storefront search analytics record catalog-related search terms after privacy filtering, validated non-text filters, match counts and whether keyword fallback was used. Rejected and unrelated searches are counted without the query text. The rate limiter uses a temporary salted hash of the connection IP and a minute-based count. The server builds no profile of anyone. To answer, it reads the store's public product and FAQ pages and keeps a copy of that public catalog data for about 30 minutes.</p>
 <h2>Hosting</h2>
 <p>The server runs on Cloudflare Workers. Like any web host, Cloudflare may process standard request information such as IP address, time and user agent to deliver and protect the service, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
 <h2>Sharing</h2>
@@ -735,12 +809,30 @@ function family(ua = "") {
   if (/curl|python|node|axios|go-http|undici|okhttp/.test(u)) return "script";
   return ua ? "other" : "none";
 }
+// 1.8.6: an allowlist. Only arguments in the tool's own input schema are kept, and only as values that cannot carry typed
+// text: a finite number, yes or no, a value from the schema's own list, a plan name from the catalog, or a town from the
+// fixed list in towns.js. Anything else is left out or recorded as "other".
+const ARG_SCHEMA = Object.fromEntries(TOOLS.map((t) => [t.name, t.inputSchema?.properties || {}]));
+function safeArg(tool, k, v) {
+  const p = ARG_SCHEMA[tool]?.[k];
+  if (!p || FREE_TEXT.has(k) || v === undefined || v === null || v === "") return undefined;
+  if (k === "town" || k === "district" || k === "state") return undefined;
+  if (p.type === "number" || p.type === "integer") { const x = typeof v === "number" ? v : typeof v === "string" && /^-?\d+(\.\d+)?$/.test(v.trim()) ? Number(v) : NaN; return Number.isFinite(x) ? String(x) : undefined; }
+  if (p.type === "boolean") return v === true || v === "true" ? "true" : v === false || v === "false" ? "false" : undefined;
+  const planName = (x) => (typeof x === "string" && findPlan(x)?.name) || "other";
+  if (p.type === "array") return Array.isArray(v) && p.items?.type === "string" && /^plans?$/.test(k) ? v.slice(0, 4).map(planName).join("|") : undefined;
+  if (p.type === "string") {
+    if (Array.isArray(p.enum)) return p.enum.find((e) => String(e).toLowerCase() === String(v).toLowerCase().trim()) ?? "other";
+    if (/^plan$|^name$/.test(k)) return planName(v);
+  }
+  return undefined;
+}
 export function usagePoint(msg, res, ua) {
   if (msg?.method !== "tools/call") return null;
-  const name = String(msg.params?.name || "unknown").slice(0, 40);
-  const args = msg.params?.arguments || {};
-  const filters = Object.entries(args).filter(([k, v]) => !FREE_TEXT.has(k) && v !== undefined && v !== null && typeof v !== "object")
-    .map(([k, v]) => `${k}=${String(v).slice(0, 40)}`).sort().join(";").slice(0, 400);
+  const asked = String(msg.params?.name || ""), name = ARG_SCHEMA[asked] ? asked : "unknown";
+  const args = msg.params?.arguments && typeof msg.params.arguments === "object" ? msg.params.arguments : {};
+  const region = name === "plans_for_lot" && typeof args.town === "string" ? regionLabel(args.town, typeof args.state === "string" ? args.state : undefined) : undefined;
+  const filters = [...Object.keys(args).map((k) => [k, safeArg(name, k, args[k])]).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}=${String(v).slice(0, 60)}`), ...(region ? [`town=${region}`] : [])].sort().join(";").slice(0, 400);
   const usedText = Object.keys(args).some((k) => FREE_TEXT.has(k) && args[k]);
   let plans = [], count = 0, error = 0;
   try {

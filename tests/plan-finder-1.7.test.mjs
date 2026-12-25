@@ -30,7 +30,7 @@ const names = (r) => r.plans.map((p) => p.name);
 const by = Object.fromEntries(PLANS.map((p) => [p.name, p]));
 
 // 1. Text: spelling of the same thing never changes the answer.
-const REVERSE = ["Casa Azul", "Haddie's Hideaway", "Haddie's Hideaway 2700R", "Haddie's Hideaway 2700R FLG", "Outer Banks Beach House"];
+const REVERSE = ["Casa Azul", "Haddie's Hideaway", "Haddie's Hideaway 2700R", "Haddie's Hideaway 2700R FLG", "Haddie's Hideaway 3000", "Outer Banks Beach House"];
 for (const t of ["reverse living", "reverse-living", "Reverse  Living house", "upside down house", "inverted floor plan"]) assert.deepEqual(names(await ask("search_plans", { text: t })), REVERSE, t);
 assert.ok(REVERSE.every((x) => by[x].features.includes("reverse living")), "the store's collection decides, not a mention in the copy");
 assert.deepEqual(names(await ask("search_plans", { feature: "reverse living" })).sort(), [...REVERSE].sort());

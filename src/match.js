@@ -146,6 +146,10 @@ const missingWords = (plan, text, live) => {
 const hasText = (text) => Boolean(text && (text.name || text.words.length || text.phrases.length || text.excluded.length));
 export { hasText };
 
+// Some plans are drawn with an extra bath as an option. "At least 4 baths" counts it, the way an optional bedroom counts.
+export const topBaths = (p) => p.bathrooms + (p.optionalBathrooms || 0);
+export const bathText = (p) => (p.optionalBathrooms ? `${p.bathrooms} to ${topBaths(p)} baths` : rooms(p.bathrooms, "bath"));
+
 // ---------- requirements: test, explain, measure ----------
 // `hard` marks the physical ones. A plan that misses a hard one is offered only when nothing else exists, and says so.
 export function requirements(a, text, live) {
@@ -158,7 +162,7 @@ export function requirements(a, text, live) {
   let x;
   if ((x = v("minBedrooms")) !== undefined) { const m = x; add("minBedrooms", `at least ${rooms(m, "bedroom")}`, false, (p) => p.bedrooms + (p.optionalBedrooms || 0) >= m, (p) => `${beds(p)}, you asked for at least ${m}`, (p) => under(p.bedrooms + (p.optionalBedrooms || 0), m)); }
   if ((x = v("maxBedrooms")) !== undefined) { const m = x; add("maxBedrooms", `no more than ${rooms(m, "bedroom")}`, false, (p) => p.bedrooms <= m, (p) => `${beds(p)}, you asked for no more than ${m}`, (p) => over(p.bedrooms, m)); }
-  if ((x = v("minBathrooms")) !== undefined) { const m = x; add("minBathrooms", `at least ${rooms(m, "bath")}`, false, (p) => p.bathrooms >= m, (p) => `${rooms(p.bathrooms, "bath")}, you asked for at least ${m}`, (p) => under(p.bathrooms, m)); }
+  if ((x = v("minBathrooms")) !== undefined) { const m = x; add("minBathrooms", `at least ${rooms(m, "bath")}`, false, (p) => topBaths(p) >= m, (p) => `${bathText(p)}, you asked for at least ${m}`, (p) => under(topBaths(p), m)); }
   if ((x = v("minSqFt")) !== undefined) { const m = x; add("minSqFt", `${commas(m)} heated sq ft or more`, false, (p) => p.heatedSqFt >= m, (p) => `${commas(p.heatedSqFt)} heated sq ft, ${commas(m - p.heatedSqFt)} under your minimum`, (p) => under(p.heatedSqFt, m)); }
   if ((x = v("maxSqFt")) !== undefined) { const m = x; add("maxSqFt", `${commas(m)} heated sq ft or less`, false, (p) => p.heatedSqFt <= m, (p) => `${commas(p.heatedSqFt)} heated sq ft, ${commas(p.heatedSqFt - m)} over your limit`, (p) => over(p.heatedSqFt, m)); }
   if ((x = v("stories")) !== undefined) { const m = x; add("stories", m === 1 ? "one story" : `${m} stories`, false, (p) => p.stories === m, (p) => `${p.stories === 1 ? "one story" : `${p.stories} stories`}, you asked for ${m}`, () => 0.1); }
@@ -206,7 +210,7 @@ export function whyPlan(p, a, text, live) {
   for (const ph of text?.phrases || []) if (COLLECTION_PHRASES.has(ph) && (p.features || []).includes(ph)) facts.push(`listed under ${ph}`);
   const need = num(a.minBedrooms);
   if (Number.isFinite(p.bedrooms)) facts.push(p.bedrooms === 0 ? "studio" : need !== undefined && p.bedrooms < need ? `${rooms(p.bedrooms, "bedroom")} plus ${p.optionalBedrooms} optional` : rooms(p.bedrooms, "bedroom"));
-  if (num(a.minBathrooms) !== undefined && Number.isFinite(p.bathrooms)) facts.push(rooms(p.bathrooms, "bath"));
+  if (num(a.minBathrooms) !== undefined && Number.isFinite(p.bathrooms)) facts.push(bathText(p));
   if (num(a.stories) !== undefined && p.stories) facts.push(p.stories === 1 ? "one story" : `${p.stories} stories`);
   if (Number.isFinite(p.heatedSqFt)) facts.push(`${commas(p.heatedSqFt)} heated sq ft`);
   if (num(a.maxWidthFt) !== undefined && Number.isFinite(p.widthFt)) facts.push(`${ft(p.widthFt)} wide`);
@@ -259,7 +263,7 @@ export function otherVersions(plan, plans) {
     const d = [];
     if (p.heatedSqFt !== plan.heatedSqFt) d.push(`${commas(p.heatedSqFt)} heated sq ft`);
     if (p.bedrooms !== plan.bedrooms || (p.optionalBedrooms || 0) !== (plan.optionalBedrooms || 0)) d.push(p.bedrooms === 0 ? "studio" : `${rooms(p.bedrooms, "bedroom")}${p.optionalBedrooms ? ` plus ${p.optionalBedrooms} optional` : ""}`);
-    if (p.bathrooms !== plan.bathrooms) d.push(rooms(p.bathrooms, "bath"));
+    if (p.bathrooms !== plan.bathrooms || topBaths(p) !== topBaths(plan)) d.push(bathText(p));
     if (p.widthFt !== plan.widthFt || p.depthFt !== plan.depthFt) d.push(`${ft(p.widthFt)} wide x ${ft(p.depthFt)} deep`);
     if (p.foundation !== plan.foundation) d.push(`${p.foundation} foundation`);
     if (p.elevator !== plan.elevator) d.push(p.elevator ? "elevator" : "no elevator on the listing");
