@@ -1,6 +1,6 @@
 {
  "name": "town_rules",
- "version": "2026-12-25.8",
+ "version": "2026-12-25.9",
  "read_date": "2026-12-25",
  "what_this_is": "Published zoning numbers for single-family lots in NC and SC beach towns and two Outer Banks counties. Each value was read on the date shown from the town's or county's own published code, and each entry links to that section. A first screen for Thallo and the Plan Finder. Not a zoning decision, not legal advice. Codes change, and overlay districts, HOA covenants, CAMA setbacks and flood maps are not in this file. Confirm every number with the town before buying or building. No engineer has reviewed any plan set.",
  "null_means": "The code read did not give this value, or it could not be confirmed there. It does not mean there is no rule.",
@@ -3200,7 +3200,7 @@
     "max_height_ft": 35,
     "height_measured_from": "The mean elevation of the finished grade of the building site, to the highest point of the roof (15.02.010). On new construction or renovations it may be measured from the top of the slab at the front entry (15.36.150).",
     "max_coverage_pct": 65,
-    "coverage_basis": "buildings, structures and impervious surfaces together",
+    "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground"
@@ -3216,9 +3216,10 @@
     "freeboard_ft": 1,
     "v_zone_notes": null,
     "source_url": "https://kurebeach.municipalcodeonline.com/book?type=ordinances#name=13.20.020_Definitions",
-    "section": "13.20.020"
+    "section": "13.20.020",
+    "fixed_minimum": "or at least 1 ft above the highest ground beside the building where the flood map gives no base flood elevation"
    },
-   "notes": "Front and corner side setbacks are both 20 ft in the RA-1 section (15.10.030). Chapter 15.36.060 separately says residential corner lots need at least 10 ft along the intersecting street in all zones; the 20 ft figure is the one stored. On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width.",
+   "notes": "Front and corner side setbacks are both 20 ft in the RA-1 section (15.10.030). Chapter 15.36.060 separately says residential corner lots need at least 10 ft along the intersecting street in all zones; the 20 ft figure is the one stored. On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width. The 65% limit does not apply to structures in the B-1 district or the established fire district (15.36.030); the section gives no other number for them. Where the two street lines of a corner lot are equal, the owner names the front when asking for the building permit. On a reversed corner lot the street side is at least 50% of the front setback required on the lots behind it (15.36.060). In a flood hazard area with no base flood elevation, the flood protection elevation is at least 1 ft above the highest adjacent grade (13.20.020).",
    "sources": [
     {
      "what": "Lot and setbacks",
@@ -3267,7 +3268,7 @@
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": null,
+   "buyer_note": "On a corner lot the shorter street side is the front. If the two are equal, you name the front when you ask for the building permit. A reversed corner lot can need more on the street side, at least half the front setback of the lots behind it.",
    "kept_out_of_answers": [],
    "code_text_through": null,
    "later_changes": null,
@@ -3318,7 +3319,7 @@
     "max_height_ft": 35,
     "height_measured_from": "The mean elevation of the finished grade of the building site, to the highest point of the roof (15.02.010). On new construction or renovations it may be measured from the top of the slab at the front entry (15.36.150).",
     "max_coverage_pct": 65,
-    "coverage_basis": "buildings, structures and impervious surfaces together",
+    "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground"
@@ -3334,9 +3335,10 @@
     "freeboard_ft": 1,
     "v_zone_notes": null,
     "source_url": "https://kurebeach.municipalcodeonline.com/book?type=ordinances#name=13.20.020_Definitions",
-    "section": "13.20.020"
+    "section": "13.20.020",
+    "fixed_minimum": "or at least 1 ft above the highest ground beside the building where the flood map gives no base flood elevation"
    },
-   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width.",
+   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width. The 65% limit does not apply to structures in the B-1 district or the established fire district (15.36.030); the section gives no other number for them. Where the two street lines of a corner lot are equal, the owner names the front when asking for the building permit. On a reversed corner lot the street side is at least 50% of the front setback required on the lots behind it (15.36.060). In a flood hazard area with no base flood elevation, the flood protection elevation is at least 1 ft above the highest adjacent grade (13.20.020).",
    "sources": [
     {
      "what": "Lot and setbacks",
@@ -3372,7 +3374,7 @@
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "On a corner lot the shorter street side is the front. If the two are equal, you name the front when you ask for the building permit. A reversed corner lot can need more on the street side, at least half the front setback of the lots behind it.",
    "kept_out_of_answers": [],
    "code_text_through": null,
    "later_changes": null,
@@ -3423,7 +3425,7 @@
     "max_height_ft": 35,
     "height_measured_from": "The mean elevation of the finished grade of the building site, to the highest point of the roof (15.02.010). On new construction or renovations it may be measured from the top of the slab at the front entry (15.36.150).",
     "max_coverage_pct": 65,
-    "coverage_basis": "buildings, structures and impervious surfaces together",
+    "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground"
@@ -3439,9 +3441,10 @@
     "freeboard_ft": 1,
     "v_zone_notes": null,
     "source_url": "https://kurebeach.municipalcodeonline.com/book?type=ordinances#name=13.20.020_Definitions",
-    "section": "13.20.020"
+    "section": "13.20.020",
+    "fixed_minimum": "or at least 1 ft above the highest ground beside the building where the flood map gives no base flood elevation"
    },
-   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width.",
+   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width. The 65% limit does not apply to structures in the B-1 district or the established fire district (15.36.030); the section gives no other number for them. Where the two street lines of a corner lot are equal, the owner names the front when asking for the building permit. On a reversed corner lot the street side is at least 50% of the front setback required on the lots behind it (15.36.060). In a flood hazard area with no base flood elevation, the flood protection elevation is at least 1 ft above the highest adjacent grade (13.20.020).",
    "sources": [
     {
      "what": "Lot and setbacks",
@@ -3477,7 +3480,7 @@
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "On a corner lot the shorter street side is the front. If the two are equal, you name the front when you ask for the building permit. A reversed corner lot can need more on the street side, at least half the front setback of the lots behind it.",
    "kept_out_of_answers": [],
    "code_text_through": null,
    "later_changes": null,
@@ -3528,7 +3531,7 @@
     "max_height_ft": 35,
     "height_measured_from": "The mean elevation of the finished grade of the building site, to the highest point of the roof (15.02.010). On new construction or renovations it may be measured from the top of the slab at the front entry (15.36.150).",
     "max_coverage_pct": 65,
-    "coverage_basis": "buildings, structures and impervious surfaces together",
+    "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground"
@@ -3544,9 +3547,10 @@
     "freeboard_ft": 1,
     "v_zone_notes": null,
     "source_url": "https://kurebeach.municipalcodeonline.com/book?type=ordinances#name=13.20.020_Definitions",
-    "section": "13.20.020"
+    "section": "13.20.020",
+    "fixed_minimum": "or at least 1 ft above the highest ground beside the building where the flood map gives no base flood elevation"
    },
-   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width.",
+   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width. The 65% limit does not apply to structures in the B-1 district or the established fire district (15.36.030); the section gives no other number for them. Where the two street lines of a corner lot are equal, the owner names the front when asking for the building permit. On a reversed corner lot the street side is at least 50% of the front setback required on the lots behind it (15.36.060). In a flood hazard area with no base flood elevation, the flood protection elevation is at least 1 ft above the highest adjacent grade (13.20.020).",
    "sources": [
     {
      "what": "Lot and setbacks",
@@ -3582,7 +3586,7 @@
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "On a corner lot the shorter street side is the front. If the two are equal, you name the front when you ask for the building permit. A reversed corner lot can need more on the street side, at least half the front setback of the lots behind it.",
    "kept_out_of_answers": [],
    "code_text_through": null,
    "later_changes": null,
@@ -3633,7 +3637,7 @@
     "max_height_ft": 35,
     "height_measured_from": "The mean elevation of the finished grade of the building site, to the highest point of the roof (15.02.010). On new construction or renovations it may be measured from the top of the slab at the front entry (15.36.150).",
     "max_coverage_pct": 65,
-    "coverage_basis": "buildings, structures and impervious surfaces together",
+    "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground"
@@ -3649,9 +3653,10 @@
     "freeboard_ft": 1,
     "v_zone_notes": null,
     "source_url": "https://kurebeach.municipalcodeonline.com/book?type=ordinances#name=13.20.020_Definitions",
-    "section": "13.20.020"
+    "section": "13.20.020",
+    "fixed_minimum": "or at least 1 ft above the highest ground beside the building where the flood map gives no base flood elevation"
    },
-   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width.",
+   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width. The 65% limit does not apply to structures in the B-1 district or the established fire district (15.36.030); the section gives no other number for them. Where the two street lines of a corner lot are equal, the owner names the front when asking for the building permit. On a reversed corner lot the street side is at least 50% of the front setback required on the lots behind it (15.36.060). In a flood hazard area with no base flood elevation, the flood protection elevation is at least 1 ft above the highest adjacent grade (13.20.020).",
    "sources": [
     {
      "what": "Lot and setbacks",
@@ -3687,7 +3692,7 @@
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "On a corner lot the shorter street side is the front. If the two are equal, you name the front when you ask for the building permit. A reversed corner lot can need more on the street side, at least half the front setback of the lots behind it.",
    "kept_out_of_answers": [],
    "code_text_through": null,
    "later_changes": null,
@@ -3738,7 +3743,7 @@
     "max_height_ft": 35,
     "height_measured_from": "The mean elevation of the finished grade of the building site, to the highest point of the roof (15.02.010). On new construction or renovations it may be measured from the top of the slab at the front entry (15.36.150).",
     "max_coverage_pct": 65,
-    "coverage_basis": "buildings, structures and impervious surfaces together",
+    "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground"
@@ -3754,9 +3759,10 @@
     "freeboard_ft": 1,
     "v_zone_notes": null,
     "source_url": "https://kurebeach.municipalcodeonline.com/book?type=ordinances#name=13.20.020_Definitions",
-    "section": "13.20.020"
+    "section": "13.20.020",
+    "fixed_minimum": "or at least 1 ft above the highest ground beside the building where the flood map gives no base flood elevation"
    },
-   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width.",
+   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width. The 65% limit does not apply to structures in the B-1 district or the established fire district (15.36.030); the section gives no other number for them. Where the two street lines of a corner lot are equal, the owner names the front when asking for the building permit. On a reversed corner lot the street side is at least 50% of the front setback required on the lots behind it (15.36.060). In a flood hazard area with no base flood elevation, the flood protection elevation is at least 1 ft above the highest adjacent grade (13.20.020).",
    "sources": [
     {
      "what": "Lot and setbacks",
@@ -3792,7 +3798,7 @@
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "On a corner lot the shorter street side is the front. If the two are equal, you name the front when you ask for the building permit. A reversed corner lot can need more on the street side, at least half the front setback of the lots behind it.",
    "kept_out_of_answers": [],
    "code_text_through": null,
    "later_changes": null,
@@ -3843,7 +3849,7 @@
     "max_height_ft": 35,
     "height_measured_from": "The mean elevation of the finished grade of the building site, to the highest point of the roof (15.02.010). On new construction or renovations it may be measured from the top of the slab at the front entry (15.36.150).",
     "max_coverage_pct": 65,
-    "coverage_basis": "buildings, structures and impervious surfaces together",
+    "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground"
@@ -3859,9 +3865,10 @@
     "freeboard_ft": 1,
     "v_zone_notes": null,
     "source_url": "https://kurebeach.municipalcodeonline.com/book?type=ordinances#name=13.20.020_Definitions",
-    "section": "13.20.020"
+    "section": "13.20.020",
+    "fixed_minimum": "or at least 1 ft above the highest ground beside the building where the flood map gives no base flood elevation"
    },
-   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width.",
+   "notes": "The street side of a corner lot needs at least 10 ft (15.36.060). On a corner lot the shorter street side is the front. Impervious surface in a residential side yard is capped at 15% of that yard. Eaves, steps and similar features may reach 18 in. into a required yard; carports and porches may not (15.36.100). Lot width is the mean width. The 65% limit does not apply to structures in the B-1 district or the established fire district (15.36.030); the section gives no other number for them. Where the two street lines of a corner lot are equal, the owner names the front when asking for the building permit. On a reversed corner lot the street side is at least 50% of the front setback required on the lots behind it (15.36.060). In a flood hazard area with no base flood elevation, the flood protection elevation is at least 1 ft above the highest adjacent grade (13.20.020).",
    "sources": [
     {
      "what": "Lot and setbacks",
@@ -3897,7 +3904,7 @@
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "On a corner lot the shorter street side is the front. If the two are equal, you name the front when you ask for the building permit. A reversed corner lot can need more on the street side, at least half the front setback of the lots behind it.",
    "kept_out_of_answers": [],
    "code_text_through": null,
    "later_changes": null,

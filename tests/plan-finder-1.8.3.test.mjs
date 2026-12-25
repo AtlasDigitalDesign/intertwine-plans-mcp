@@ -51,7 +51,7 @@ for (const t of RULES.towns) {
   for (const k of ["front_ft", "side_ft", "rear_ft", "max_height_ft"]) assert.ok(t.main_house[k] === null || typeof t.main_house[k] === "number", `${t.id} ${k}`);
 }
 assert.ok(!/\u2014/.test(JSON.stringify(RULES)), "no em dashes in the rules");
-assert.equal(RULES.version, "2026-12-25.8");
+assert.equal(RULES.version, "2026-12-25.9");
 for (const t of RULES.towns) {
   assert.match(t.source_url, /^https:\/\/(library\.municode\.com|codelibrary\.amlegal\.com|kurebeach\.municipalcodeonline\.com|currituckcountync\.gov)\//, `${t.id} links to the town's code`);
   assert.equal(t.check.status, "read_in_official_code", t.id); assert.equal(t.check.checked_date, "2026-12-25", t.id);
@@ -201,7 +201,7 @@ assert.ok(PLANS.filter((p) => p.widthFt <= 40 + 5 / 12 + TOL && p.depthFt <= 65 
 for (const p of PLANS) { const own = forLot({ lotWidthFt: p.widthFt, lotDepthFt: p.depthFt, sideSetbackFt: 0, frontSetbackFt: 0, rearSetbackFt: 0, limit: 25 }, null); assert.ok(!(own.nearMisses || []).some((x) => x.name === p.name), `${p.name} fits a lot of its own size`); }
 // The lot fit link carries the raised-foundation filter, and the answer says what it does not carry.
 const filt = await lot({ lotWidthFt: 50, lotDepthFt: 100, elevated: true, minBedrooms: 4 }), open = await lot({ lotWidthFt: 50, lotDepthFt: 100 });
-assert.ok(filt.matches < open.matches); assert.match(filt.lotFitPage, /[?&]fz=a(&|$)/); assert.ok(!/[?&]fz=/.test(open.lotFitPage));
+assert.ok(filt.matches < open.matches); assert.match(filt.lotFitPage, /[?&]fd=raised(&|$)/); assert.ok(!/[?&]fz=/.test(open.lotFitPage));
 assert.match(filt.lotFitPageNote, /not the bedroom filter/); assert.ok(!("lotFitPageNote" in open));
 // Analytics: the town on file by name, a place-shaped name for a town that is not, and never an address or other typed text.
 const pt = (args) => usagePoint({ method: "tools/call", params: { name: "plans_for_lot", arguments: args } }, { result: { content: [{ text: "{}" }] } }, "x").blobs[1];
@@ -471,8 +471,23 @@ console.warn = warn;
   assert.equal(at({ lotWidthFt: 120, lotDepthFt: 120, town: "Wrightsville Beach", state: "NC", district: "R-1" }).setbacksUsed.sideFt, 15);
   // The link says which setbacks the buyer gave, and nothing more.
   const ty = (o) => new URL(at(o).lotFitPage).searchParams.get("ty");
-  assert.equal(ty({ lotWidthFt: 60, lotDepthFt: 125, town: "Oak Island", state: "NC" }), "0"); assert.equal(ty({ lotWidthFt: 60, lotDepthFt: 125, town: "Oak Island", state: "NC", district: "R-7" }), "0"); assert.equal(ty({ lotWidthFt: 60, lotDepthFt: 125, sideSetbackFt: 9 }), "s"); assert.equal(ty({ lotWidthFt: 60, lotDepthFt: 125, sideSetbackFt: 9, frontSetbackFt: 20, rearSetbackFt: 15, cornerLot: true, streetSideSetbackFt: 12 }), "f.r.s.ss"); assert.equal(ty({ lotWidthFt: 60, frontSetbackFt: 25 }), "0"); }
+  assert.equal(ty({ lotWidthFt: 60, lotDepthFt: 125, town: "Oak Island", state: "NC" }), "0"); assert.equal(ty({ lotWidthFt: 60, lotDepthFt: 125, town: "Oak Island", state: "NC", district: "R-7" }), "0"); assert.equal(ty({ lotWidthFt: 60, lotDepthFt: 125, sideSetbackFt: 9 }), "s"); assert.equal(ty({ lotWidthFt: 60, lotDepthFt: 125, sideSetbackFt: 9, frontSetbackFt: 20, rearSetbackFt: 15, cornerLot: true, streetSideSetbackFt: 12 }), "f.r.s.ss"); assert.equal(ty({ lotWidthFt: 60, frontSetbackFt: 25 }), "f"); }
+// 1.8.10, after the Codex review of the live server: the front and rear with no depth, raised plans without a flood zone, the street side the
+// buyer gave, the no-room message on a corner lot, and the Kure Beach exceptions.
+{ const at = (o) => forLot({ limit: 25, ...o }, null), q = (r) => new URL(r.lotFitPage).searchParams, oak = { lotWidthFt: 60, town: "Oak Island", state: "NC", district: "R-7" };
+  for (const [o, f, r, ty] of [[{ frontSetbackFt: 35, rearSetbackFt: 30 }, "35", "30", "f.r"], [{ frontSetbackFt: 35 }, "35", null, "f"], [{ rearSetbackFt: 30 }, null, "30", "r"], [{ frontSetbackFt: 0 }, "0", null, "f"], [{ frontSetbackFt: 25, rearSetbackFt: 20 }, "25", "20", "f.r"], [{}, null, null, "0"]]) {
+    const x = at({ ...oak, ...o }), p = q(x); assert.equal(p.get("f"), f); assert.equal(p.get("r"), r); assert.equal(p.get("ty"), ty); assert.equal(p.get("d"), null); assert.match(x.buildableArea, /depth not checked/); assert.equal(/Only the width was checked/.test(x.note), ty !== "0"); assert.equal(x.setbacksUsed.frontFt, undefined); check(SCHEMAS.plans_for_lot, JSON.parse(JSON.stringify(x)), "width only"); }
+  assert.equal(at({ ...oak, lotDepthFt: 125, frontSetbackFt: 35, rearSetbackFt: 30 }).matches, 24);
+  const up = at({ lotWidthFt: 50, lotDepthFt: 100, elevated: true, town: "Topsail Beach", state: "NC", district: "R-1" }); assert.equal(q(up).get("fd"), "raised"); assert.equal(q(up).get("fz"), null);
+  const kh = { lotWidthFt: 60, lotDepthFt: 150, cornerLot: true, minBedrooms: 5, town: "Kitty Hawk", state: "NC", district: "BR-1" }, bi = (o) => at({ ...kh, ...o }).plans.find((p) => p.name === "Blue Isle");
+  assert.match(bi({ streetSideSetbackFt: 5 }).setbackNote, /each side 15 ft, and this plan was checked with that on the side away from the street\..*The street side was checked at the 5 ft the buyer gave\. Ask the town what the street side needs\./);
+  assert.match(at({ ...kh, streetSideSetbackFt: 5 }).note, /The setbacks the buyer gave were used for every plan as given/);
+  assert.match(bi({ lotWidthFt: 70, streetSideSetbackFt: 15 }).setbackNote, /and this plan was checked with that\. Ask/);
+  assert.match(bi({ sideSetbackFt: 15, streetSideSetbackFt: 5 }).setbackNote, /^At 3,699 heated sq ft the town asks for each side 15 ft\. The street side was checked at the 5 ft/);
+  assert.match(at({ ...oak, lotWidthFt: 17, lotDepthFt: 160, cornerLot: true }).error, /side 8 ft, street side 10 ft, front 25 ft/); assert.match(at({ lotWidthFt: 9 }).error, /side 5 ft each/);
+  assert.match(at({ ...oak, lotDepthFt: 125, streetSideSetbackFt: 12 }).note, /streetSideSetbackFt was not used, because cornerLot is not set/);
+  for (const d of ["RA-1", "RA-1A", "RA-2", "RA-2A", "RA-3", "RA-3A", "RA-4"]) { const t = at({ lotWidthFt: 50, lotDepthFt: 100, town: "Kure Beach", state: "NC", district: d }).townRules; assert.match(t.coverageBasis, /fire district are excepted/); assert.match(t.floodMinimum, /at least 1 ft above the highest ground/); assert.match(t.notes, /15\.36\.030.*50% of the front setback.*15\.36\.060/); assert.equal(t.setbacks.cornerSideFt, d === "RA-1" ? 20 : 10); } }
 // The LobeHub manifest repeats every tool's description and inputs; keep it in step.
 { const { readFileSync } = await import("node:fs"); const l = JSON.parse(readFileSync(new URL("../lhm.plugin.json", import.meta.url), "utf8")); const tl = (await handle({ jsonrpc: "2.0", id: 1, method: "tools/list" })).result.tools;
   for (const x of tl) { const y = l.tools.find((q) => q.name === x.name); assert.ok(y, x.name); assert.equal(y.description, x.description, `lhm.plugin.json ${x.name}`); assert.deepEqual(y.inputSchema || y.parameters, x.inputSchema, x.name); } }
-console.log("1.8.3 THROUGH 1.8.9 TOWN TESTS PASSED");
+console.log("1.8.3 THROUGH 1.8.10 TOWN TESTS PASSED");

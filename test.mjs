@@ -73,7 +73,7 @@ _setLive(live);
 const post = (body) => worker.fetch(new Request("https://x/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 const tl = await (await post({ jsonrpc: "2.0", id: 1, method: "tools/list" })).json();
 assert.equal(tl.result.tools.length, 8);
-const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.8.9"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
+const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.8.10"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
 const card2 = await (await worker.fetch(new Request("https://x/mcp/server-card"))).json(); assert.deepEqual(card2, card);
 console.log("ALL TESTS PASSED");
 const gj = await (await worker.fetch(new Request("https://x/mcp/.well-known/glama.json"))).json();

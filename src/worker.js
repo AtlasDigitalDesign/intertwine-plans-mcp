@@ -18,7 +18,7 @@ import { readTextFilter, textHit, hasText, requirements, closestPlans, whatBlock
 export { SearchBudget };
 
 const SITE = "https://intertwinehouseplans.com";
-const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.9",
+const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.10",
   icons: [{ src: "https://agents.intertwinehouseplans.com/icon.png", mimeType: "image/png", sizes: ["256x256"] }] };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
@@ -533,11 +533,14 @@ export function forLot(a, live) {
   const setbacksUsed = { ...used, assumed, ...(fromTown.length ? { fromTown } : {}) };
   const { maxDepthFt: bd } = lotBounds({ lotWidthFt: W, lotDepthFt: D, sideSetbackFt: used.sideFt, frontSetbackFt: used.frontFt, rearSetbackFt: used.rearFt });
   const bw = W - used.sideFt - (corner ? used.streetSideFt : used.sideFt);
-  const page = new URLSearchParams({ w: String(W), ...(deep ? { d: String(D), f: String(used.frontFt), r: String(used.rearFt) } : {}), s: String(used.sideFt), ...(corner ? { c: "1", ss: String(used.streetSideFt) } : {}), ...(a.elevated === true ? { fz: "a" } : {}), ...(applied ? { tn: applied.entry.id } : town?.found ? { tn: town.all[0].id.split(".")[0] } : {}),
+  // 1.8.10: a front or rear setback the buyer gave goes in the link even with no depth, and raised plans are asked for by foundation (fd=raised).
+  // A request for a raised house says nothing about the flood zone, so the link no longer sets one.
+  const front = deep ? used.frontFt : given.frontFt, rear = deep ? used.rearFt : given.rearFt;
+  const page = new URLSearchParams({ w: String(W), ...(deep ? { d: String(D) } : {}), ...(front !== undefined ? { f: String(front) } : {}), ...(rear !== undefined ? { r: String(rear) } : {}), s: String(used.sideFt), ...(corner ? { c: "1", ss: String(used.streetSideFt) } : {}), ...(a.elevated === true ? { fd: "raised" } : {}), ...(applied ? { tn: applied.entry.id } : town?.found ? { tn: town.all[0].id.split(".")[0] } : {}),
     // 1.8.9: which setbacks the buyer gave, so the page can fill the others from the town picked there. The rest are the town's or assumed.
-    ty: [["f", "frontFt"], ["r", "rearFt"], ["s", "sideFt"], ["ss", "streetSideFt"]].filter(([k, u]) => given[u] !== undefined && used[u] !== undefined && (deep || k === "s" || k === "ss")).map(([k]) => k).join(".") || "0" });
+    ty: [["f", "frontFt"], ["r", "rearFt"], ["s", "sideFt"], ["ss", "streetSideFt"]].filter(([, u]) => given[u] !== undefined).map(([k]) => k).join(".") || "0" });
   const lotFitPage = link(`${SITE}/pages/lot-fit?${page}`);
-  if (bw <= 0 || bd <= 0) return { error: `The setbacks (side ${used.sideFt} ft each${deep ? `, front ${used.frontFt} ft, rear ${used.rearFt} ft` : ""}) leave nothing to build on for that lot. Check the lot size and setbacks. ${lotFitPage}` };
+  if (bw <= 0 || bd <= 0) return { error: `The setbacks (${corner ? `side ${used.sideFt} ft, street side ${used.streetSideFt} ft` : `side ${used.sideFt} ft each`}${deep ? `, front ${used.frontFt} ft, rear ${used.rearFt} ft` : ""}) leave nothing to build on for that lot. Check the lot size and setbacks. ${lotFitPage}` };
   const site = { elevated: a.elevated === true ? true : undefined, minBedrooms: a.minBedrooms };
   const bySize = (x, y) => y.heatedSqFt - x.heatedSqFt;
   // 1.8.9: some towns ask for more setback on a larger house. need(p) has the setbacks a plan is checked with, never less than the lot's,
@@ -548,7 +551,8 @@ export function forLot(a, live) {
   const bdOf = (p) => { const x = need(p); return deep ? D - x.frontFt - x.rearFt : bd; };
   const fit = (w, d) => search({ maxWidthFt: w + FIT_TOL, maxDepthFt: deep ? d + FIT_TOL : undefined, ...site }, live).filter((p) => p.widthFt <= bwOf(p) + (w - bw) + FIT_TOL && (!deep || p.depthFt <= bdOf(p) + (d - bd) + FIT_TOL));
   const lacks = (p) => (tm ? Object.fromEntries(Object.entries(sizeSetbacks(tm, p, W)).filter(([k, v]) => given[k] !== undefined && used[k] !== undefined && v > given[k] + 0.01).map(([k, v]) => [k, { asks: v, gave: given[k] }])) : {});
-  const size = (p) => { const x = applied ? setbackNote(p, applied.entry, more(p), lacks(p)) : undefined; return x ? { setbackNote: x } : {}; };
+  const streetShort = (p) => { const v = corner && tm && given.streetSideFt !== undefined ? sizeSetbacks(tm, p, W).sideFt : undefined; return v !== undefined && given.streetSideFt < v - 0.01 ? { asks: v, gave: given.streetSideFt } : null; };
+  const size = (p) => { const x = applied ? setbackNote(p, applied.entry, more(p), lacks(p), streetShort(p)) : undefined; return x ? { setbackNote: x } : {}; };
   const r = fit(bw, bd).sort(bySize);
   const spare = (x) => (x < 1 / 24 ? "no" : `${ft(x)} of`);
   const why = (p) => `${ft(p.widthFt)} wide${deep ? ` x ${ft(p.depthFt)} deep` : ""}, with ${spare(bwOf(p) - p.widthFt)} width${deep ? ` and ${spare(bdOf(p) - p.depthFt)} depth` : ""} to spare inside the setbacks.`;
@@ -589,11 +593,13 @@ export function forLot(a, live) {
     town && !town.found && !town.stateMismatch && !town.stateUnread && !town.stateConflict ? `No rules are on file for ${town.asked}.` : null,
     applied && town.stateAssumed ? `No state was given; these are the numbers for ${town.entry.town}, ${town.stateAssumed}.` : null,
     applied && out.townRules.lotAreaRule ? out.townRules.lotAreaRule : null,
-    applied && tm.size_rule ? gv(`In ${town.entry.town} ${town.entry.district} the setbacks grow with the size of the house, and the town's numbers above are for the smallest size. ${["sideFt", "frontFt", "rearFt"].some((k) => given[k] !== undefined) ? "The setbacks the buyer gave were used for every plan as given, and setbackNote marks each plan whose size asks for more" : "Each larger plan was checked at the ones for its size, and setbackNote has them"}. Tell the buyer.`, on) : null,
+    applied && tm.size_rule ? gv(`In ${town.entry.town} ${town.entry.district} the setbacks grow with the size of the house, and the town's numbers above are for the smallest size. ${["sideFt", "frontFt", "rearFt", "streetSideFt"].some((k) => given[k] !== undefined) ? "The setbacks the buyer gave were used for every plan as given, and setbackNote marks each plan whose size asks for more" : "Each larger plan was checked at the ones for its size, and setbackNote has them"}. Tell the buyer.`, on) : null,
     applied && tm.side_step_rule && W >= tm.side_step_rule.from_width_ft + tm.side_step_rule.every_ft && given.sideFt === undefined ? `${town.entry.town} adds ${tm.side_step_rule.add_ft} ft to each side for each additional ${tm.side_step_rule.every_ft} ft of frontage and does not say where the count starts; this check counted from the ${tm.side_step_rule.from_width_ft} ft minimum lot width. Ask the town.` : null,
     applied && tm.side_total_rule && given.sideFt === undefined ? `${town.entry.town} sets a combined total for the two side setbacks; this check split it evenly, ${used.sideFt} ft each side.` : null,
     applied && !corner && tm.corner_side_ft != null ? `On a corner lot ${town.entry.town} asks for ${tm.corner_side_ft} ft on the street side; this check used ${used.sideFt} ft on both sides. Set cornerLot if this is a corner lot.` : null,
     corner ? `Corner lot: ${used.streetSideFt} ft on the street side and ${used.sideFt} ft on the other side.` : null,
+    !deep && (given.frontFt !== undefined || given.rearFt !== undefined) ? "Only the width was checked. The front and rear setbacks given need lotDepthFt; the lot fit page link carries them." : null,
+    !corner && n(a.streetSideSetbackFt) !== undefined ? "streetSideSetbackFt was not used, because cornerLot is not set." : null,
     assumed.length ? `The ${assumed.join(", ").replace(/, (?=[^,]*$)/, " and ")} setback${assumed.length > 1 ? "s are" : " is"} assumed, not the buyer's; ask for the real ones from the zoning office.` : null,
     covers ? gv(`${covers} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit the setbacks could cover more of this lot than the town allows, by width times depth (coverageNote has the numbers). Tell the buyer to check coverage before choosing one.`, on) : null,
     tight.length ? `${tight.length} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit ${tight.length === 1 ? "has" : "have"} garage doors on the side and less than ${TURN_IN_FT} ft beside the house on this lot for cars to turn in; tell the buyer (garageNote has the room for each).` : null,

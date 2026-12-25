@@ -153,7 +153,8 @@ export function sizeSetbacks(m, plan, lotWidthFt) {
   return Object.fromEntries(Object.entries({ frontFt: x.front_ft, rearFt: x.rear_ft, sideFt: x.add_side_ft != null ? (base ?? 0) + x.add_side_ft : x.side_ft }).filter(([, v]) => v != null));
 }
 // The line for a plan whose size changes its setbacks. "applied" holds the ones this check used, so a setback the buyer gave is not listed.
-export function setbackNote(plan, entry, applied, short = {}) {
+// 1.8.10: "street" is set on a corner lot where the buyer's own street side is less than the side this size needs: { asks, gave }.
+export function setbackNote(plan, entry, applied, short = {}, street = null) {
   const q = entry?.main_house.size_rule;
   if (!q) return undefined;
   const a = sizeOf(q, plan), sq = (x) => x.toLocaleString("en-US"), kind = q.basis === "total" ? "total" : "heated";
@@ -162,8 +163,10 @@ export function setbackNote(plan, entry, applied, short = {}) {
   const big = q.max_sqft != null && a > q.max_sqft ? `The largest house the town allows in ${entry.district} is ${sq(q.max_sqft)} sq ft, and this plan lists ${sq(a)} ${kind}.` : "";
   // A setback the buyer gave is used as given; where the plan's size asks for more, the note says so.
   const low = [["front", short.frontFt], ["rear", short.rearFt], ["each side", short.sideFt]].filter(([, v]) => v).map(([k, v]) => `${k} ${v.asks} ft where the buyer gave ${v.gave} ft`);
-  if (!bits.length && !big && !low.length) return undefined;
-  return gv([low.length ? `At ${sq(a)} ${kind} sq ft the town asks for ${low.join(", ")}. This plan was checked with the buyer's number, so it may not fit. Ask the town how it counts the size of a house.` : "", bits.length ? `At ${sq(a)} ${kind} sq ft the town asks for ${bits.join(", ")}, and this plan was checked with that. Ask the town how it counts the size of a house.` : "", big].filter(Boolean).join(" "), entry);
+  if (!bits.length && !big && !low.length && !street) return undefined;
+  const corner = street ? ` The street side was checked at the ${street.gave} ft the buyer gave. Ask the town what the street side needs.` : "";
+  const alone = street && !bits.length && !low.length ? `At ${sq(a)} ${kind} sq ft the town asks for each side ${street.asks} ft.` : "";
+  return gv([low.length ? `At ${sq(a)} ${kind} sq ft the town asks for ${low.join(", ")}. This plan was checked with the buyer's number, so it may not fit. Ask the town how it counts the size of a house.` : "", bits.length ? `At ${sq(a)} ${kind} sq ft the town asks for ${bits.join(", ")}, and this plan was checked with that${street && applied.sideFt != null ? " on the side away from the street" : ""}. Ask the town how it counts the size of a house.` : "", alone, corner.trim(), big].filter(Boolean).join(" "), entry);
 }
 const sizeWords = (q) => q && q.tiers.map((x) => `${x.over_sqft != null ? "over " + x.over_sqft.toLocaleString("en-US") : x.from_sqft.toLocaleString("en-US") + " or more"} sq ft (${q.basis}): ${[x.front_ft != null ? `front ${x.front_ft} ft` : "", x.rear_ft != null ? `rear ${x.rear_ft} ft` : "", x.side_ft != null ? `each side ${x.side_ft} ft` : "", x.add_side_ft != null ? `${x.add_side_ft} ft more on each side` : "", x.coverage_pct != null ? `coverage ${x.coverage_pct}%` : ""].filter(Boolean).join(", ")}`).join("; ") + (q.max_sqft != null ? `; largest house ${q.max_sqft.toLocaleString("en-US")} sq ft` : "");
 // The rear setback. A number, or a share of the lot depth up to a maximum (Nags Head, Kill Devil Hills, Topsail Beach R-2).
