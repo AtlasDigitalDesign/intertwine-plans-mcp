@@ -13,12 +13,12 @@ import { prepareChange, comparePlans } from "./shop-tools.js";
 import { SCHEMAS } from "./schemas.js";
 import { listPrompts, getPrompt } from "./prompts.js";
 import { SIDE_GARAGE, sideEntryOnly } from "./families.js";
-import { findTownRule, sideFromRule, rearFromRule, heightNote, coverageNote, setbackNote, sizeSetbacks, townReport, regionLabel, forArea, gv } from "./towns.js";
+import { findTownRule, sideFromRule, rearFromRule, heightNote, coverageNote, setbackNote, smallNote, largeNote, maxHouseSqFt, sizeSetbacks, townReport, regionLabel, forArea, gv } from "./towns.js";
 import { readTextFilter, textHit, hasText, requirements, closestPlans, whatBlocks, whyPlan, lookUpPlan, otherVersions, wordsUnknown, ft, topBaths } from "./match.js";
 export { SearchBudget };
 
 const SITE = "https://intertwinehouseplans.com";
-const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.10",
+const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.12",
   icons: [{ src: "https://agents.intertwinehouseplans.com/icon.png", mimeType: "image/png", sizes: ["256x256"] }] };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
@@ -552,7 +552,7 @@ export function forLot(a, live) {
   const fit = (w, d) => search({ maxWidthFt: w + FIT_TOL, maxDepthFt: deep ? d + FIT_TOL : undefined, ...site }, live).filter((p) => p.widthFt <= bwOf(p) + (w - bw) + FIT_TOL && (!deep || p.depthFt <= bdOf(p) + (d - bd) + FIT_TOL));
   const lacks = (p) => (tm ? Object.fromEntries(Object.entries(sizeSetbacks(tm, p, W)).filter(([k, v]) => given[k] !== undefined && used[k] !== undefined && v > given[k] + 0.01).map(([k, v]) => [k, { asks: v, gave: given[k] }])) : {});
   const streetShort = (p) => { const v = corner && tm && given.streetSideFt !== undefined ? sizeSetbacks(tm, p, W).sideFt : undefined; return v !== undefined && given.streetSideFt < v - 0.01 ? { asks: v, gave: given.streetSideFt } : null; };
-  const size = (p) => { const x = applied ? setbackNote(p, applied.entry, more(p), lacks(p), streetShort(p)) : undefined; return x ? { setbackNote: x } : {}; };
+  const size = (p) => { const x = applied ? setbackNote(p, applied.entry, more(p), lacks(p), streetShort(p)) : undefined, y = applied ? largeNote(p, applied.entry, W, D) || smallNote(p, applied.entry) : undefined; return { ...(x ? { setbackNote: x } : {}), ...(y ? { houseSizeNote: y } : {}) }; };
   const r = fit(bw, bd).sort(bySize);
   const spare = (x) => (x < 1 / 24 ? "no" : `${ft(x)} of`);
   const why = (p) => `${ft(p.widthFt)} wide${deep ? ` x ${ft(p.depthFt)} deep` : ""}, with ${spare(bwOf(p) - p.widthFt)} width${deep ? ` and ${spare(bdOf(p) - p.depthFt)} depth` : ""} to spare inside the setbacks.`;
@@ -566,9 +566,11 @@ export function forLot(a, live) {
   // 1.8.8: on small lots the coverage limit is often tighter than the setbacks, so each plan is compared with it too.
   const cover = (p) => { const x = applied && deep ? coverageNote(p, applied.entry, W, D) : undefined; return x ? { coverageNote: x } : {}; };
   const covers = applied && deep ? r.filter((p) => cover(p).coverageNote).length : 0;
+  const large = applied ? r.filter((p) => largeNote(p, applied.entry, W, D)).length : 0;
+  const small = applied ? r.filter((p) => smallNote(p, applied.entry)).length : 0;
   const tight = corner ? [] : r.filter((p) => sideGarage(p, live) && beside(p) < TURN_IN_FT);
   // 1.8.8: plans with nothing to check come first, so a short list is not all plans with a height, coverage or garage question.
-  const marked = (p) => ((applied && heightNote(p, applied.entry)) || cover(p).coverageNote || size(p).setbackNote || (!corner && sideGarage(p, live) && beside(p) < TURN_IN_FT) ? 1 : 0);
+  const marked = (p) => ((applied && heightNote(p, applied.entry)) || cover(p).coverageNote || size(p).setbackNote || size(p).houseSizeNote || (!corner && sideGarage(p, live) && beside(p) < TURN_IN_FT) ? 1 : 0);
   const clear = r.filter((p) => !marked(p)).length;
   const listed = [...r].sort((x, y) => marked(x) - marked(y) || bySize(x, y));
   const out = { buildableArea: deep ? `${ft(bw)} wide x ${ft(bd)} deep` : `${ft(bw)} wide (depth not checked)`, setbacksUsed, matches: r.length, plans: listed.slice(0, lim(a.limit)).map((p) => { const tall = applied ? heightNote(p, applied.entry) : undefined; return { ...brief(p, live, why(p)), ...size(p), ...(tall ? { heightNote: tall } : {}), ...cover(p), ...garage(p) }; }) };
@@ -601,9 +603,11 @@ export function forLot(a, live) {
     !deep && (given.frontFt !== undefined || given.rearFt !== undefined) ? "Only the width was checked. The front and rear setbacks given need lotDepthFt; the lot fit page link carries them." : null,
     !corner && n(a.streetSideSetbackFt) !== undefined ? "streetSideSetbackFt was not used, because cornerLot is not set." : null,
     assumed.length ? `The ${assumed.join(", ").replace(/, (?=[^,]*$)/, " and ")} setback${assumed.length > 1 ? "s are" : " is"} assumed, not the buyer's; ask for the real ones from the zoning office.` : null,
-    covers ? gv(`${covers} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit the setbacks could cover more of this lot than the town allows, by width times depth (coverageNote has the numbers). Tell the buyer to check coverage before choosing one.`, on) : null,
+    covers ? gv(`${covers} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit the setbacks could cover more of this lot than the town allows${tm.coverage_condition ? ", if the limit applies here" : ""}, by width times depth (coverageNote has the numbers). Tell the buyer to check coverage before choosing one.`, on) : null,
+    large ? gv(`${large} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit the setbacks ${large === 1 ? "is" : "are"} larger than the largest house the town allows on a lot this size, ${maxHouseSqFt(tm, W, D).toLocaleString("en-US")} sq ft (houseSizeNote). Tell the buyer to ask the town before choosing one.`, on) : null,
+    small ? gv(`${small} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit the setbacks ${small === 1 ? "is" : "are"} smaller than the smallest house the town's code lists, ${tm.min_house_sqft.toLocaleString("en-US")} sq ft (houseSizeNote). Tell the buyer to ask the town whether that applies to the lot.`, on) : null,
     tight.length ? `${tight.length} of the ${r.length} plan${r.length === 1 ? "" : "s"} that fit ${tight.length === 1 ? "has" : "have"} garage doors on the side and less than ${TURN_IN_FT} ft beside the house on this lot for cars to turn in; tell the buyer (garageNote has the room for each).` : null,
-    clear < r.length ? (clear ? `${clear} of the ${r.length} ha${clear === 1 ? "s" : "ve"} no setback, height, coverage or garage note and come${clear === 1 ? "s" : ""} first in the list; that is not a pass.` : "Every plan that fits has at least one of these notes.") : null,
+    clear < r.length ? (clear ? `${clear} of the ${r.length} ha${clear === 1 ? "s" : "ve"} no setback, house size, height, coverage or garage note and come${clear === 1 ? "s" : ""} first in the list; that is not a pass.` : "Every plan that fits has at least one of these notes.") : null,
     "Footprint check only. Porches and stairs can extend past the footprint; confirm setbacks, flood zone, height limits and local rules before buying.",
     near.length ? `nearMisses are over by ${NEAR_MISS_FT} ft or less. The designer quotes footprint changes free and decides whether each one works.` : null].filter(Boolean).join(" ");
   return out;

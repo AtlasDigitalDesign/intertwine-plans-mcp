@@ -189,6 +189,31 @@ export function heightNote(plan, entry) {
   return `Listed ridge height ${plan.maxRidgeHeight} as drawn is over ${entry.town}'s ${m.max_height_ft} ft limit for ${entry.district}${m.max_height_ve_ft ? ` (${m.max_height_ve_ft} ft in a VE flood zone)` : m.max_height_flood_area_ft ? ` (${m.max_height_flood_area_ft} ft in a flood hazard area)` : ""}. The two may be measured from different points, and a different foundation changes the height. Check with the ${entry.government === "county" ? "county" : "town"}.`;
 }
 
+// 1.8.11: a line for a plan smaller than the smallest house the code lists. A question for the town, never a no.
+// 1.8.12: the number is for a house, so a garage apartment plan gets no line; the town's note says to ask about one.
+export function smallNote(plan, entry) {
+  const least = entry?.main_house.min_house_sqft, a = plan.heatedSqFt || 0;
+  if (!(least > 0) || !(a > 0) || a >= least || plan.garageADU) return undefined;
+  return gv(`This plan lists ${a.toLocaleString("en-US")} heated sq ft, and the code for ${entry.district} lists a smallest house of ${least.toLocaleString("en-US")} sq ft. Ask the town whether it applies to this lot.`, entry);
+}
+
+// 1.8.12: the largest house the town allows on a lot this size, from width times depth. Undefined with no depth or no rule.
+export function maxHouseSqFt(m, lotWidthFt, lotDepthFt) {
+  const area = Number(lotWidthFt) * Number(lotDepthFt), q = m?.house_max_rule;
+  if (!q || !(area > 0)) return undefined;
+  if (q.tiers) return q.tiers.find((x) => x.up_to_sqft == null || area < x.up_to_sqft + 1).sqft;
+  let s = q.pct / 100 * area + (q.plus_sqft || 0);
+  if (q.min_sqft) s = Math.max(s, q.min_sqft);
+  if (q.max_sqft) s = Math.min(s, q.max_sqft);
+  return Math.max(0, Math.floor(s + 1e-9));
+}
+// A line for a plan over that number by its heated square feet, which can only be lower than a gross figure.
+export function largeNote(plan, entry, lotWidthFt, lotDepthFt) {
+  const most = maxHouseSqFt(entry?.main_house, lotWidthFt, lotDepthFt), a = plan.heatedSqFt || 0;
+  if (most === undefined || !(a > most)) return undefined;
+  return gv(`This plan lists ${a.toLocaleString("en-US")} heated sq ft, and the town's largest house on a lot this size in ${entry.district} is ${most.toLocaleString("en-US")} sq ft. Ask the town how it counts the size of a house.`, entry);
+}
+
 // 1.8.8: the most ground the town lets a house cover on this lot, in square feet, from its coverage percentage and the lot's
 // width times its depth. Some towns add a floor, a ceiling or a small-lot allowance; coverage_rule carries it. Undefined with no depth or no limit.
 export function coverLimitSqFt(m, lotWidthFt, lotDepthFt) {
@@ -209,7 +234,7 @@ export function coverageNote(plan, entry, lotWidthFt, lotDepthFt) {
   const lim = entry ? coverLimitSqFt(m, lotWidthFt, lotDepthFt) : undefined, ground = plan.widthFt * plan.depthFt;
   if (lim === undefined || !(ground > lim + 0.5)) return undefined;
   const n = (x) => Math.round(x).toLocaleString("en-US");
-  return gv(`Width times depth as drawn is ${n(ground)} sq ft of ground, more than the ${n(lim)} sq ft the town's coverage limit gives on this lot${pct != null ? " for a house this size" : ""} (${m.max_coverage_pct}%${entry.main_house.coverage_basis ? `, ${entry.main_house.coverage_basis}` : ""}). The house can cover less than that rectangle. Ask the designer for the footprint area and the town what counts.`, entry);
+  return gv(`Width times depth as drawn is ${n(ground)} sq ft of ground, more than the ${n(lim)} sq ft the town's coverage limit gives on this lot${pct != null ? " for a house this size" : ""}${entry.main_house.coverage_condition ? ", if the limit applies" : ""} (${m.max_coverage_pct}%${entry.main_house.coverage_basis ? `, ${entry.main_house.coverage_basis}` : ""}). The house can cover less than that rectangle. Ask the designer for the footprint area and the town what counts.`, entry);
 }
 
 const drop = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && v !== ""));
@@ -255,7 +280,7 @@ export function townReport(found, lotWidthFt, lotDepthFt) {
     rearRule: rr ? `${rr.pct_of_lot_depth === 33.33 ? "one third" : rr.pct_of_lot_depth + "%"} of the lot depth, no more than ${rr.max_ft} ft` : undefined,
     maxHeightFt: m.max_height_ft, maxHeightVeZoneFt: m.max_height_ve_ft, maxHeightFloodAreaFt: m.max_height_flood_area_ft, maxHeightXZoneFt: m.max_height_x_zone_ft,
     heightMeasuredFrom: m.height_measured_from, heightBasis: m.height_basis,
-    maxCoveragePct: m.max_coverage_pct, coverageBasis: m.coverage_basis, coverageLimitSqFtThisLot: coverLimitSqFt(m, lotWidthFt, lotDepthFt), maxImperviousPct: m.max_impervious_pct,
+    maxCoveragePct: m.max_coverage_pct, coverageBasis: m.coverage_basis, coverageLimitSqFtThisLot: coverLimitSqFt(m, lotWidthFt, lotDepthFt), coverageLimitCondition: m.coverage_condition, minHouseSqFt: m.min_house_sqft, maxHouseSqFtThisLot: maxHouseSqFt(m, lotWidthFt, lotDepthFt), maxHouseRule: m.house_max_rule?.text, maxImperviousPct: m.max_impervious_pct,
     minLotWidthFt: m.min_lot_width_ft, minLotSqFt: m.min_lot_sqft,
     freeboardFt: f.freeboard_ft, floodMinimum: f.fixed_minimum, floodNotes: f.v_zone_notes, floodSourceUrl: f.source_url, floodSection: f.section,
     foundationNotes: e.foundation_notes, codeTextThrough: through(e), codeTextLastChange: e.code_text_through?.last_change, laterChanges: e.later_changes?.text,

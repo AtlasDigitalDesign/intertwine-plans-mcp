@@ -51,7 +51,7 @@ for (const t of RULES.towns) {
   for (const k of ["front_ft", "side_ft", "rear_ft", "max_height_ft"]) assert.ok(t.main_house[k] === null || typeof t.main_house[k] === "number", `${t.id} ${k}`);
 }
 assert.ok(!/\u2014/.test(JSON.stringify(RULES)), "no em dashes in the rules");
-assert.equal(RULES.version, "2026-12-25.9");
+assert.equal(RULES.version, "2026-12-26.2");
 for (const t of RULES.towns) {
   assert.match(t.source_url, /^https:\/\/(library\.municode\.com|codelibrary\.amlegal\.com|kurebeach\.municipalcodeonline\.com|currituckcountync\.gov)\//, `${t.id} links to the town's code`);
   assert.equal(t.check.status, "read_in_official_code", t.id); assert.equal(t.check.checked_date, "2026-12-25", t.id);
@@ -420,8 +420,8 @@ console.warn = warn;
   assert.ok(!forLot({ lotWidthFt: 50, lotDepthFt: 100 }, null).plans.some((p) => p.coverageNote)); }
 // 1.8.8: plans with nothing to check come first, then by size, and the note counts them.
 { for (const a of [{ town: "Oak Island", state: "NC", district: "R-7", lotWidthFt: 60, lotDepthFt: 125 }, { town: "Topsail Beach", state: "NC", district: "R-1", lotWidthFt: 50, lotDepthFt: 100 }, { lotWidthFt: 60, lotDepthFt: 130 }, { town: "Avon", state: "NC", district: "R-2", lotWidthFt: 60, lotDepthFt: 90 }]) {
-    const r = forLot({ ...a, limit: 25 }, null), m = r.plans.map((p) => (p.setbackNote || p.heightNote || p.coverageNote || (p.garageNote && Number(p.garageNote.match(/leaves (\d+)/)[1]) < 24) ? 1 : 0));
-    assert.ok(m.every((x, k) => !k || x >= m[k - 1]), `${JSON.stringify(a)} ${m.join("")}`); const c = Number((r.note.match(/(\d+) of the \d+ ha(?:s|ve) no setback, height, coverage or garage note/) || [])[1]);
+    const r = forLot({ ...a, limit: 25 }, null), m = r.plans.map((p) => (p.setbackNote || p.houseSizeNote || p.heightNote || p.coverageNote || (p.garageNote && Number(p.garageNote.match(/leaves (\d+)/)[1]) < 24) ? 1 : 0));
+    assert.ok(m.every((x, k) => !k || x >= m[k - 1]), `${JSON.stringify(a)} ${m.join("")}`); const c = Number((r.note.match(/(\d+) of the \d+ ha(?:s|ve) no setback, house size, height, coverage or garage note/) || [])[1]);
     if (m.includes(1) && m.includes(0)) assert.equal(c, m.filter((x) => !x).length, JSON.stringify(a));
     for (const k of [0, 1]) { const s = r.plans.filter((_, j) => m[j] === k).map((p) => p.heatedSqFt); assert.ok(s.every((x, j) => !j || x <= s[j - 1])); } }
   const oa = forLot({ town: "Oak Island", state: "NC", district: "R-7", lotWidthFt: 60, lotDepthFt: 125, minBedrooms: 4, limit: 25 }, null); assert.ok(oa.plans.some((p) => p.heightNote) && oa.plans.some((p) => !p.heightNote), "both kinds are in a full list");
@@ -487,7 +487,29 @@ console.warn = warn;
   assert.match(at({ ...oak, lotWidthFt: 17, lotDepthFt: 160, cornerLot: true }).error, /side 8 ft, street side 10 ft, front 25 ft/); assert.match(at({ lotWidthFt: 9 }).error, /side 5 ft each/);
   assert.match(at({ ...oak, lotDepthFt: 125, streetSideSetbackFt: 12 }).note, /streetSideSetbackFt was not used, because cornerLot is not set/);
   for (const d of ["RA-1", "RA-1A", "RA-2", "RA-2A", "RA-3", "RA-3A", "RA-4"]) { const t = at({ lotWidthFt: 50, lotDepthFt: 100, town: "Kure Beach", state: "NC", district: d }).townRules; assert.match(t.coverageBasis, /fire district are excepted/); assert.match(t.floodMinimum, /at least 1 ft above the highest ground/); assert.match(t.notes, /15\.36\.030.*50% of the front setback.*15\.36\.060/); assert.equal(t.setbacks.cornerSideFt, d === "RA-1" ? 20 : 10); } }
+// 1.8.11, second Codex review: the Kure Beach coverage number carries its condition, and Topsail Beach plans under the listed smallest house get a note.
+{ const at = (o) => forLot({ limit: 25, ...o }, null), kb = at({ lotWidthFt: 50, lotDepthFt: 100, town: "Kure Beach", state: "NC", district: "RA-2" });
+  assert.equal(kb.townRules.coverageLimitSqFtThisLot, 3250); assert.match(kb.townRules.coverageLimitCondition, /Only where the 65% limit applies/); check(SCHEMAS.plans_for_lot, JSON.parse(JSON.stringify(kb)), "Kure Beach");
+  for (const W of [60, 70]) for (const p of at({ lotWidthFt: W, lotDepthFt: 90, town: "Kure Beach", state: "NC", district: "RA-2" }).plans) if (p.coverageNote) assert.match(p.coverageNote, /on this lot, if the limit applies \(65%/);
+  const tb = at({ lotWidthFt: 50, lotDepthFt: 100, town: "Topsail Beach", state: "NC", district: "R-1" }); assert.equal(tb.matches, 43); assert.equal(tb.townRules.minHouseSqFt, 1200); check(SCHEMAS.plans_for_lot, JSON.parse(JSON.stringify(tb)), "Topsail Beach");
+  for (const p of tb.plans) assert.equal("houseSizeNote" in p, p.heatedSqFt > 0 && p.heatedSqFt < 1200 && !PLANS.find((x) => x.name === p.name).garageADU, p.name);
+  assert.match(tb.note, /are smaller than the smallest house the town.s code lists, 1,200 sq ft/); assert.equal(at({ lotWidthFt: 60, lotDepthFt: 125, town: "Oak Island", state: "NC", district: "R-7" }).plans.some((p) => p.houseSizeNote), false); }
+// 1.8.12, the Gemini Neon review: the smallest house number is not put on garage apartments, Folly Beach says what applies in X zones, and Currituck links open.
+{ const at = (o) => forLot({ limit: 25, ...o }, null), ga = at({ lotWidthFt: 50, lotDepthFt: 100, town: "Topsail Beach", state: "NC", district: "R-1" });
+  assert.match(ga.note, /\b5 of the 43 plans that fit the setbacks are smaller than the smallest house the town.s code lists/); assert.match(ga.note, /\b11 of the 43 have no setback, house size/);
+  const fo = at({ lotWidthFt: 70, lotDepthFt: 120, town: "Folly Beach", state: "SC", district: "RSF" }).townRules; assert.equal(fo.freeboardFt, 4); assert.match(fo.floodMinimum, /4 ft above the highest ground beside the building.*X and shaded X zones.*ask the city/);
+  const cu = at({ lotWidthFt: 100, lotDepthFt: 200, town: "Corolla", state: "NC", district: "SFO" }).townRules; for (const u of [cu.sourceUrl, cu.floodSourceUrl]) assert.equal(u, "https://currituckcountync.gov/unified-development-ordinance/"); assert.match(cu.notes, /major arterial street the setback is 50 ft/); }
+// 1.8.12: the largest house by lot size. Folly Beach's own four worked examples, the ceilings and floors, Duck's table, and every plan over the number carries the line.
+{ const { maxHouseSqFt } = await import("../src/towns.js"); const { readFileSync } = await import("node:fs"); const R = JSON.parse(readFileSync(new URL("../src/town-rules.json", import.meta.url), "utf8")).towns, m = (id) => R.find((t) => t.id === id).main_house;
+  for (const [w, d, x] of [[75, 100, 3300], [105, 100, 3600], [125, 100, 3800], [195, 100, 4500], [300, 100, 4500]]) assert.equal(maxHouseSqFt(m("folly-beach-sc.rsf"), w, d), x);
+  for (const [w, d, x] of [[50, 100, 3200], [100, 100, 4000], [200, 100, 7000]]) assert.equal(maxHouseSqFt(m("isle-of-palms-sc.sr-1"), w, d), x);
+  for (const [w, d, x] of [[40, 100, 2000], [75, 100, 3000], [120, 100, 4000]]) assert.equal(maxHouseSqFt(m("pawleys-island-sc.r-1"), w, d), x);
+  for (const [w, d, x] of [[90, 111, 3500], [100, 100, 4000], [100, 150, 5000], [100, 200, 7000], [100, 250, 8000], [100, 300, 9000]]) assert.equal(maxHouseSqFt(m("duck-nc.rs-1"), w, d), x);
+  assert.equal(maxHouseSqFt(m("ocean-isle-beach-nc.r-1"), 50, 100), 2500); assert.equal(maxHouseSqFt(m("wrightsville-beach-nc.r-1"), 50, 100), 3500); assert.equal(maxHouseSqFt(m("folly-beach-sc.rsf"), 75), undefined); assert.equal(maxHouseSqFt(m("oak-island-nc.r-7"), 75, 100), undefined);
+  let marks = 0; for (const e of R.filter((t) => t.main_house.house_max_rule)) for (const [W, D] of [[60, 100], [75, 110], [80, 150]]) { const r = forLot({ limit: 25, lotWidthFt: W, lotDepthFt: D, town: e.town, state: e.state, district: e.district }, null); if (r.error) continue; check(SCHEMAS.plans_for_lot, JSON.parse(JSON.stringify(r)), e.id);
+    const lim = maxHouseSqFt(e.main_house, W, D); assert.equal(r.townRules.maxHouseSqFtThisLot, lim, e.id); assert.ok(r.townRules.maxHouseRule); for (const p of r.plans) { assert.equal("houseSizeNote" in p, p.heatedSqFt > lim, `${e.id} ${p.name}`); if (p.houseSizeNote) { marks++; assert.match(p.houseSizeNote, /largest house on a lot this size/); } } if (r.plans.some((p) => p.houseSizeNote)) assert.match(r.note, /larger than the largest house the town allows on a lot this size/); }
+  assert.ok(marks >= 5, String(marks)); const nd = forLot({ lotWidthFt: 75, town: "Folly Beach", state: "SC", district: "RSF", limit: 25 }, null); assert.ok(!nd.plans.some((p) => p.houseSizeNote) && !("maxHouseSqFtThisLot" in nd.townRules)); }
 // The LobeHub manifest repeats every tool's description and inputs; keep it in step.
 { const { readFileSync } = await import("node:fs"); const l = JSON.parse(readFileSync(new URL("../lhm.plugin.json", import.meta.url), "utf8")); const tl = (await handle({ jsonrpc: "2.0", id: 1, method: "tools/list" })).result.tools;
   for (const x of tl) { const y = l.tools.find((q) => q.name === x.name); assert.ok(y, x.name); assert.equal(y.description, x.description, `lhm.plugin.json ${x.name}`); assert.deepEqual(y.inputSchema || y.parameters, x.inputSchema, x.name); } }
-console.log("1.8.3 THROUGH 1.8.10 TOWN TESTS PASSED");
+console.log("1.8.3 THROUGH 1.8.12 TOWN TESTS PASSED");

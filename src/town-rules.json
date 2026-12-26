@@ -1,6 +1,6 @@
 {
  "name": "town_rules",
- "version": "2026-12-25.9",
+ "version": "2026-12-26.2",
  "read_date": "2026-12-25",
  "what_this_is": "Published zoning numbers for single-family lots in NC and SC beach towns and two Outer Banks counties. Each value was read on the date shown from the town's or county's own published code, and each entry links to that section. A first screen for Thallo and the Plan Finder. Not a zoning decision, not legal advice. Codes change, and overlay districts, HOA covenants, CAMA setbacks and flood maps are not in this file. Confirm every number with the town before buying or building. No engineer has reviewed any plan set.",
  "null_means": "The code read did not give this value, or it could not be confirmed there. It does not mean there is no rule.",
@@ -1094,7 +1094,7 @@
     "max_height_ft": 48,
     "height_measured_from": "Average finished ground level at the edge of the building pad, to the highest point of the ridge of any roof peak (Sec. 4.4(G)).",
     "max_coverage_pct": 40,
-    "coverage_basis": "lot coverage",
+    "coverage_basis": "with driveways, uncovered porches and patios and solid decks counted, and slatted decks left out",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground"
@@ -1137,15 +1137,18 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
-    }
-   ],
-   "unverified": [
+    },
     {
-     "what": "Lot coverage counts buildings, driveways, paved areas, uncovered porches or patios and solid decks; slatted decks do not count.",
-     "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
+     "what": "What counts as coverage",
+     "url": "https://codelibrary.amlegal.com/codes/surfcity/latest/surfcity_nc/0-0-0-24282",
+     "section": "Appendix A, Sec. 4.4(D)",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
-   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. Each story above two adds 5 ft to each side.",
+   "unverified": [],
+   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. Each story above two adds 5 ft to each side, the street side of a corner lot included.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2026-12-01",
@@ -1177,7 +1180,7 @@
     "not_found": [
      "accessory.max_height_ft"
     ],
-    "unverified_count": 1
+    "unverified_count": 0
    }
   },
   {
@@ -1199,7 +1202,7 @@
     "max_height_ft": 48,
     "height_measured_from": "Average finished ground level at the edge of the building pad, to the highest point of the ridge of any roof peak (Sec. 4.4(G)).",
     "max_coverage_pct": 40,
-    "coverage_basis": "lot coverage",
+    "coverage_basis": "with driveways, uncovered porches and patios and solid decks counted, and slatted decks left out",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 10000,
     "height_basis": "ground"
@@ -1242,15 +1245,18 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
-    }
-   ],
-   "unverified": [
+    },
     {
-     "what": "Lot coverage counts buildings, driveways, paved areas, uncovered porches or patios and solid decks; slatted decks do not count.",
-     "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
+     "what": "What counts as coverage",
+     "url": "https://codelibrary.amlegal.com/codes/surfcity/latest/surfcity_nc/0-0-0-24282",
+     "section": "Appendix A, Sec. 4.4(D)",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
-   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. Each story above two adds 5 ft to each side.",
+   "unverified": [],
+   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. Each story above two adds 5 ft to each side, the street side of a corner lot included.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2026-12-01",
@@ -1282,7 +1288,7 @@
     "not_found": [
      "accessory.max_height_ft"
     ],
-    "unverified_count": 1
+    "unverified_count": 0
    }
   },
   {
@@ -1304,7 +1310,7 @@
     "max_height_ft": 48,
     "height_measured_from": "Average finished ground level at the edge of the building pad, to the highest point of the ridge of any roof peak (Sec. 4.4(G)).",
     "max_coverage_pct": 40,
-    "coverage_basis": "lot coverage",
+    "coverage_basis": "with driveways, uncovered porches and patios and solid decks counted, and slatted decks left out",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 15000,
     "height_basis": "ground"
@@ -1347,15 +1353,18 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
-    }
-   ],
-   "unverified": [
+    },
     {
-     "what": "Lot coverage counts buildings, driveways, paved areas, uncovered porches or patios and solid decks; slatted decks do not count.",
-     "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
+     "what": "What counts as coverage",
+     "url": "https://codelibrary.amlegal.com/codes/surfcity/latest/surfcity_nc/0-0-0-24282",
+     "section": "Appendix A, Sec. 4.4(D)",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
-   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. Each story above two adds 5 ft to each side.",
+   "unverified": [],
+   "buyer_note": "Oceanfront lots may use a 7.5 ft front setback. Each story above two adds 5 ft to each side, the street side of a corner lot included.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2026-12-01",
@@ -1387,7 +1396,7 @@
     "not_found": [
      "accessory.max_height_ft"
     ],
-    "unverified_count": 1
+    "unverified_count": 0
    }
   },
   {
@@ -1409,7 +1418,7 @@
     "max_height_ft": 34,
     "height_measured_from": "The top of the first living floor surface, not the ground (Sec. 165.02-03(A)).",
     "max_coverage_pct": 35,
-    "coverage_basis": "lot coverage, of high ground",
+    "coverage_basis": "of the lot's high ground, with decks, porches, patios, pools and paved areas counted",
     "min_lot_width_ft": 70,
     "min_lot_sqft": 10500,
     "side_rule": {
@@ -1417,7 +1426,13 @@
      "min_ft": 5,
      "max_ft": 10
     },
-    "height_basis": "above_ground"
+    "height_basis": "above_ground",
+    "house_max_rule": {
+     "pct": 10,
+     "plus_sqft": 2550,
+     "max_sqft": 4500,
+     "text": "3,600 sq ft on a 10,500 sq ft lot, 100 sq ft more or less for each 1,000 sq ft of lot, and never over 4,500 sq ft of heated space (Sec. 166.05-03)"
+    }
    },
    "accessory": {
     "side_ft": null,
@@ -1430,9 +1445,10 @@
     "freeboard_ft": 4,
     "v_zone_notes": "AO zones: 4 ft above the depth number on the flood map, measured from the highest adjacent grade, or 4 ft above that grade where the map gives no depth.",
     "source_url": "https://codelibrary.amlegal.com/codes/follybeach/latest/follyb_sc/0-0-0-9883",
-    "section": "Sec. 152.05, 152.26"
+    "section": "Sec. 152.05, 152.26",
+    "fixed_minimum": "or 4 ft above the highest ground beside the building where the flood map gives no base flood elevation or depth, usually the X and shaded X zones. The code's sections differ on whether that reaches X zones, so ask the city"
    },
-   "notes": "Each side setback is 14.3% of the lot width, no less than 5 ft and no more than 10 ft (table note 8). On a corner lot the other street frontage gets a yard half the depth of the required front yard, which is 5 ft here (Sec. 165.02-02). Eaves may reach 18 in. into a setback. An HVAC platform may reach 5 ft into one side setback, not both. Height must also stay within Sec. 90.05, which was not read. Setbacks can grow under the marsh buffer and beach and dune rules (Sec. 166.04-03, 166.04-04), which were not read.",
+   "notes": "Each side setback is 14.3% of the lot width, no less than 5 ft and no more than 10 ft (table note 8). On a corner lot the other street frontage gets a yard half the depth of the required front yard, which is 5 ft here (Sec. 165.02-02). Eaves may reach 18 in. into a setback. An HVAC platform may reach 5 ft into one side setback, not both. No building may stand more than 50 ft above the centerline of the nearest public street that existed on July 25, 2006 (Sec. 90.05). New construction keeps a 15 ft undisturbed buffer from the state's marsh critical line (Sec. 166.04-03). On oceanfront lots development stays at least 40 ft from the perpetual easement line, or from the state baseline where there is no easement line (Sec. 166.04-04). Up to two gravel driveways, each up to 15 ft wide, may be left out of coverage (Sec. 166.05-03(C)(4)). Sec. 152.26 asks for the design flood elevation in all areas within the city limits, and Sec. 152.05 sets it 4 ft above the highest adjacent grade in zones with no base flood elevation. Sec. 152.06 says the flood chapter applies to areas of special flood hazard. Ask the city about an X zone lot.",
    "sources": [
     {
      "what": "Lot, setbacks, height, coverage, corner lots",
@@ -1454,7 +1470,39 @@
      "what": "Flood height",
      "url": "https://codelibrary.amlegal.com/codes/follybeach/latest/follyb_sc/0-0-0-9883",
      "section": "Sec. 152.05, 152.26",
-     "read_date": "2026-12-25",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
+    },
+    {
+     "what": "Overall height limit",
+     "url": "https://codelibrary.amlegal.com/codes/follybeach/latest/follyb_sc/0-0-0-34064",
+     "section": "Sec. 90.05",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
+    },
+    {
+     "what": "Marsh buffer",
+     "url": "https://codelibrary.amlegal.com/codes/follybeach/latest/follyb_sc/0-0-0-30279",
+     "section": "Sec. 166.04-03",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": "2-11-25"
+    },
+    {
+     "what": "Oceanfront setback",
+     "url": "https://codelibrary.amlegal.com/codes/follybeach/latest/follyb_sc/0-0-0-30298",
+     "section": "Sec. 166.04-04",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": "2-11-25"
+    },
+    {
+     "what": "Largest house, what counts as coverage",
+     "url": "https://codelibrary.amlegal.com/codes/follybeach/latest/follyb_sc/0-0-0-30328",
+     "section": "Sec. 166.05-03(C)",
+     "read_date": "2026-12-26",
      "kind": "official code",
      "amended_through": null
     }
@@ -1463,13 +1511,9 @@
     {
      "what": "Design flood elevation and V-zone wording: the bottom of the lowest supporting horizontal member at or above it; everything in a flood hazard area outside the V zone is a Coastal A zone; engineer or architect certifications.",
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
-    },
-    {
-     "what": "Pools and covered decks count as coverage.",
-     "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": "Each side is 14.3% of the lot width, between 5 and 10 ft, so the side setback is worked out from the width you enter.",
+   "buyer_note": "Each side is 14.3% of the lot width, between 5 and 10 ft, so the side setback is worked out from the width you enter. New building stays 15 ft back from the marsh critical line, and on oceanfront lots 40 ft back from the beach easement line. No building may stand more than 50 ft above the centerline of the nearest street.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2026-09-15",
@@ -1491,6 +1535,7 @@
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
      "main_house.side_rule",
+     "main_house.house_max_rule",
      "accessory.placement",
      "flood.freeboard_ft",
      "flood.v_zone_notes"
@@ -1501,7 +1546,7 @@
      "accessory.max_height_ft",
      "accessory.max_size"
     ],
-    "unverified_count": 2
+    "unverified_count": 1
    }
   },
   {
@@ -1540,6 +1585,12 @@
     "coverage_rule": {
      "min_sqft": 3200,
      "max_sqft": 7000
+    },
+    "house_max_rule": {
+     "pct": 40,
+     "min_sqft": 3200,
+     "max_sqft": 7000,
+     "text": "living space up to 40% of the lot, never held under 3,200 sq ft and never over 7,000 sq ft (Sec. 5-4-13)"
     }
    },
    "accessory": {
@@ -1604,7 +1655,7 @@
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": "Lots under 17,500 sq ft use 24 ft front and rear. On lots over 8,000 sq ft, the parts of the house 25 ft or higher need wider sides: 30 ft for the two sides together on lots 70 ft or wider, 25 ft on lots 60 to 70 ft. The floor area rule limits living space to 40% of the lot. It does not go below 3,200 sq ft, and 7,000 sq ft is the most.",
+   "buyer_note": "Lots under 17,500 sq ft use 24 ft front and rear. On lots over 8,000 sq ft, the parts of the house 25 ft or higher need wider sides: 30 ft for the two sides together on lots 70 ft or wider, 25 ft on lots 60 to 70 ft.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-12-19",
@@ -1626,6 +1677,7 @@
      "main_house.max_coverage_pct",
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
+     "main_house.house_max_rule",
      "main_house.lot_area_tiers",
      "accessory.side_ft",
      "accessory.rear_ft",
@@ -1676,6 +1728,12 @@
     "coverage_rule": {
      "min_sqft": 3200,
      "max_sqft": 7000
+    },
+    "house_max_rule": {
+     "pct": 40,
+     "min_sqft": 3200,
+     "max_sqft": 7000,
+     "text": "living space up to 40% of the lot, never held under 3,200 sq ft and never over 7,000 sq ft (Sec. 5-4-13)"
     }
    },
    "accessory": {
@@ -1740,7 +1798,7 @@
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": "Lots under 8,000 sq ft use 20 ft front and rear. On lots over 8,000 sq ft, the parts of the house 25 ft or higher need wider sides: 30 ft for the two sides together on lots 70 ft or wider, 25 ft on lots 60 to 70 ft. The floor area rule limits living space to 40% of the lot. It does not go below 3,200 sq ft, and 7,000 sq ft is the most.",
+   "buyer_note": "Lots under 8,000 sq ft use 20 ft front and rear. On lots over 8,000 sq ft, the parts of the house 25 ft or higher need wider sides: 30 ft for the two sides together on lots 70 ft or wider, 25 ft on lots 60 to 70 ft.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-12-19",
@@ -1762,6 +1820,7 @@
      "main_house.max_coverage_pct",
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
+     "main_house.house_max_rule",
      "main_house.lot_area_tiers",
      "accessory.side_ft",
      "accessory.rear_ft",
@@ -1802,6 +1861,12 @@
     "coverage_rule": {
      "min_sqft": 3200,
      "max_sqft": 7000
+    },
+    "house_max_rule": {
+     "pct": 40,
+     "min_sqft": 3200,
+     "max_sqft": 7000,
+     "text": "living space up to 40% of the lot, never held under 3,200 sq ft and never over 7,000 sq ft (Sec. 5-4-13)"
     }
    },
    "accessory": {
@@ -1866,7 +1931,7 @@
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": "On lots over 8,000 sq ft, the parts of the house 25 ft or higher need wider sides: 30 ft for the two sides together on lots 70 ft or wider, 25 ft on lots 60 to 70 ft. The floor area rule limits living space to 40% of the lot. It does not go below 3,200 sq ft, and 7,000 sq ft is the most.",
+   "buyer_note": "On lots over 8,000 sq ft, the parts of the house 25 ft or higher need wider sides: 30 ft for the two sides together on lots 70 ft or wider, 25 ft on lots 60 to 70 ft.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-12-19",
@@ -1888,6 +1953,7 @@
      "main_house.max_coverage_pct",
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
+     "main_house.house_max_rule",
      "accessory.side_ft",
      "accessory.rear_ft",
      "accessory.max_height_ft",
@@ -2152,7 +2218,11 @@
     "coverage_basis": "impervious surfaces, of the deeded lot area",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
-    "height_basis": "above_ground"
+    "height_basis": "above_ground",
+    "house_max_rule": {
+     "pct": 50,
+     "text": "floor area above flood level up to 50% of the lot (Sec. 66-45)"
+    }
    },
    "accessory": {
     "side_ft": null,
@@ -2224,6 +2294,7 @@
      "main_house.max_coverage_pct",
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
+     "main_house.house_max_rule",
      "accessory.placement",
      "flood.freeboard_ft"
     ],
@@ -2485,7 +2556,8 @@
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground",
-    "max_height_flood_area_ft": 41
+    "max_height_flood_area_ft": 41,
+    "min_house_sqft": 1200
    },
    "accessory": {
     "side_ft": 5,
@@ -2545,7 +2617,7 @@
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": "The code lists a smallest house size of 1,200 sq ft. Ask the town whether it applies to your lot.",
+   "buyer_note": "The code lists a smallest house size of 1,200 sq ft. Ask the town whether it applies to your lot, and to a garage apartment.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-31",
@@ -2612,7 +2684,8 @@
      "pct_of_lot_depth": 33.33,
      "max_ft": 33
     },
-    "max_height_flood_area_ft": 41
+    "max_height_flood_area_ft": 41,
+    "min_house_sqft": 1200
    },
    "accessory": {
     "side_ft": 5,
@@ -2672,7 +2745,7 @@
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": "The rear setback here is one third of the lot depth, up to 33 ft, worked out from the depth you enter. Interior lots use 15 ft. The code lists a smallest house size of 1,200 sq ft. Ask the town whether it applies to your lot.",
+   "buyer_note": "The rear setback here is one third of the lot depth, up to 33 ft, worked out from the depth you enter. Interior lots use 15 ft. The code lists a smallest house size of 1,200 sq ft. Ask the town whether it applies to your lot, and to a garage apartment.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-31",
@@ -2735,7 +2808,8 @@
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground",
-    "max_height_flood_area_ft": 41
+    "max_height_flood_area_ft": 41,
+    "min_house_sqft": 1200
    },
    "accessory": {
     "side_ft": 5,
@@ -2795,7 +2869,7 @@
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": "The code lists a smallest house size of 1,200 sq ft. Ask the town whether it applies to your lot.",
+   "buyer_note": "The code lists a smallest house size of 1,200 sq ft. Ask the town whether it applies to your lot, and to a garage apartment.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-31",
@@ -2858,7 +2932,8 @@
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
     "height_basis": "ground",
-    "max_height_flood_area_ft": 41
+    "max_height_flood_area_ft": 41,
+    "min_house_sqft": 1200
    },
    "accessory": {
     "side_ft": 5,
@@ -2918,7 +2993,7 @@
      "why": "Read from a third-party copy for version 1. Not found again in the official text read on Dec 25, 2026."
     }
    ],
-   "buyer_note": "The code lists a smallest house size of 1,200 sq ft. Ask the town whether it applies to your lot.",
+   "buyer_note": "The code lists a smallest house size of 1,200 sq ft. Ask the town whether it applies to your lot, and to a garage apartment.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-31",
@@ -2980,7 +3055,11 @@
     "coverage_basis": null,
     "min_lot_width_ft": 70,
     "min_lot_sqft": 8000,
-    "height_basis": "ground"
+    "height_basis": "ground",
+    "house_max_rule": {
+     "pct": 70,
+     "text": "floor area up to 0.7 of the lot area (Sec. 155.7.17)"
+    }
    },
    "accessory": {
     "side_ft": 15,
@@ -3051,6 +3130,7 @@
      "main_house.height_measured_from",
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
+     "main_house.house_max_rule",
      "accessory.side_ft",
      "accessory.rear_ft",
      "accessory.max_height_ft",
@@ -3094,6 +3174,10 @@
      "from_width_ft": 70,
      "every_ft": 50,
      "add_ft": 15
+    },
+    "house_max_rule": {
+     "pct": 70,
+     "text": "floor area up to 0.7 of the lot area (Sec. 155.7.17)"
     }
    },
    "accessory": {
@@ -3166,6 +3250,7 @@
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
      "main_house.side_step_rule",
+     "main_house.house_max_rule",
      "accessory.side_ft",
      "accessory.rear_ft",
      "accessory.max_height_ft",
@@ -3203,7 +3288,8 @@
     "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
-    "height_basis": "ground"
+    "height_basis": "ground",
+    "coverage_condition": "Only where the 65% limit applies. Structures in the established fire district and the B-1 district are excepted, so ask the town whether the lot is in one."
    },
    "accessory": {
     "side_ft": 5,
@@ -3322,7 +3408,8 @@
     "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
-    "height_basis": "ground"
+    "height_basis": "ground",
+    "coverage_condition": "Only where the 65% limit applies. Structures in the established fire district and the B-1 district are excepted, so ask the town whether the lot is in one."
    },
    "accessory": {
     "side_ft": 5,
@@ -3428,7 +3515,8 @@
     "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
-    "height_basis": "ground"
+    "height_basis": "ground",
+    "coverage_condition": "Only where the 65% limit applies. Structures in the established fire district and the B-1 district are excepted, so ask the town whether the lot is in one."
    },
    "accessory": {
     "side_ft": 5,
@@ -3534,7 +3622,8 @@
     "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
-    "height_basis": "ground"
+    "height_basis": "ground",
+    "coverage_condition": "Only where the 65% limit applies. Structures in the established fire district and the B-1 district are excepted, so ask the town whether the lot is in one."
    },
    "accessory": {
     "side_ft": 5,
@@ -3640,7 +3729,8 @@
     "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
-    "height_basis": "ground"
+    "height_basis": "ground",
+    "coverage_condition": "Only where the 65% limit applies. Structures in the established fire district and the B-1 district are excepted, so ask the town whether the lot is in one."
    },
    "accessory": {
     "side_ft": 5,
@@ -3746,7 +3836,8 @@
     "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
-    "height_basis": "ground"
+    "height_basis": "ground",
+    "coverage_condition": "Only where the 65% limit applies. Structures in the established fire district and the B-1 district are excepted, so ask the town whether the lot is in one."
    },
    "accessory": {
     "side_ft": 5,
@@ -3852,7 +3943,8 @@
     "coverage_basis": "buildings, structures and impervious surfaces together; structures in the town's established fire district are excepted, so ask the town whether the lot is in it",
     "min_lot_width_ft": 50,
     "min_lot_sqft": 5000,
-    "height_basis": "ground"
+    "height_basis": "ground",
+    "coverage_condition": "Only where the 65% limit applies. Structures in the established fire district and the B-1 district are excepted, so ask the town whether the lot is in one."
    },
    "accessory": {
     "side_ft": 5,
@@ -4233,6 +4325,12 @@
     "coverage_rule": {
      "min_sqft": 1000,
      "max_sqft": 4000
+    },
+    "house_max_rule": {
+     "pct": 40,
+     "min_sqft": 2000,
+     "max_sqft": 4000,
+     "text": "heated space up to 40% of the lot, never held under 2,000 sq ft and never over 4,000 sq ft (Sec. 3-5.9)"
     }
    },
    "accessory": {
@@ -4300,6 +4398,9 @@
     "bears_on_these_numbers": false
    },
    "foundation_notes": "Basements are not allowed (Sec. 2-9.5).",
+   "foundations_ruled_out": [
+    "basement"
+   ],
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
@@ -4316,6 +4417,7 @@
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
      "main_house.side_grow_rule",
+     "main_house.house_max_rule",
      "accessory.placement",
      "flood.freeboard_ft"
     ],
@@ -4355,6 +4457,12 @@
     "coverage_rule": {
      "min_sqft": 1000,
      "max_sqft": 4000
+    },
+    "house_max_rule": {
+     "pct": 40,
+     "min_sqft": 2000,
+     "max_sqft": 4000,
+     "text": "heated space up to 40% of the lot, never held under 2,000 sq ft and never over 4,000 sq ft (Sec. 3-5.9)"
     }
    },
    "accessory": {
@@ -4426,6 +4534,9 @@
     "bears_on_these_numbers": false
    },
    "foundation_notes": "Basements are not allowed (Sec. 2-9.5).",
+   "foundations_ruled_out": [
+    "basement"
+   ],
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
@@ -4441,6 +4552,7 @@
      "main_house.max_coverage_pct",
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
+     "main_house.house_max_rule",
      "accessory.placement",
      "flood.freeboard_ft"
     ],
@@ -5608,7 +5720,7 @@
    },
    "flood": {
     "freeboard_ft": 2,
-    "v_zone_notes": "Where no base flood elevation is set, the lowest floor is at least 2 ft above the highest adjacent grade.",
+    "v_zone_notes": "In every flood hazard area the height is measured to the bottom of the lowest horizontal structural member, not the floor. Where no base flood elevation is set, that member is at least 2 ft above the highest adjacent grade.",
     "source_url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-2334",
     "section": "Sec. 11.02"
    },
@@ -5637,10 +5749,18 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
+    },
+    {
+     "what": "Coverage next to outstanding resource waters",
+     "url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-1310",
+     "section": "Sec. 5.01",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "Lots next to outstanding resource waters are limited to 25% coverage, so ask the town whether yours is one.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-08",
@@ -5708,7 +5828,7 @@
    },
    "flood": {
     "freeboard_ft": 2,
-    "v_zone_notes": "Where no base flood elevation is set, the lowest floor is at least 2 ft above the highest adjacent grade.",
+    "v_zone_notes": "In every flood hazard area the height is measured to the bottom of the lowest horizontal structural member, not the floor. Where no base flood elevation is set, that member is at least 2 ft above the highest adjacent grade.",
     "source_url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-2334",
     "section": "Sec. 11.02"
    },
@@ -5737,10 +5857,18 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
+    },
+    {
+     "what": "Coverage next to outstanding resource waters",
+     "url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-1310",
+     "section": "Sec. 5.01",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "Lots next to outstanding resource waters are limited to 25% coverage, so ask the town whether yours is one.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-08",
@@ -5808,7 +5936,7 @@
    },
    "flood": {
     "freeboard_ft": 2,
-    "v_zone_notes": "Where no base flood elevation is set, the lowest floor is at least 2 ft above the highest adjacent grade.",
+    "v_zone_notes": "In every flood hazard area the height is measured to the bottom of the lowest horizontal structural member, not the floor. Where no base flood elevation is set, that member is at least 2 ft above the highest adjacent grade.",
     "source_url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-2334",
     "section": "Sec. 11.02"
    },
@@ -5837,10 +5965,18 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
+    },
+    {
+     "what": "Coverage next to outstanding resource waters",
+     "url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-1310",
+     "section": "Sec. 5.01",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "Lots next to outstanding resource waters are limited to 25% coverage, so ask the town whether yours is one.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-08",
@@ -5908,7 +6044,7 @@
    },
    "flood": {
     "freeboard_ft": 2,
-    "v_zone_notes": "Where no base flood elevation is set, the lowest floor is at least 2 ft above the highest adjacent grade.",
+    "v_zone_notes": "In every flood hazard area the height is measured to the bottom of the lowest horizontal structural member, not the floor. Where no base flood elevation is set, that member is at least 2 ft above the highest adjacent grade.",
     "source_url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-2334",
     "section": "Sec. 11.02"
    },
@@ -5937,10 +6073,18 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
+    },
+    {
+     "what": "Coverage next to outstanding resource waters",
+     "url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-1310",
+     "section": "Sec. 5.01",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "Lots next to outstanding resource waters are limited to 25% coverage, so ask the town whether yours is one.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-08",
@@ -6008,7 +6152,7 @@
    },
    "flood": {
     "freeboard_ft": 2,
-    "v_zone_notes": "Where no base flood elevation is set, the lowest floor is at least 2 ft above the highest adjacent grade.",
+    "v_zone_notes": "In every flood hazard area the height is measured to the bottom of the lowest horizontal structural member, not the floor. Where no base flood elevation is set, that member is at least 2 ft above the highest adjacent grade.",
     "source_url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-2334",
     "section": "Sec. 11.02"
    },
@@ -6037,10 +6181,18 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
+    },
+    {
+     "what": "Coverage next to outstanding resource waters",
+     "url": "https://codelibrary.amlegal.com/codes/northtopsailbeach/latest/NorthTopsailBeach_udo_nc/0-0-0-1310",
+     "section": "Sec. 5.01",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "Lots next to outstanding resource waters are limited to 25% coverage, so ask the town whether yours is one.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-01-08",
@@ -7109,7 +7261,36 @@
     "coverage_basis": "lot coverage by the house and accessory structures",
     "min_lot_width_ft": 75,
     "min_lot_sqft": 15000,
-    "height_basis": "varies"
+    "height_basis": "varies",
+    "house_max_rule": {
+     "tiers": [
+      {
+       "up_to_sqft": 9999,
+       "sqft": 3500
+      },
+      {
+       "up_to_sqft": 14999,
+       "sqft": 4000
+      },
+      {
+       "up_to_sqft": 19999,
+       "sqft": 5000
+      },
+      {
+       "up_to_sqft": 24999,
+       "sqft": 7000
+      },
+      {
+       "up_to_sqft": 29999,
+       "sqft": 8000
+      },
+      {
+       "up_to_sqft": null,
+       "sqft": 9000
+      }
+     ],
+     "text": "3,500 sq ft of heated space on lots under 10,000 sq ft, 4,000 under 15,000, 5,000 under 20,000, and up to 9,000 on larger lots (Sec. 156.126)"
+    }
    },
    "accessory": {
     "side_ft": null,
@@ -7120,11 +7301,11 @@
    },
    "flood": {
     "freeboard_ft": null,
-    "v_zone_notes": "The height above the base flood elevation depends on the flood zone. Coastal high hazard areas: 2 ft above it. AE zones: 3 ft above it, or 10 ft NAVD 1988 where that is higher. AO zones: the depth number on the flood map above the highest natural adjacent grade, or 10 ft NAVD 1988 where that is higher. X and shaded X zones: 10 ft NAVD 1988, or natural grade where that is higher.",
+    "v_zone_notes": "The height above the base flood elevation depends on the flood zone. Coastal high hazard areas: 2 ft above it. AE zones: 3 ft above it, or 10 ft NAVD 1988 where that is higher. AO zones: the depth number on the flood map plus 1 ft, above the highest adjacent grade, or 10 ft NAVD 1988 where that is higher (Sec. 150.43). X and shaded X zones: 10 ft NAVD 1988, or natural grade where that is higher.",
     "source_url": "https://codelibrary.amlegal.com/codes/duck/latest/duck_nc/0-0-0-11214",
     "section": "Sec. 150.05"
    },
-   "notes": "A corner lot adds 10 ft to the side yard next to the street, which is 20 ft. Lots on a private well and septic need 20,000 sq ft. Coverage may rise to 35% with an approved stormwater system. The town's residential scale standards (Sec. 156.126) were not read.",
+   "notes": "A corner lot adds 10 ft to the side yard next to the street, which is 20 ft. Lots on a private well and septic need 20,000 sq ft. Coverage may rise to 35% with an approved stormwater system. Sec. 150.05 gives the AO height without the extra 1 ft in Sec. 150.43; the higher one is on file. Houses over the standard size need a lot of at least 20,000 sq ft and wider setbacks: 30 ft front and rear with 15 ft sides, or 20 ft sides on 25,000 sq ft or more (Sec. 156.126). Lots of record on November 20, 1975 and under 15,000 sq ft use 25 ft front, 8 ft sides, 10 ft on the street side of a corner lot and 20 ft rear, with 50% coverage up to 10,000 sq ft and 40% above that (Sec. 156.071).",
    "sources": [
     {
      "what": "Lot, setbacks, height, coverage",
@@ -7157,10 +7338,34 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
+    },
+    {
+     "what": "Largest house, setbacks for large residences",
+     "url": "https://codelibrary.amlegal.com/codes/duck/latest/duck_nc/0-0-0-9557",
+     "section": "Sec. 156.126",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
+    },
+    {
+     "what": "Older lots of record",
+     "url": "https://codelibrary.amlegal.com/codes/duck/latest/duck_nc/0-0-0-3971",
+     "section": "Sec. 156.071",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
+    },
+    {
+     "what": "AO zones",
+     "url": "https://codelibrary.amlegal.com/codes/duck/latest/duck_nc/0-0-0-11657",
+     "section": "Sec. 150.43",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
    "unverified": [],
-   "buyer_note": null,
+   "buyer_note": "Lots recorded by November 20, 1975 and under 15,000 sq ft have their own numbers: 8 ft sides, 10 ft on a corner lot's street side, 20 ft rear, and 50% coverage, or 40% over 10,000 sq ft. Ask the town whether yours is one.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2026-04-01",
@@ -7182,6 +7387,7 @@
      "main_house.max_coverage_pct",
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
+     "main_house.house_max_rule",
      "accessory.placement",
      "flood.v_zone_notes"
     ],
@@ -7217,7 +7423,36 @@
     "coverage_basis": "lot coverage by the house and accessory structures",
     "min_lot_width_ft": 75,
     "min_lot_sqft": 15000,
-    "height_basis": null
+    "height_basis": null,
+    "house_max_rule": {
+     "tiers": [
+      {
+       "up_to_sqft": 9999,
+       "sqft": 3500
+      },
+      {
+       "up_to_sqft": 14999,
+       "sqft": 4000
+      },
+      {
+       "up_to_sqft": 19999,
+       "sqft": 5000
+      },
+      {
+       "up_to_sqft": 24999,
+       "sqft": 7000
+      },
+      {
+       "up_to_sqft": 29999,
+       "sqft": 8000
+      },
+      {
+       "up_to_sqft": null,
+       "sqft": 9000
+      }
+     ],
+     "text": "3,500 sq ft of heated space on lots under 10,000 sq ft, 4,000 under 15,000, 5,000 under 20,000, and up to 9,000 on larger lots (Sec. 156.126)"
+    }
    },
    "accessory": {
     "side_ft": null,
@@ -7228,11 +7463,11 @@
    },
    "flood": {
     "freeboard_ft": null,
-    "v_zone_notes": "The height above the base flood elevation depends on the flood zone. Coastal high hazard areas: 2 ft above it. AE zones: 3 ft above it, or 10 ft NAVD 1988 where that is higher. AO zones: the depth number on the flood map above the highest natural adjacent grade, or 10 ft NAVD 1988 where that is higher. X and shaded X zones: 10 ft NAVD 1988, or natural grade where that is higher.",
+    "v_zone_notes": "The height above the base flood elevation depends on the flood zone. Coastal high hazard areas: 2 ft above it. AE zones: 3 ft above it, or 10 ft NAVD 1988 where that is higher. AO zones: the depth number on the flood map plus 1 ft, above the highest adjacent grade, or 10 ft NAVD 1988 where that is higher (Sec. 150.43). X and shaded X zones: 10 ft NAVD 1988, or natural grade where that is higher.",
     "source_url": "https://codelibrary.amlegal.com/codes/duck/latest/duck_nc/0-0-0-11214",
     "section": "Sec. 150.05"
    },
-   "notes": "A corner lot adds 10 ft to the side yard next to the street, which is 20 ft. Lots on a private well and septic need 20,000 sq ft. Coverage may rise to 35% with an approved stormwater system. The town's residential scale standards (Sec. 156.126) were not read.",
+   "notes": "A corner lot adds 10 ft to the side yard next to the street, which is 20 ft. Lots on a private well and septic need 20,000 sq ft. Coverage may rise to 35% with an approved stormwater system. Sec. 150.05 gives the AO height without the extra 1 ft in Sec. 150.43; the higher one is on file. Houses over the standard size need a lot of at least 20,000 sq ft and wider setbacks: 30 ft front and rear with 15 ft sides, or 20 ft sides on 25,000 sq ft or more (Sec. 156.126). Lots of record on November 20, 1975 and under 15,000 sq ft use 25 ft front, 8 ft sides, 10 ft on the street side of a corner lot and 20 ft rear, with 50% coverage up to 10,000 sq ft and 40% above that (Sec. 156.071).",
    "sources": [
     {
      "what": "Lot, setbacks, height, coverage",
@@ -7257,6 +7492,30 @@
      "read_date": "2026-12-25",
      "kind": "official code",
      "amended_through": null
+    },
+    {
+     "what": "Largest house, setbacks for large residences",
+     "url": "https://codelibrary.amlegal.com/codes/duck/latest/duck_nc/0-0-0-9557",
+     "section": "Sec. 156.126",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
+    },
+    {
+     "what": "Older lots of record",
+     "url": "https://codelibrary.amlegal.com/codes/duck/latest/duck_nc/0-0-0-3971",
+     "section": "Sec. 156.071",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
+    },
+    {
+     "what": "AO zones",
+     "url": "https://codelibrary.amlegal.com/codes/duck/latest/duck_nc/0-0-0-11657",
+     "section": "Sec. 150.43",
+     "read_date": "2026-12-26",
+     "kind": "official code",
+     "amended_through": null
     }
    ],
    "unverified": [
@@ -7265,7 +7524,7 @@
      "why": "The code text reads 52 ft, which is out of line with the 35 ft in RS-1. Left out until someone confirms it with the town."
     }
    ],
-   "buyer_note": "The height limit for this district is left out until it is confirmed with the town.",
+   "buyer_note": "Lots recorded by November 20, 1975 and under 15,000 sq ft have their own numbers: 8 ft sides, 10 ft on a corner lot's street side, 20 ft rear, and 50% coverage, or 40% over 10,000 sq ft. Ask the town whether yours is one. The height limit for this district is left out until it is confirmed with the town.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2026-04-01",
@@ -7285,6 +7544,7 @@
      "main_house.max_coverage_pct",
      "main_house.min_lot_width_ft",
      "main_house.min_lot_sqft",
+     "main_house.house_max_rule",
      "accessory.placement",
      "flood.v_zone_notes"
     ],
@@ -7373,6 +7633,9 @@
    },
    "later_changes": null,
    "foundation_notes": "Basements are not allowed in the flood hazard area (Sec. 6-23).",
+   "foundations_ruled_out": [
+    "basement"
+   ],
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
@@ -7474,6 +7737,9 @@
    },
    "later_changes": null,
    "foundation_notes": "Basements are not allowed in the flood hazard area (Sec. 6-23).",
+   "foundations_ruled_out": [
+    "basement"
+   ],
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
@@ -7575,6 +7841,9 @@
    },
    "later_changes": null,
    "foundation_notes": "Basements are not allowed in the flood hazard area (Sec. 6-23).",
+   "foundations_ruled_out": [
+    "basement"
+   ],
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
@@ -7676,6 +7945,9 @@
    },
    "later_changes": null,
    "foundation_notes": "Basements are not allowed in the flood hazard area (Sec. 6-23).",
+   "foundations_ruled_out": [
+    "basement"
+   ],
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
@@ -7778,6 +8050,9 @@
    },
    "later_changes": null,
    "foundation_notes": "In the flood hazard area the code calls for piers, pilings or a flow-through crawlspace; slabs of any kind and stem walls are not allowed (Sec. 14-18). Outside it, slab on grade is not allowed either, and the lowest floor is at least 18 in. above the highest adjacent grade (Sec. 14-19).",
+   "foundations_ruled_out": [
+    "slab"
+   ],
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
@@ -7881,6 +8156,9 @@
    },
    "later_changes": null,
    "foundation_notes": "In the flood hazard area the code calls for piers, pilings or a flow-through crawlspace; slabs of any kind and stem walls are not allowed (Sec. 14-18). Outside it, slab on grade is not allowed either, and the lowest floor is at least 18 in. above the highest adjacent grade (Sec. 14-19).",
+   "foundations_ruled_out": [
+    "slab"
+   ],
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
@@ -9171,10 +9449,10 @@
    "county": "Currituck",
    "district": "SFO",
    "district_name": "Single-family residential, Outer Banks",
-   "source_url": "https://currituckcountync.gov/chapter-3-zoning-districts",
+   "source_url": "https://currituckcountync.gov/unified-development-ordinance/",
    "source_label": "Currituck County Unified Development Ordinance, Sec. 3.4.3",
    "read_date": "2026-12-25",
-   "source_note": "Currituck County Unified Development Ordinance, Chapter 3 Zoning Districts, Sec. 3.4.3, dimensional standards table and its notes, published by the county as a PDF.",
+   "source_note": "Currituck County Unified Development Ordinance, published by the county as one PDF of 566 pages, linked from the page above. Sec. 3.4.3 is PDF page 130 and Sec. 10.5 is PDF page 548. Last updated July 18, 2025.",
    "main_house": {
     "front_ft": 20,
     "side_ft": 10,
@@ -9202,22 +9480,22 @@
    "flood": {
     "freeboard_ft": 2,
     "v_zone_notes": "Where no base flood elevation is set, the lowest floor is at least 2 ft above the highest adjacent grade.",
-    "source_url": "https://currituckcountync.gov/chapter-10-definitions-measurement",
+    "source_url": "https://currituckcountync.gov/unified-development-ordinance/",
     "section": "Sec. 10.5"
    },
-   "notes": "The district covers the Outer Banks in Currituck County south of Currituck Milepost 13. Many Corolla neighborhoods are planned developments with their own approved numbers, and the off-road area to the north is a different district (SFR), so the tax record or the county decides which applies. Front and corner side setbacks are measured from the ultimate right-of-way line. Corner lots need 110 ft of width. Every lot needs 35 ft of street frontage, and lot depth may not be more than four times the width. Beachfront lots also meet CAMA setbacks.",
+   "notes": "The district covers the Outer Banks in Currituck County south of Currituck Milepost 13. Many Corolla neighborhoods are planned developments with their own approved numbers, and the off-road area to the north is a different district (SFR), so the tax record or the county decides which applies. Front and corner side setbacks are measured from the ultimate right-of-way line. Corner lots need 110 ft of width. Every lot needs 35 ft of street frontage, and lot depth may not be more than four times the width. Beachfront lots also meet CAMA setbacks. Along a major arterial street the setback is 50 ft (Sec. 3.4.3).",
    "sources": [
     {
      "what": "Lot, setbacks, coverage, height limit",
-     "url": "https://currituckcountync.gov/chapter-3-zoning-districts",
+     "url": "https://currituckcountync.gov/unified-development-ordinance/",
      "section": "Sec. 3.4.3",
-     "read_date": "2026-12-25",
+     "read_date": "2026-12-26",
      "kind": "official code",
      "amended_through": null
     },
     {
      "what": "How height is measured",
-     "url": "https://currituckcountync.gov/chapter-10-definitions-measurement",
+     "url": "https://currituckcountync.gov/unified-development-ordinance/",
      "section": "Sec. 10.3.6",
      "read_date": "2026-12-25",
      "kind": "official code",
@@ -9225,9 +9503,9 @@
     },
     {
      "what": "Flood height",
-     "url": "https://currituckcountync.gov/chapter-10-definitions-measurement",
+     "url": "https://currituckcountync.gov/unified-development-ordinance/",
      "section": "Sec. 10.5",
-     "read_date": "2026-12-25",
+     "read_date": "2026-12-26",
      "kind": "official code",
      "amended_through": null
     },
@@ -9246,7 +9524,7 @@
     "Currituck Outer Banks"
    ],
    "government": "county",
-   "buyer_note": "Many Corolla neighborhoods are planned developments with their own numbers, so check the district on the tax record. Height here is measured to the middle of the roof, so plan ridge heights are not compared.",
+   "buyer_note": "Many Corolla neighborhoods are planned developments with their own numbers, so check the district on the tax record. Height here is measured to the middle of the roof, so plan ridge heights are not compared. Along a major arterial street the setback is 50 ft. Ask the county whether your road is one.",
    "kept_out_of_answers": [],
    "code_text_through": {
     "date": "2025-07-18",
@@ -9259,8 +9537,8 @@
    "check": {
     "status": "read_in_official_code",
     "checked_date": "2026-12-25",
-    "where": "Currituck County's own site (currituckcountync.gov), where the county publishes its Unified Development Ordinance as PDF chapters",
-    "how": "The chapters are PDFs on the county's site. Chapter 3 was read twice through a page reader on the date shown, with separate questions each time, and the two readings agree on every number on file. The flood height was read the same way in Chapter 10 and agrees with the county's Build Responsibly page. The site refused the browser used for the other towns, so nothing here was read on screen. The county says its ordinance was last updated July 18, 2025.",
+    "where": "Currituck County's own site (currituckcountync.gov), where the county publishes its Unified Development Ordinance as a PDF",
+    "how": "The ordinance is one PDF on the county's site. The dimensional standards table with its notes (Sec. 3.4.3) and the flood height (Sec. 10.5) were read on screen in Chrome on Dec 26, 2026, and every number on file is the same. How height is measured (Sec. 10.3.6) was read through a page reader on Dec 25, 2026. The county says its ordinance was last updated July 18, 2025.",
     "verified": [
      "main_house.front_ft",
      "main_house.side_ft",
