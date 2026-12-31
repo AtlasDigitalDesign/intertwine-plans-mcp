@@ -18,7 +18,7 @@ import { readTextFilter, textHit, hasText, requirements, closestPlans, whatBlock
 export { SearchBudget };
 
 const SITE = "https://intertwinehouseplans.com";
-const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.12",
+const SERVER = { name: "intertwine-house-plans", title: "Intertwine House Plans: Plan Finder", version: "1.8.13",
   icons: [{ src: "https://agents.intertwinehouseplans.com/icon.png", mimeType: "image/png", sizes: ["256x256"] }] };
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "POST, GET, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
@@ -183,7 +183,7 @@ let PLANS = BAKED_PLANS;
 let SPECS = { source: "file" };
 const FEATURE_COLLECTIONS = { "elevated-coastal-house-plans": "elevated coastal", "house-plans-on-pilings-and-stilts": "pilings and stilts",
   "drive-under-house-plans": "drive-under garage", "beach-house-plans": "beach", "house-plans-with-in-law-suite": "in-law suite",
-  "house-plans-with-elevator": "elevator", "cottage-house-plans": "cottage", "carriage-house-plans": "carriage house",
+  "house-plans-with-elevator": "elevator", "beach-cottage-house-plans": "cottage", "carriage-house-plans": "carriage house",
   "garage-adu-plans": "garage ADU", "low-country-house-plans": "Low Country",
   "house-plans-with-virtual-tours": "virtual tour", "reverse-living-house-plans": "reverse living", "narrow-lot-house-plans": "narrow lot" };
 const FLAG_COLLECTIONS = { elevator: "house-plans-with-elevator", inLawSuite: "house-plans-with-in-law-suite",

@@ -73,7 +73,7 @@ _setLive(live);
 const post = (body) => worker.fetch(new Request("https://x/mcp", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }));
 const tl = await (await post({ jsonrpc: "2.0", id: 1, method: "tools/list" })).json();
 assert.equal(tl.result.tools.length, 8);
-const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.8.12"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
+const card = await (await worker.fetch(new Request("https://x/.well-known/mcp/server-card.json"))).json(); assert.equal(card.serverInfo.version, "1.8.13"); assert.equal(card.serverInfo.icons[0].src, "https://agents.intertwinehouseplans.com/icon.png");
 const card2 = await (await worker.fetch(new Request("https://x/mcp/server-card"))).json(); assert.deepEqual(card2, card);
 console.log("ALL TESTS PASSED");
 const gj = await (await worker.fetch(new Request("https://x/mcp/.well-known/glama.json"))).json();
@@ -336,7 +336,7 @@ try {
   const { default: BAKED } = await import("./src/plans.json", { with: { type: "json" } });
   const FEATURE_TO_COLLECTION = { "elevated coastal": "elevated-coastal-house-plans", "pilings and stilts": "house-plans-on-pilings-and-stilts",
     "drive-under garage": "drive-under-house-plans", beach: "beach-house-plans", "in-law suite": "house-plans-with-in-law-suite",
-    elevator: "house-plans-with-elevator", cottage: "cottage-house-plans", "carriage house": "carriage-house-plans",
+    elevator: "house-plans-with-elevator", cottage: "beach-cottage-house-plans", "carriage house": "carriage-house-plans",
     "garage ADU": "garage-adu-plans", "Low Country": "low-country-house-plans", "virtual tour": "house-plans-with-virtual-tours", "reverse living": "reverse-living-house-plans", "narrow lot": "narrow-lot-house-plans" };
   // What the theme view would print for a plan whose store data matches the file (metafields arrive as strings).
   const record = (p) => ({ h: p.handle, t: `${p.name} | ${p.subtitle || ""}`, ty: p.planType, sq: String(p.heatedSqFt), tsq: p.totalSqFt == null ? null : String(p.totalSqFt),
@@ -407,7 +407,7 @@ try {
 
   // 4. A plan that exists only in the store appears, with just the fields the store gives.
   const fresh = { h: "the-test-cottage", t: "The Test Cottage | Elevated Coastal Cottage | 1,500 Sq Ft | 3BR 2BA", ty: "Plan Set", sq: "1500", bd: "3", ba: "2", st: "2",
-    w: "30.0", d: "40.0", fd: "Pier / Piling", ev: "Elevated", c: ["all", "house-plans", "cottage-house-plans", "elevated-coastal-house-plans"] };
+    w: "30.0", d: "40.0", fd: "Pier / Piling", ev: "Elevated", c: ["all", "house-plans", "beach-cottage-house-plans", "elevated-coastal-house-plans"] };
   extraProducts = [{ handle: "the-test-cottage", body_html: "", images: [], variants: [{ id: 999999, title: "PDF", option1: "PDF Files", price: "1395.00", available: true }] }];
   specsView = () => Response.json({ v: 1, count: agreeing.length + 1, next: false, plans: [...agreeing, fresh] });
   const found = await tool("search_plans", { feature: "cottage", elevated: true, minBedrooms: 3, limit: 25 });
